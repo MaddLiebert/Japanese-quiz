@@ -1,0 +1,259 @@
+{
+ "1": {
+  "reibun": [
+   {
+    "m_id": "Kamu Mike Miller?",
+    "m_en": "You Mike Miller?"
+   },
+   {
+    "m_id": "Miller, kamu murid?",
+    "m_en": "Miller, you a student?"
+   },
+   {
+    "m_id": "Wang, kamu pegawai bank?",
+    "m_en": "Wang, you work at a bank?"
+   },
+   {
+    "m_id": "Orang itu siapa ya?",
+    "m_en": "Who's that person over there?"
+   },
+   {
+    "m_id": "Gupta pegawai perusahaan ya? Iya. Karina juga?",
+    "m_en": "Gupta's a company employee, right? Yes. Karina too?"
+   },
+   {
+    "m_id": "Teresa umur berapa?",
+    "m_en": "How old is Teresa?"
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Pagi.",
+    "m_en": "Morning."
+   },
+   {
+    "m_id": "Pagi. Sato, ini Mike Miller.",
+    "m_en": "Morning. Sato, this is Mike Miller."
+   },
+   {
+    "m_id": "Halo, saya Mike Miller. Dari Amerika. Salam kenal.",
+    "m_en": "Hi, I'm Mike Miller. From America. Nice to meet you."
+   },
+   {
+    "m_id": "Sato Keiko. Salam kenal ya.",
+    "m_en": "Sato Keiko. Nice to meet you too."
+   }
+  ]
+ },
+ "2": {
+  "reibun": [
+   {
+    "m_id": "Ini pulpen?",
+    "m_en": "This a ballpoint pen?"
+   },
+   {
+    "m_id": "Itu buku catatan? Bukan, ini buku agenda.",
+    "m_en": "That a notebook? No, it's a pocket planner."
+   },
+   {
+    "m_id": "Itu apa?",
+    "m_en": "What's that?"
+   },
+   {
+    "m_id": "Ini angka 9 atau 7?",
+    "m_en": "Is this a 9 or a 7?"
+   },
+   {
+    "m_id": "Majalah itu majalah apa?",
+    "m_en": "What kind of magazine is that?"
+   },
+   {
+    "m_id": "Tas itu punya siapa?",
+    "m_en": "Whose bag is that over there?"
+   },
+   {
+    "m_id": "Ini punya Miller? Bukan, punya saya bukan.",
+    "m_en": "This Miller's? No, it's not mine."
+   },
+   {
+    "m_id": "Kunci ini punya siapa?",
+    "m_en": "Whose key is this?"
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Ya, siapa ya?",
+    "m_en": "Yes, who is it?"
+   },
+   {
+    "m_id": "Santos, kamar 408.",
+    "m_en": "Santos, room 408."
+   },
+   {
+    "m_id": "Halo, saya Santos. Mulai sekarang saya numpang ngerepotin ya. Salam kenal.",
+    "m_en": "Hi, I'm Santos. I'll be in your care from now on. Nice to meet you."
+   },
+   {
+    "m_id": "Sama-sama, salam kenal juga.",
+    "m_en": "Likewise, nice to meet you too."
+   },
+   {
+    "m_id": "Eh, ini kopi. Silakan.",
+    "m_en": "Um, here's some coffee. Please."
+   },
+   {
+    "m_id": "Wah makasih banyak.",
+    "m_en": "Oh, thank you very much."
+   }
+  ]
+ },
+ "3": {
+  "reibun": [
+   {
+    "m_id": "Ini Shin-Osaka?",
+    "m_en": "This Shin-Osaka?"
+   },
+   {
+    "m_id": "Toilet di mana?",
+    "m_en": "Where's the toilet?"
+   },
+   {
+    "m_id": "Yamada di mana? Di ruang rapat.",
+    "m_en": "Where's Yamada? In the meeting room."
+   },
+   {
+    "m_id": "Kantornya di mana ya? Lewat sana.",
+    "m_en": "Where's the office? That way."
+   },
+   {
+    "m_id": "Kamu dari negara mana? Amerika.",
+    "m_en": "Where are you from? America."
+   },
+   {
+    "m_id": "Sepatu itu buatan mana? Buatan Italia.",
+    "m_en": "Where are those shoes from? Italian shoes."
+   },
+   {
+    "m_id": "Jam ini berapa harganya? 18.600 yen.",
+    "m_en": "How much is this watch? 18,600 yen."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Selamat datang.",
+    "m_en": "Welcome."
+   },
+   {
+    "m_id": "Permisi, wine-nya di lantai berapa ya?",
+    "m_en": "Excuse me, which floor is the wine?"
+   },
+   {
+    "m_id": "Lantai basement 1.",
+    "m_en": "Basement 1."
+   },
+   {
+    "m_id": "Makasih.",
+    "m_en": "Thanks."
+   },
+   {
+    "m_id": "Permisi, tolong tunjukkan wine yang itu.",
+    "m_en": "Excuse me, show me that wine please."
+   },
+   {
+    "m_id": "Iya, silakan.",
+    "m_en": "Sure, here you go."
+   },
+   {
+    "m_id": "Wine ini dari mana?",
+    "m_en": "Where's this wine from?"
+   },
+   {
+    "m_id": "Dari Jepang.",
+    "m_en": "It's Japanese."
+   },
+   {
+    "m_id": "Berapa harganya?",
+    "m_en": "How much?"
+   },
+   {
+    "m_id": "2.500 yen.",
+    "m_en": "2,500 yen."
+   },
+   {
+    "m_id": "Oke, ambil ini deh.",
+    "m_en": "Okay, I'll take this one."
+   }
+  ]
+ },
+ "4": {
+  "reibun": [
+   {
+    "m_id": "Sekarang jam berapa? Jam 2 lewat 10. Kalau New York? Jam 0 lewat 10 pagi.",
+    "m_en": "What time is it? 2:10. What about New York? 12:10 a.m."
+   },
+   {
+    "m_id": "Liburnya hari apa? Sabtu sama Minggu.",
+    "m_en": "What days are you off? Saturday and Sunday."
+   },
+   {
+    "m_id": "Bank Apple buka jam berapa sampai jam berapa? Dari jam 9 sampai jam 3.",
+    "m_en": "What are Apple Bank's hours? 9 to 3."
+   },
+   {
+    "m_id": "Tiap malam tidur jam berapa? Jam 11.",
+    "m_en": "What time do you sleep every night? 11."
+   },
+   {
+    "m_id": "Tiap hari belajar dari jam berapa sampai jam berapa? Dari jam 9 pagi sampai jam 3 sore.",
+    "m_en": "What hours do you study every day? 9 a.m. to 3 p.m."
+   },
+   {
+    "m_id": "Sabtu kerja? Nggak, nggak kerja.",
+    "m_en": "Do you work Saturdays? No, I don't."
+   },
+   {
+    "m_id": "Kemarin belajar? Nggak, nggak belajar.",
+    "m_en": "Did you study yesterday? No, I didn't."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Permisi, nomor telepon \"Asuka\" berapa ya?",
+    "m_en": "Excuse me, what's Asuka's phone number?"
+   },
+   {
+    "m_id": "\"Asuka\"? 5275-2725.",
+    "m_en": "Asuka? 5275-2725."
+   },
+   {
+    "m_id": "Makasih banyak.",
+    "m_en": "Thank you very much."
+   },
+   {
+    "m_id": "Ya, \"Asuka\" di sini.",
+    "m_en": "Yes, this is Asuka."
+   },
+   {
+    "m_id": "Permisi, tutupnya jam berapa?",
+    "m_en": "Excuse me, what time do you close?"
+   },
+   {
+    "m_id": "Sampai jam 10.",
+    "m_en": "Until 10."
+   },
+   {
+    "m_id": "Liburnya hari apa?",
+    "m_en": "What day are you closed?"
+   },
+   {
+    "m_id": "Hari Minggu.",
+    "m_en": "Sunday."
+   },
+   {
+    "m_id": "Oh gitu. Makasih ya.",
+    "m_en": "I see. Thanks."
+   }
+  ]
+ },
+ "_readme": "Arti kasual (tidak baku) per baris 例文 & 会話. Kunci = nomor bab. reibun: array sejajar dengan chapter.reibun (index 0 = no 1). kaiwa: array sejajar dengan chapter.conversation.lines. m_id = Indonesia kasual, m_en = English casual. Ditulis manual — bukan terjemahan mesin."
+}

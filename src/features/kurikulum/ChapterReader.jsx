@@ -7,6 +7,7 @@ import curriculum from "../../data/curriculum.json";
 import { getBunpouNote } from "./bunpouNote";
 import { targetPatterns, chapterPatterns } from "./targetPatterns";
 import grammarData from "../../data/grammar.json";
+import chapterMeanings from "../../data/curriculumMeanings.json";
 
 // map grammar.json sekali saja, dipakai semua tab untuk mencari pola target
 const GRAMMAR_BY_ID = new Map(grammarData.map((g) => [g.id, g]));
@@ -271,6 +272,8 @@ function BunpouTab({ chapter, language }) {
 // ── 例文 ────────────────────────────────────────────────────────────────────
 function ReibunTab({ chapter, language }) {
   const patterns = chapterPatterns(chapter, { grammarById: GRAMMAR_BY_ID });
+  const meanings = chapterMeanings[String(chapter.chapter)]?.reibun || [];
+
   return (
     <div className="flex flex-col gap-3">
       <SectionLabel>
@@ -279,19 +282,30 @@ function ReibunTab({ chapter, language }) {
           : `Example sentences — this chapter's patterns underlined`}
       </SectionLabel>
 
-      {chapter.reibun.map((r) => (
-        <div
-          key={r.no}
-          className="bg-kinari-light border-l-[4px] border-ai pl-4 pr-3 py-3"
-        >
-          <div className="flex gap-3">
-            <span className="shrink-0 text-[10px] font-black text-ai/50 mt-1">{r.no}</span>
-            <p className="font-serif text-[14px] sm:text-base text-sumi leading-loose break-words whitespace-pre-wrap">
-              <MultiHighlight text={r.text} patterns={patterns} />
-            </p>
+      {chapter.reibun.map((r, idx) => {
+        const m = meanings[idx];
+        const casual = language === "id" ? m?.m_id : m?.m_en;
+        return (
+          <div
+            key={r.no}
+            className="bg-kinari-light border-l-[4px] border-ai pl-4 pr-3 py-3"
+          >
+            <div className="flex gap-3">
+              <span className="shrink-0 text-[10px] font-black text-ai/50 mt-1">{r.no}</span>
+              <div className="min-w-0 flex-1">
+                <p className="font-serif text-[14px] sm:text-base text-sumi leading-loose break-words whitespace-pre-wrap">
+                  <MultiHighlight text={r.text} patterns={patterns} />
+                </p>
+                {casual && (
+                  <p className="text-[11px] sm:text-[12px] text-sumi/55 mt-1 italic break-words">
+                    {casual}
+                  </p>
+                )}
+              </div>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -300,6 +314,7 @@ function ReibunTab({ chapter, language }) {
 function KaiwaTab({ chapter, language }) {
   const { title, cd, lines } = chapter.conversation;
   const patterns = chapterPatterns(chapter, { grammarById: GRAMMAR_BY_ID });
+  const meanings = chapterMeanings[String(chapter.chapter)]?.kaiwa || [];
 
   return (
     <div>
@@ -320,18 +335,29 @@ function KaiwaTab({ chapter, language }) {
       </div>
 
       <div className="bg-kinari border-[3px] border-sumi shadow-[4px_4px_0_0_rgba(var(--sumi-val),0.9)] divide-y-[2px] divide-sumi/10">
-        {lines.map((l, i) => (
-          <div key={i} className="p-3 sm:p-4 flex gap-3">
-            <div className="shrink-0 min-w-[4.5rem] sm:min-w-[6rem]">
-              <span className="text-[10px] sm:text-[11px] font-black text-shu tracking-wide">
-                {l.speaker}
-              </span>
+        {lines.map((l, i) => {
+          const m = meanings[i];
+          const casual = language === "id" ? m?.m_id : m?.m_en;
+          return (
+            <div key={i} className="p-3 sm:p-4 flex gap-3">
+              <div className="shrink-0 min-w-[4.5rem] sm:min-w-[6rem]">
+                <span className="text-[10px] sm:text-[11px] font-black text-shu tracking-wide">
+                  {l.speaker}
+                </span>
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="font-serif text-[14px] sm:text-[15px] text-sumi leading-loose break-words">
+                  <MultiHighlight text={l.text} patterns={patterns} />
+                </p>
+                {casual && (
+                  <p className="text-[11px] sm:text-[12px] text-sumi/55 mt-0.5 italic break-words">
+                    {casual}
+                  </p>
+                )}
+              </div>
             </div>
-            <p className="font-serif text-[14px] sm:text-[15px] text-sumi leading-loose break-words flex-1">
-              <MultiHighlight text={l.text} patterns={patterns} />
-            </p>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <p className="text-[10px] text-sumi/40 mt-3">
