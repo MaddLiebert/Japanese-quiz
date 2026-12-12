@@ -13,6 +13,7 @@
 //   • MISREGISTRASI — pelat indigo & vermilion bergeser pelan dari tinta.
 // ─────────────────────────────────────────────────────────────────────────────
 import { motion, useTransform } from 'motion/react';
+import { NOISE_FINE, NOISE_MID, NOISE_COARSE, NOISE_SIZE } from "../../../theme/noiseTextures";
 
 const MOOD = {
   market:   { vignette: 0.30, wash: 0.06, tint: 'rgba(30,79,121,0.06)',  haze: 0.16, mist: 'rgba(244,236,216,0.34)' },
@@ -24,8 +25,8 @@ const MOOD = {
 
 // Serat washi: garis serat halus + noise. Dua lapis → kertas terasa "berserat",
 // bukan bidang polos. (baseFrequency rendah = serat panjang; tinggi = bintik.)
-const WASHI_FIBER = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='fib'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.42' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23fib)' opacity='0.10'/%3E%3C/svg%3E")`;
-const WASHI_GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)' opacity='0.05'/%3E%3C/svg%3E")`;
+const WASHI_FIBER = NOISE_MID;
+const WASHI_GRAIN = NOISE_FINE;
 
 export function EdoBackdrop({ mood = 'market', clock, reduced = false }) {
   const m = MOOD[mood] || MOOD.market;
@@ -44,6 +45,7 @@ export function EdoBackdrop({ mood = 'market', clock, reduced = false }) {
         style={{
           backgroundColor: 'var(--edk-paper)',
           backgroundImage: `${WASHI_FIBER}, ${WASHI_GRAIN}`,
+          backgroundSize: `${NOISE_SIZE.mid}, ${NOISE_SIZE.coarse}`,
         }}
       />
       {/* Bokashi dasar: tepi lebih gelap, tengah terang (sapuan tangan) */}
@@ -57,7 +59,7 @@ export function EdoBackdrop({ mood = 'market', clock, reduced = false }) {
 
       {/* KABUT KEDALAMAN: siluet gunung jauh (bokashi indigo) + kabut tipis.
           Memberi lapisan background → horizon tidak kosong. */}
-      <motion.div className="absolute inset-x-0 bottom-0" style={{ height: '58%', x: mistX }}>
+      <motion.div className="absolute inset-x-0 bottom-0" style={{ willChange: 'transform', height: '58%', x: mistX }}>
         <div
           className="absolute inset-0"
           style={{
@@ -82,7 +84,7 @@ export function EdoBackdrop({ mood = 'market', clock, reduced = false }) {
       {/* Blok warna datar bergeser (registrasi cetak) */}
       <motion.div
         className="absolute"
-        style={{
+        style={{ willChange: 'transform',
           inset: '-10%',
           x: regX,
           y: regY,
@@ -115,7 +117,8 @@ export function EdoBackdrop({ mood = 'market', clock, reduced = false }) {
         style={{
           opacity: mood === 'night' ? 0.30 : 0.44,
           mixBlendMode: 'multiply',
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E")`,
+          backgroundImage: NOISE_COARSE,
+          backgroundSize: NOISE_SIZE.coarse,
         }}
       />
 

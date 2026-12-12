@@ -34,23 +34,30 @@ export function InkReveal({
 
   return (
     <div className="relative">
-      {/* Teks nyata — tersingkap lewat clip-path (efek ditulis) */}
+      {/* Teks nyata — tersingkap lewat clip-path (efek ditulis).
+          `filter: blur` dihapus: blur yang dianimasikan memaksa paint ulang
+          teks tiap frame. Efek "tinta meresap" tetap dapat dari clip-path +
+          opacity, yang jauh lebih murah. */}
       <MotionTag
         className={className}
-        style={style}
-        initial={{ clipPath: from, opacity: 0.15, filter: 'blur(2px)' }}
-        animate={{ clipPath: 'inset(0 0 0 0%)', opacity: 1, filter: 'blur(0px)' }}
+        style={{ ...style, willChange: 'clip-path, opacity' }}
+        initial={{ clipPath: from, opacity: 0.15 }}
+        animate={{ clipPath: 'inset(0 0 0 0%)', opacity: 1 }}
         transition={{ delay, duration, ease: [0.33, 1, 0.68, 1] }}
       >
         {children}
       </MotionTag>
 
-      {/* Ujung kuas — garis tinta tipis yang menyapu, lalu memudar */}
+      {/* Ujung kuas — garis tinta tipis yang menyapu, lalu memudar.
+          PENTING: pakai `x` (transform), BUKAN `left`. Animasi `left` memicu
+          reflow tiap frame; transform hanya di compositor. Dulu di sini
+          `left: 0% → 100%` — kalau komponen ini dipakai, itu jadi sumber
+          patah-patah. Sekarang aman kalau nanti dipakai. */}
       <motion.span
         className="pointer-events-none absolute top-0 bottom-0 w-[3px]"
-        style={{ background: 'linear-gradient(180deg, transparent, var(--emk-ink), transparent)', opacity: 0.55 }}
-        initial={{ left: '0%', opacity: 0 }}
-        animate={{ left: '100%', opacity: [0, 0.55, 0] }}
+        style={{ background: 'linear-gradient(180deg, transparent, var(--emk-ink), transparent)', opacity: 0.55, willChange: 'transform' }}
+        initial={{ x: '0%', opacity: 0 }}
+        animate={{ x: '100%', opacity: [0, 0.55, 0] }}
         transition={{ delay, duration, ease: [0.33, 1, 0.68, 1] }}
         aria-hidden="true"
       />

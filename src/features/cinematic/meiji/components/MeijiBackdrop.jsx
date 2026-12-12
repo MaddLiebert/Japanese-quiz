@@ -12,6 +12,7 @@
 //   • GARIS ATURAN  — horizon dibentuk garis aturan (rule), bukan siluet gunung.
 // ─────────────────────────────────────────────────────────────────────────────
 import { motion, useTransform } from 'motion/react';
+import { NOISE_FINE, NOISE_MID, NOISE_COARSE, NOISE_SIZE } from "../../../theme/noiseTextures";
 
 const MOOD = {
   port:   { vignette: 0.34, wash: 0.07, tint: 'rgba(47,79,107,0.06)',  haze: 0.16, mist: 'rgba(231,226,212,0.34)' },
@@ -24,8 +25,8 @@ const MOOD = {
 };
 
 // Serat kertas koran: garis serat halus + grain tinta (dua lapis).
-const PAPER_FIBER = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='fib'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.5' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23fib)' opacity='0.09'/%3E%3C/svg%3E")`;
-const PAPER_GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23f)' opacity='0.06'/%3E%3C/svg%3E")`;
+const PAPER_FIBER = NOISE_MID;
+const PAPER_GRAIN = NOISE_FINE;
 
 // Halftone: bintik cetak (radial-gradient berulang) — tanda khas koran.
 const HALFTONE = 'radial-gradient(rgba(20,20,20,0.5) 0.6px, transparent 1.1px)';
@@ -43,7 +44,7 @@ export function MeijiBackdrop({ mood = 'city', clock, reduced = false }) {
       {/* Kertas koran — serat + grain */}
       <div
         className="absolute inset-0"
-        style={{ backgroundColor: 'var(--mdk-paper)', backgroundImage: `${PAPER_FIBER}, ${PAPER_GRAIN}` }}
+        style={{ backgroundColor: 'var(--mdk-paper)', backgroundImage: `${PAPER_FIBER}, ${PAPER_GRAIN}`, backgroundSize: `${NOISE_SIZE.mid}, ${NOISE_SIZE.coarse}` }}
       />
       {/* Garis aturan tipis horizontal (kolom koran) — struktur, bukan bayangan */}
       <div
@@ -60,7 +61,7 @@ export function MeijiBackdrop({ mood = 'city', clock, reduced = false }) {
       />
 
       {/* KABUT KEDALAMAN: garis aturan horizon + kabut tipis (bukan siluet gunung) */}
-      <motion.div className="absolute inset-x-0 bottom-0" style={{ height: '52%', x: mistX }}>
+      <motion.div className="absolute inset-x-0 bottom-0" style={{ willChange: 'transform', height: '52%', x: mistX }}>
         <div
           className="absolute inset-0"
           style={{
@@ -80,7 +81,7 @@ export function MeijiBackdrop({ mood = 'city', clock, reduced = false }) {
       {/* Blok warna datar bergeser (misprint renga & ai dari tinta) */}
       <motion.div
         className="absolute"
-        style={{
+        style={{ willChange: 'transform',
           inset: '-8%',
           x: regX,
           y: regY,
@@ -123,7 +124,8 @@ export function MeijiBackdrop({ mood = 'city', clock, reduced = false }) {
         style={{
           opacity: mood === 'night' ? 0.28 : 0.40,
           mixBlendMode: 'multiply',
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E")`,
+          backgroundImage: NOISE_COARSE,
+          backgroundSize: NOISE_SIZE.coarse,
         }}
       />
 

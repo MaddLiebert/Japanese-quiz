@@ -13,6 +13,7 @@
 //   • SPEEDLINE— garis kecepatan radial (manga action).
 // ─────────────────────────────────────────────────────────────────────────────
 import { motion, useTransform } from 'motion/react';
+import { NOISE_FINE, NOISE_MID, NOISE_COARSE, NOISE_SIZE } from "../../../theme/noiseTextures";
 
 const MOOD = {
   // burst 開幕: halaman pecah — terang, bersih, celah cahaya.
@@ -57,7 +58,7 @@ export function AnimeBackdrop({ mood = 'burst', clock, reduced = false }) {
       {/* Blok rona bergeser tipis (sora / sakura / gold) */}
       <motion.div
         className="absolute"
-        style={{
+        style={{ willChange: 'transform',
           inset: '-8%',
           x: driftX,
           y: driftY,
@@ -70,7 +71,7 @@ export function AnimeBackdrop({ mood = 'burst', clock, reduced = false }) {
       <motion.svg
         viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full"
-        style={{ opacity: 0.10, rotate: speedSpin }}
+        style={{ willChange: 'transform', opacity: 0.10, rotate: speedSpin }}
       >
         {Array.from({ length: 48 }, (_, i) => {
           const a = (i / 48) * Math.PI * 2;
@@ -114,7 +115,8 @@ export function AnimeBackdrop({ mood = 'burst', clock, reduced = false }) {
         style={{
           opacity: 0.24,
           mixBlendMode: 'multiply',
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.14'/%3E%3C/svg%3E")`,
+          backgroundImage: NOISE_COARSE,
+          backgroundSize: NOISE_SIZE.coarse,
         }}
       />
 

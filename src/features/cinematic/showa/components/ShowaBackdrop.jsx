@@ -13,6 +13,7 @@
 //   • GRAIN   — bintik beton (aggregate) menyeluruh, sudut keras.
 // ─────────────────────────────────────────────────────────────────────────────
 import { motion, useTransform } from 'motion/react';
+import { NOISE_FINE, NOISE_MID, NOISE_COARSE, NOISE_SIZE } from "../../../theme/noiseTextures";
 
 const MOOD = {
   // 焼け跡: rata jadi abu — paling kelam, abu dingin, debu tebal.
@@ -28,8 +29,8 @@ const MOOD = {
 };
 
 // 打ちっぱなし: bintik aggregate beton (dua lapis: halus + kasar).
-const CONCRETE_FINE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23c)' opacity='0.12'/%3E%3C/svg%3E")`;
-const CONCRETE_COARSE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.09' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23k)' opacity='0.07'/%3E%3C/svg%3E")`;
+const CONCRETE_FINE = NOISE_MID;
+const CONCRETE_COARSE = NOISE_COARSE;
 
 // Halftone: bintik cetak (radial-gradient berulang) — tanda khas cetak.
 const HALFTONE = 'radial-gradient(rgba(20,20,20,0.5) 0.6px, transparent 1.1px)';
@@ -47,7 +48,7 @@ export function ShowaBackdrop({ mood = 'danchi', clock, reduced = false }) {
       {/* Beton 打ちっぱなし — dasar abu + bintik aggregate */}
       <div
         className="absolute inset-0"
-        style={{ backgroundColor: 'var(--sk-concrete)', backgroundImage: `${CONCRETE_FINE}, ${CONCRETE_COARSE}` }}
+        style={{ backgroundColor: 'var(--sk-concrete)', backgroundImage: `${CONCRETE_FINE}, ${CONCRETE_COARSE}`, backgroundSize: `${NOISE_SIZE.mid}, ${NOISE_SIZE.coarse}` }}
       />
       {/* Garis bekas cetakan (formwork) horizontal — struktur beton, bukan bayangan */}
       <div
@@ -64,7 +65,7 @@ export function ShowaBackdrop({ mood = 'danchi', clock, reduced = false }) {
       />
 
       {/* KABUT DEBU: garis horizon beton + debu tipis (kota pasca-perang) */}
-      <motion.div className="absolute inset-x-0 bottom-0" style={{ height: '54%', x: dustX }}>
+      <motion.div className="absolute inset-x-0 bottom-0" style={{ willChange: 'transform', height: '54%', x: dustX }}>
         <div
           className="absolute inset-0"
           style={{
@@ -84,7 +85,7 @@ export function ShowaBackdrop({ mood = 'danchi', clock, reduced = false }) {
       {/* Blok rona bergeser tipis (sodium / abu / harapan) */}
       <motion.div
         className="absolute"
-        style={{
+        style={{ willChange: 'transform',
           inset: '-8%',
           x: regX,
           y: regY,
@@ -138,7 +139,8 @@ export function ShowaBackdrop({ mood = 'danchi', clock, reduced = false }) {
         style={{
           opacity: 0.38,
           mixBlendMode: 'multiply',
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E")`,
+          backgroundImage: NOISE_COARSE,
+          backgroundSize: NOISE_SIZE.coarse,
         }}
       />
 

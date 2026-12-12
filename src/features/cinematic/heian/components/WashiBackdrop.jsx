@@ -9,6 +9,7 @@
 // terasa hidup, bukan gambar diam.
 // ─────────────────────────────────────────────────────────────────────────────
 import { motion, useTransform } from 'motion/react';
+import { NOISE_FINE, NOISE_SIZE } from "../../../theme/noiseTextures";
 
 const MOOD = {
   calm: { wash: 0.10, vignette: 0.34 },
@@ -30,16 +31,20 @@ export function WashiBackdrop({ mood = 'calm', clock, reduced = false }) {
 
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-      {/* Kertas washi — serat halus */}
+      {/* Kertas washi — serat halus.
+          Dulu feTurbulence SVG: di-raster ulang tiap frame karena lapisan ini
+          ikut di-scale Ken Burns → patah-patah. Sekarang PNG tile statis. */}
       <div
         className="absolute inset-0"
         style={{
           backgroundColor: 'var(--emk-paper)',
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)' opacity='0.05'/%3E%3C/svg%3E")`,
+          backgroundImage: NOISE_FINE,
+          backgroundSize: NOISE_SIZE.fine,
         }}
       />
 
-      {/* Noda tinta (ink wash) — melebar pelan seperti tinta diserap kertas */}
+      {/* Noda tinta (ink wash) — melebar pelan seperti tinta diserap kertas.
+          willChange supaya tetap di lapisan compositor sendiri. */}
       <motion.div
         className="absolute"
         style={{
@@ -47,6 +52,7 @@ export function WashiBackdrop({ mood = 'calm', clock, reduced = false }) {
           x: washX,
           y: washY,
           scale: washScale,
+          willChange: 'transform',
           background: `radial-gradient(60% 55% at 32% 38%, color-mix(in srgb, var(--emk-ink) ${Math.round(m.wash * 100)}%, transparent) 0%, transparent 70%),
                        radial-gradient(55% 60% at 74% 68%, color-mix(in srgb, var(--emk-ink) ${Math.round(m.wash * 70)}%, transparent) 0%, transparent 72%)`,
         }}

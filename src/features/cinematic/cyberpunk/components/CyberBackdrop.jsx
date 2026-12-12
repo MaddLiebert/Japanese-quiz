@@ -55,7 +55,7 @@ export function CyberBackdrop({ mood = 'neon', clock, reduced = false }) {
       {/* GRID kota digital — STATIS (transform-only kalau perlu gerak) */}
       <motion.div
         className="absolute"
-        style={{ inset: '-8%', x: driftX, y: driftY, backgroundImage: GRID, backgroundSize: '46px 46px', opacity: m.grid }}
+        style={{ willChange: 'transform', inset: '-8%', x: driftX, y: driftY, backgroundImage: GRID, backgroundSize: '46px 46px', opacity: m.grid }}
       />
 
       {/* Hujan neon — garis miring tipis, bergerak turun */}
