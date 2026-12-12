@@ -46,6 +46,32 @@ test('arti kaiwa sejajar jumlahnya dengan baris dialog', () => {
   assert.deepEqual(bad, []);
 });
 
+test('SEMUA bab punya arti lengkap (tidak boleh ada yang kosong)', () => {
+  const missing = [];
+  for (const ch of cur.chapters) {
+    const m = meanings[String(ch.chapter)];
+    if (!m) { missing.push(`bab ${ch.chapter}: belum ada arti`); continue; }
+    if ((m.reibun || []).length !== ch.reibun.length) {
+      missing.push(`bab ${ch.chapter}: reibun ${(m.reibun || []).length}/${ch.reibun.length}`);
+    }
+    if ((m.kaiwa || []).length !== ch.conversation.lines.length) {
+      missing.push(`bab ${ch.chapter}: kaiwa ${(m.kaiwa || []).length}/${ch.conversation.lines.length}`);
+    }
+  }
+  assert.deepEqual(missing, [], 'semua 25 bab harus punya arti lengkap');
+});
+
+test('total arti = total baris kurikulum', () => {
+  const totalReibun = cur.chapters.reduce((s, c) => s + c.reibun.length, 0);
+  const totalKaiwa = cur.chapters.reduce((s, c) => s + c.conversation.lines.length, 0);
+  const gotReibun = chaptersWithMeanings.reduce((s, k) => s + (meanings[k].reibun || []).length, 0);
+  const gotKaiwa = chaptersWithMeanings.reduce((s, k) => s + (meanings[k].kaiwa || []).length, 0);
+  assert.equal(gotReibun, totalReibun);
+  assert.equal(gotKaiwa, totalKaiwa);
+  assert.equal(totalReibun, 173);
+  assert.equal(totalKaiwa, 234);
+});
+
 test('tiap arti punya versi Indonesia dan Inggris', () => {
   const bad = [];
   for (const key of chaptersWithMeanings) {

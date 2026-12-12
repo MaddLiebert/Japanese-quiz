@@ -255,5 +255,1527 @@
    }
   ]
  },
+ "5": {
+  "reibun": [
+   {
+    "m_id": "Besok mau ke mana? Ke Nara.",
+    "m_en": "Where you going tomorrow? To Nara."
+   },
+   {
+    "m_id": "Minggu kemarin ke mana aja? Nggak ke mana-mana.",
+    "m_en": "Where'd you go Sunday? Didn't go anywhere."
+   },
+   {
+    "m_id": "Ke Tokyo naik apa? Naik shinkansen.",
+    "m_en": "How do you get to Tokyo? By shinkansen."
+   },
+   {
+    "m_id": "Ke Tokyo sama siapa? Sama Yamada.",
+    "m_en": "Who're you going to Tokyo with? With Yamada."
+   },
+   {
+    "m_id": "Kapan ke Jepangnya? Datang 25 Maret.",
+    "m_en": "When did you come to Japan? March 25th."
+   },
+   {
+    "m_id": "Ultahnya kapan? 13 Juni.",
+    "m_en": "When's your birthday? June 13th."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Permisi, ke Koshien berapa?",
+    "m_en": "Excuse me, how much to Koshien?"
+   },
+   {
+    "m_id": "350 yen.",
+    "m_en": "350 yen."
+   },
+   {
+    "m_id": "350 yen ya. Makasih.",
+    "m_en": "350 yen, got it. Thanks."
+   },
+   {
+    "m_id": "Sama-sama.",
+    "m_en": "You're welcome."
+   },
+   {
+    "m_id": "Permisi, Koshien peron berapa?",
+    "m_en": "Excuse me, which platform for Koshien?"
+   },
+   {
+    "m_id": "Peron 5.",
+    "m_en": "Platform 5."
+   },
+   {
+    "m_id": "Makasih.",
+    "m_en": "Thanks."
+   },
+   {
+    "m_id": "Eh, kereta ini ke Koshien nggak?",
+    "m_en": "Um, does this train go to Koshien?"
+   },
+   {
+    "m_id": "Nggak. Yang lokal berikutnya.",
+    "m_en": "No. The next local one."
+   },
+   {
+    "m_id": "Oh gitu. Makasih ya.",
+    "m_en": "I see. Thanks."
+   }
+  ]
+ },
+ "6": {
+  "reibun": [
+   {
+    "m_id": "Minum sake? Nggak, nggak minum.",
+    "m_en": "Drink sake? No, I don't."
+   },
+   {
+    "m_id": "Tiap pagi makan apa? Roti sama telur.",
+    "m_en": "What do you eat every morning? Bread and eggs."
+   },
+   {
+    "m_id": "Pagi ini makan apa? Nggak makan apa-apa.",
+    "m_en": "What'd you eat this morning? Nothing."
+   },
+   {
+    "m_id": "Sabtu ngapain? Belajar bahasa Jepang. Terus nonton film sama teman.",
+    "m_en": "What'd you do Saturday? Studied Japanese. Then saw a movie with a friend."
+   },
+   {
+    "m_id": "Tas itu beli di mana? Beli di Meksiko.",
+    "m_en": "Where'd you buy that bag? In Mexico."
+   },
+   {
+    "m_id": "Besok main tenis yuk? Boleh tuh, bagus.",
+    "m_en": "Tennis tomorrow? Sounds good."
+   },
+   {
+    "m_id": "Besok jam 10 ketemu di stasiun ya. Oke.",
+    "m_en": "Let's meet at the station at 10 tomorrow. Got it."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Miller.",
+    "m_en": "Miller."
+   },
+   {
+    "m_id": "Ada apa?",
+    "m_en": "What's up?"
+   },
+   {
+    "m_id": "Besok aku hanami sama teman. Miller ikut nggak?",
+    "m_en": "I'm doing hanami with friends tomorrow. Wanna come?"
+   },
+   {
+    "m_id": "Boleh juga. Ke mana?",
+    "m_en": "Sounds nice. Where to?"
+   },
+   {
+    "m_id": "Istana Osaka.",
+    "m_en": "Osaka Castle."
+   },
+   {
+    "m_id": "Jam berapa?",
+    "m_en": "What time?"
+   },
+   {
+    "m_id": "Jam 10 ketemu di Stasiun Osaka ya.",
+    "m_en": "Let's meet at Osaka Station at 10."
+   },
+   {
+    "m_id": "Oke.",
+    "m_en": "Got it."
+   },
+   {
+    "m_id": "Ya udah, sampai besok.",
+    "m_en": "Alright, see you tomorrow."
+   }
+  ]
+ },
+ "7": {
+  "reibun": [
+   {
+    "m_id": "Belajar bahasa Jepang pakai TV? Nggak, pakai radio.",
+    "m_en": "Study Japanese with TV? No, with radio."
+   },
+   {
+    "m_id": "Nulis laporan pakai bahasa Jepang? Nggak, pakai bahasa Inggris.",
+    "m_en": "Write reports in Japanese? No, in English."
+   },
+   {
+    "m_id": "\"Goodbye\" bahasa Jepangnya apa? \"Sayounara\".",
+    "m_en": "How do you say goodbye in Japanese? Sayounara."
+   },
+   {
+    "m_id": "Kirim kartu tahun baru ke siapa? Ke guru sama teman.",
+    "m_en": "Who do you send New Year cards to? Teacher and friends."
+   },
+   {
+    "m_id": "Itu apa? Buku agenda. Dapat dari Yamada.",
+    "m_en": "What's that? A planner. Got it from Yamada."
+   },
+   {
+    "m_id": "Tiket shinkansen udah dibeli? Udah, udah beli.",
+    "m_en": "Bought the shinkansen ticket yet? Yeah, already did."
+   },
+   {
+    "m_id": "Udah makan siang? Belum. Mau makan sekarang.",
+    "m_en": "Eaten lunch yet? Not yet. About to."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Iya.",
+    "m_en": "Yes?"
+   },
+   {
+    "m_id": "Santos.",
+    "m_en": "It's Santos."
+   },
+   {
+    "m_id": "Oh, silakan masuk.",
+    "m_en": "Oh, come on in."
+   },
+   {
+    "m_id": "Permisi.",
+    "m_en": "Excuse me."
+   },
+   {
+    "m_id": "Kopinya gimana, mau?",
+    "m_en": "Want some coffee?"
+   },
+   {
+    "m_id": "Makasih.",
+    "m_en": "Thanks."
+   },
+   {
+    "m_id": "Silakan.",
+    "m_en": "Here you go."
+   },
+   {
+    "m_id": "Terima kasih. Sendoknya bagus ya.",
+    "m_en": "Thanks. This spoon's nice."
+   },
+   {
+    "m_id": "Iya. Dapat dari orang kantor. Oleh-oleh dari Meksiko.",
+    "m_en": "Yeah. Got it from someone at work. A souvenir from Mexico."
+   }
+  ]
+ },
+ "8": {
+  "reibun": [
+   {
+    "m_id": "Osaka ramai ya? Iya, ramai.",
+    "m_en": "Is Osaka lively? Yeah, very."
+   },
+   {
+    "m_id": "Universitas Sakura terkenal? Nggak, nggak terkenal.",
+    "m_en": "Is Sakura University famous? No, it isn't."
+   },
+   {
+    "m_id": "Beijing sekarang dingin? Iya, dingin banget. Shanghai juga? Nggak, nggak terlalu dingin.",
+    "m_en": "Cold in Beijing now? Yeah, really cold. Shanghai too? No, not that cold."
+   },
+   {
+    "m_id": "Asrama kampusnya gimana? Tua sih, tapi praktis.",
+    "m_en": "How's the dorm? Old, but convenient."
+   },
+   {
+    "m_id": "Kemarin ke rumah Matsumoto. Rumahnya kayak apa? Bagus, dan besar.",
+    "m_en": "Went to Matsumoto's yesterday. What's it like? Nice, and big."
+   },
+   {
+    "m_id": "Kemarin nonton film bagus. Nonton apa? \"Seven Samurai\".",
+    "m_en": "Saw a good movie yesterday. Which one? Seven Samurai."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Maria, hidup di Jepang gimana?",
+    "m_en": "Maria, how's life in Japan?"
+   },
+   {
+    "m_id": "Seru banget tiap hari.",
+    "m_en": "Really fun every day."
+   },
+   {
+    "m_id": "Oh ya. Santos, kerjanya gimana?",
+    "m_en": "I see. Santos, how's work?"
+   },
+   {
+    "m_id": "Ya gimana ya. Sibuk sih, tapi menarik.",
+    "m_en": "Well... busy, but interesting."
+   },
+   {
+    "m_id": "Kopi lagi, mau?",
+    "m_en": "Another coffee?"
+   },
+   {
+    "m_id": "Nggak, makasih.",
+    "m_en": "No, thanks."
+   },
+   {
+    "m_id": "Eh udah jam 6 ya. Kami pamit dulu.",
+    "m_en": "Oh, it's 6 already. We should go."
+   },
+   {
+    "m_id": "Oh gitu.",
+    "m_en": "I see."
+   },
+   {
+    "m_id": "Makasih banyak hari ini.",
+    "m_en": "Thanks so much for today."
+   },
+   {
+    "m_id": "Nggak apa-apa. Main lagi ya.",
+    "m_en": "No problem. Come again."
+   }
+  ]
+ },
+ "9": {
+  "reibun": [
+   {
+    "m_id": "Suka sake? Nggak, nggak suka.",
+    "m_en": "Like sake? No, I don't."
+   },
+   {
+    "m_id": "Suka olahraga apa? Suka sepak bola.",
+    "m_en": "What sport do you like? Soccer."
+   },
+   {
+    "m_id": "Karina jago gambar? Iya, jago banget.",
+    "m_en": "Is Karina good at drawing? Yeah, really good."
+   },
+   {
+    "m_id": "Tanaka ngerti bahasa Indonesia? Nggak, sama sekali nggak ngerti.",
+    "m_en": "Does Tanaka understand Indonesian? No, not at all."
+   },
+   {
+    "m_id": "Punya uang receh? Nggak punya.",
+    "m_en": "Got small change? No."
+   },
+   {
+    "m_id": "Tiap pagi baca koran? Nggak, nggak ada waktu, jadi nggak baca.",
+    "m_en": "Read the paper every morning? No, no time, so I don't."
+   },
+   {
+    "m_id": "Kenapa kemarin pulang cepat? Karena ada urusan.",
+    "m_en": "Why'd you go home early yesterday? Had stuff to do."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Halo.",
+    "m_en": "Hello."
+   },
+   {
+    "m_id": "Kimura? Ini Miller.",
+    "m_en": "Kimura? It's Miller."
+   },
+   {
+    "m_id": "Oh, Miller. Malam. Apa kabar?",
+    "m_en": "Oh, Miller. Evening. How are you?"
+   },
+   {
+    "m_id": "Baik. Eh Kimura, mau ikut konser klasik nggak?",
+    "m_en": "Good. Hey Kimura, wanna come to a classical concert?"
+   },
+   {
+    "m_id": "Boleh juga. Kapan?",
+    "m_en": "Sounds nice. When?"
+   },
+   {
+    "m_id": "Jumat depan malam.",
+    "m_en": "Next Friday night."
+   },
+   {
+    "m_id": "Jumat ya. Jumat malam agak susah nih...",
+    "m_en": "Friday. Friday night's a bit tough..."
+   },
+   {
+    "m_id": "Nggak bisa ya?",
+    "m_en": "Can't make it?"
+   },
+   {
+    "m_id": "Iya, sayang banget, soalnya udah janjian sama teman...",
+    "m_en": "Yeah, sorry, I've got plans with a friend..."
+   },
+   {
+    "m_id": "Oh gitu.",
+    "m_en": "I see."
+   },
+   {
+    "m_id": "Iya. Lain kali ya.",
+    "m_en": "Yeah. Maybe next time."
+   }
+  ]
+ },
+ "10": {
+  "reibun": [
+   {
+    "m_id": "Gedung ini ada ATM? Ada, di lantai 2.",
+    "m_en": "ATM in this building? Yeah, on the 2nd floor."
+   },
+   {
+    "m_id": "Itu ada laki-laki ya. Itu siapa? Matsumoto dari IMC.",
+    "m_en": "There's a guy over there. Who is he? Matsumoto from IMC."
+   },
+   {
+    "m_id": "Di taman ada siapa? Nggak ada siapa-siapa. Ada kucing.",
+    "m_en": "Who's in the garden? Nobody. There's a cat."
+   },
+   {
+    "m_id": "Di dalam kotak ada apa? Ada surat lama sama foto.",
+    "m_en": "What's in the box? Old letters and photos."
+   },
+   {
+    "m_id": "Kantor pos di mana? Dekat stasiun. Di depan bank.",
+    "m_en": "Where's the post office? Near the station. In front of the bank."
+   },
+   {
+    "m_id": "Miller di mana? Di ruang rapat.",
+    "m_en": "Where's Miller? In the meeting room."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Permisi, Asia Store di mana?",
+    "m_en": "Excuse me, where's Asia Store?"
+   },
+   {
+    "m_id": "Asia Store? Itu ada gedung putih ya. Di gedung itu.",
+    "m_en": "Asia Store? See that white building? It's in there."
+   },
+   {
+    "m_id": "Oh gitu. Makasih ya.",
+    "m_en": "I see. Thanks a lot."
+   },
+   {
+    "m_id": "Nggak apa-apa.",
+    "m_en": "No problem."
+   },
+   {
+    "m_id": "Eh, ada nam pla nggak?",
+    "m_en": "Um, do you have nam pla?"
+   },
+   {
+    "m_id": "Ada. Di sana ada bagian masakan Thailand. Nam pla-nya paling bawah.",
+    "m_en": "Yes. The Thai food section's over there. Nam pla's at the very bottom."
+   },
+   {
+    "m_id": "Oke, makasih.",
+    "m_en": "Got it, thanks."
+   }
+  ]
+ },
+ "11": {
+  "reibun": [
+   {
+    "m_id": "Apelnya beli berapa? Beli 4.",
+    "m_en": "How many apples'd you buy? Four."
+   },
+   {
+    "m_id": "Perangko 80 yen 5 lembar sama kartu pos 2, ya. Oke. Totalnya 500 yen.",
+    "m_en": "Five 80-yen stamps and two postcards, please. Sure. 500 yen total."
+   },
+   {
+    "m_id": "Di Universitas Fuji ada guru asing? Ada, 3 orang. Semuanya orang Amerika.",
+    "m_en": "Foreign teachers at Fuji University? Yes, three. All American."
+   },
+   {
+    "m_id": "Saudaranya berapa? 4. Kakak perempuan 2, kakak laki-laki 1.",
+    "m_en": "How many siblings? Four. Two older sisters, one older brother."
+   },
+   {
+    "m_id": "Seminggu main tenis berapa kali? Sekitar 2 kali.",
+    "m_en": "How often do you play tennis a week? About twice."
+   },
+   {
+    "m_id": "Tanaka belajar bahasa Spanyol berapa lama? 3 bulan. Cuma 3 bulan? Jago juga.",
+    "m_en": "How long'd Tanaka study Spanish? Three months. Only three? Impressive."
+   },
+   {
+    "m_id": "Dari Osaka ke Tokyo naik shinkansen berapa lama? 2 setengah jam.",
+    "m_en": "How long from Osaka to Tokyo by shinkansen? Two and a half hours."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Cuacanya bagus ya. Mau keluar?",
+    "m_en": "Nice weather. Going out?"
+   },
+   {
+    "m_id": "Iya, sebentar ke kantor pos.",
+    "m_en": "Yeah, just to the post office."
+   },
+   {
+    "m_id": "Oh gitu. Hati-hati ya.",
+    "m_en": "I see. Take care."
+   },
+   {
+    "m_id": "Saya berangkat.",
+    "m_en": "Heading out."
+   },
+   {
+    "m_id": "Ini, ke Australia ya.",
+    "m_en": "This one, to Australia please."
+   },
+   {
+    "m_id": "Baik. Lewat laut atau udara?",
+    "m_en": "Sure. Sea mail or airmail?"
+   },
+   {
+    "m_id": "Kalau udara berapa?",
+    "m_en": "How much for airmail?"
+   },
+   {
+    "m_id": "7.600 yen.",
+    "m_en": "7,600 yen."
+   },
+   {
+    "m_id": "Kalau laut?",
+    "m_en": "And by sea?"
+   },
+   {
+    "m_id": "3.450 yen.",
+    "m_en": "3,450 yen."
+   },
+   {
+    "m_id": "Berapa lama?",
+    "m_en": "How long does it take?"
+   },
+   {
+    "m_id": "Udara 7 hari, laut sekitar 2 bulan.",
+    "m_en": "Seven days by air, about two months by sea."
+   },
+   {
+    "m_id": "Ya udah, lewat laut aja.",
+    "m_en": "Okay, sea mail then."
+   }
+  ]
+ },
+ "12": {
+  "reibun": [
+   {
+    "m_id": "Kyoto tenang nggak? Nggak, nggak tenang.",
+    "m_en": "Was Kyoto quiet? No, it wasn't."
+   },
+   {
+    "m_id": "Jalannya seru? Iya, seru. Cuacanya bagus? Nggak, nggak begitu bagus.",
+    "m_en": "Was the trip fun? Yeah. Was the weather good? No, not really."
+   },
+   {
+    "m_id": "Pesta kemarin gimana? Ramai banget. Ketemu banyak orang.",
+    "m_en": "How was yesterday's party? Really lively. Met lots of people."
+   },
+   {
+    "m_id": "New York lebih dingin dari Osaka? Iya, jauh lebih dingin.",
+    "m_en": "Is New York colder than Osaka? Yeah, way colder."
+   },
+   {
+    "m_id": "Ke bandara naik bus atau kereta, mana yang lebih cepat? Kereta lebih cepat.",
+    "m_en": "To the airport, bus or train, which is faster? The train's faster."
+   },
+   {
+    "m_id": "Laut sama gunung, lebih suka mana? Dua-duanya suka.",
+    "m_en": "Sea or mountains, which do you like more? Both."
+   },
+   {
+    "m_id": "Masakan Jepang paling suka apa? Paling suka tempura.",
+    "m_en": "Favorite Japanese food? Tempura."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Aku pulang.",
+    "m_en": "I'm home."
+   },
+   {
+    "m_id": "Selamat datang.",
+    "m_en": "Welcome back."
+   },
+   {
+    "m_id": "Ini, oleh-oleh dari Kyoto.",
+    "m_en": "Here, a souvenir from Kyoto."
+   },
+   {
+    "m_id": "Wah makasih. Gion Matsuri-nya gimana?",
+    "m_en": "Oh, thanks. How was Gion Matsuri?"
+   },
+   {
+    "m_id": "Seru. Ramai banget.",
+    "m_en": "It was fun. Really lively."
+   },
+   {
+    "m_id": "Soalnya Gion Matsuri paling terkenal di Kyoto sih.",
+    "m_en": "Well, Gion Matsuri's the most famous one in Kyoto."
+   },
+   {
+    "m_id": "Oh gitu. Aku foto banyak lho. Ini.",
+    "m_en": "I see. I took lots of photos. Here."
+   },
+   {
+    "m_id": "Wah, rame banget ya.",
+    "m_en": "Wow, so crowded."
+   },
+   {
+    "m_id": "Iya. Agak capek juga.",
+    "m_en": "Yeah. Pretty tiring too."
+   }
+  ]
+ },
+ "13": {
+  "reibun": [
+   {
+    "m_id": "Sekarang paling pengin apa? Pengin HP baru.",
+    "m_en": "What do you want most right now? A new phone."
+   },
+   {
+    "m_id": "Libur musim panas mau ke mana? Mau ke Okinawa.",
+    "m_en": "Where do you wanna go for summer break? Okinawa."
+   },
+   {
+    "m_id": "Hari ini capek, jadi nggak mau ngapa-ngapain. Iya ya. Rapat hari ini berat sih.",
+    "m_en": "I'm beat today, don't wanna do anything. Right. Today's meeting was rough."
+   },
+   {
+    "m_id": "Akhir pekan ngapain? Ke Kobe sama anak lihat kapal.",
+    "m_en": "Weekend plans? Taking the kid to Kobe to see the ships."
+   },
+   {
+    "m_id": "Ke Jepang buat belajar apa? Belajar seni.",
+    "m_en": "What'd you come to Japan to study? Art."
+   },
+   {
+    "m_id": "Libur musim dingin ke mana aja? Ke Hokkaido main ski.",
+    "m_en": "Go anywhere for winter break? Skiing in Hokkaido."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Udah jam 12 lho. Makan siang yuk.",
+    "m_en": "It's already 12. Let's go get lunch."
+   },
+   {
+    "m_id": "Yuk.",
+    "m_en": "Sure."
+   },
+   {
+    "m_id": "Mau ke mana?",
+    "m_en": "Where to?"
+   },
+   {
+    "m_id": "Hmm. Hari ini pengin masakan Jepang nih.",
+    "m_en": "Hmm. I want Japanese today."
+   },
+   {
+    "m_id": "Ya udah, ke \"Tsuruya\" aja.",
+    "m_en": "Let's go to Tsuruya then."
+   },
+   {
+    "m_id": "Mau pesan apa?",
+    "m_en": "What'll you have?"
+   },
+   {
+    "m_id": "Aku set menu tempura.",
+    "m_en": "Tempura set for me."
+   },
+   {
+    "m_id": "Aku gyudon.",
+    "m_en": "Gyudon for me."
+   },
+   {
+    "m_id": "Set tempura sama gyudon ya. Mohon tunggu sebentar.",
+    "m_en": "Tempura set and gyudon. One moment please."
+   },
+   {
+    "m_id": "Totalnya 1.680 yen.",
+    "m_en": "That's 1,680 yen."
+   },
+   {
+    "m_id": "Maaf, bayar terpisah ya.",
+    "m_en": "Sorry, separate checks please."
+   },
+   {
+    "m_id": "Baik. Set tempura 980 yen, gyudon 700 yen.",
+    "m_en": "Sure. Tempura set 980 yen, gyudon 700 yen."
+   }
+  ]
+ },
+ "14": {
+  "reibun": [
+   {
+    "m_id": "Tulis namanya pakai pulpen ya. Oke.",
+    "m_en": "Write your name with a pen, please. Got it."
+   },
+   {
+    "m_id": "Maaf, tolong ajarin cara baca kanji ini. \"Juusho\".",
+    "m_en": "Sorry, teach me how to read this kanji. Juusho."
+   },
+   {
+    "m_id": "Panas ya. Buka jendelanya? Ya, tolong.",
+    "m_en": "Hot, huh. Shall I open the window? Yes, please."
+   },
+   {
+    "m_id": "Mau aku jemput ke stasiun? Nggak usah, aku naik taksi.",
+    "m_en": "Want me to pick you up at the station? No need, I'll take a taxi."
+   },
+   {
+    "m_id": "Sato di mana? Lagi ngobrol sama Matsumoto di ruang rapat. Ya udah, nanti aku balik lagi.",
+    "m_en": "Where's Sato? Talking with Matsumoto in the meeting room. Okay, I'll come back later."
+   },
+   {
+    "m_id": "Hujan? Nggak, nggak hujan.",
+    "m_en": "Is it raining? No, it's not."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Ke Midorimachi ya.",
+    "m_en": "To Midorimachi, please."
+   },
+   {
+    "m_id": "Baik.",
+    "m_en": "Sure."
+   },
+   {
+    "m_id": "Maaf, di lampu merah itu belok kanan ya.",
+    "m_en": "Sorry, turn right at that light."
+   },
+   {
+    "m_id": "Kanan ya.",
+    "m_en": "Right, got it."
+   },
+   {
+    "m_id": "Iya.",
+    "m_en": "Yes."
+   },
+   {
+    "m_id": "Lurus terus?",
+    "m_en": "Straight ahead?"
+   },
+   {
+    "m_id": "Iya, lurus terus.",
+    "m_en": "Yeah, straight ahead."
+   },
+   {
+    "m_id": "Berhenti di depan toko bunga itu ya.",
+    "m_en": "Stop in front of that flower shop."
+   },
+   {
+    "m_id": "Baik. 1.800 yen.",
+    "m_en": "Sure. 1,800 yen."
+   },
+   {
+    "m_id": "Ini, pakai ini.",
+    "m_en": "Here, keep the change."
+   },
+   {
+    "m_id": "Kembalian 3.200 yen. Terima kasih.",
+    "m_en": "Here's 3,200 yen change. Thank you."
+   }
+  ]
+ },
+ "15": {
+  "reibun": [
+   {
+    "m_id": "Boleh minta katalog ini? Boleh, silakan.",
+    "m_en": "Can I take this catalog? Sure, go ahead."
+   },
+   {
+    "m_id": "Boleh pinjam kamus ini? Maaf, agak susah... lagi saya pakai.",
+    "m_en": "Can I borrow this dictionary? Sorry, not right now... I'm using it."
+   },
+   {
+    "m_id": "Nggak boleh main di sini. Iya.",
+    "m_en": "You can't play here. Understood."
+   },
+   {
+    "m_id": "Tahu nomor telepon kantor kota? Nggak tahu.",
+    "m_en": "Know the city office's phone number? No."
+   },
+   {
+    "m_id": "Maria tinggal di mana? Di Osaka.",
+    "m_en": "Where does Maria live? In Osaka."
+   },
+   {
+    "m_id": "Wang udah nikah? Belum, masih single.",
+    "m_en": "Is Wang married? No, single."
+   },
+   {
+    "m_id": "Kerjaannya apa? Guru. Ngajar di SMA.",
+    "m_en": "What do you do? Teacher. I teach at a high school."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Filmnya bagus ya.",
+    "m_en": "Good movie, huh."
+   },
+   {
+    "m_id": "Iya. Aku jadi inget keluarga.",
+    "m_en": "Yeah. It made me think of my family."
+   },
+   {
+    "m_id": "Oh ya. Keluarga Miller gimana?",
+    "m_en": "I see. What about your family?"
+   },
+   {
+    "m_id": "Ada orang tua sama 1 kakak perempuan.",
+    "m_en": "My parents and one older sister."
+   },
+   {
+    "m_id": "Mereka di mana?",
+    "m_en": "Where are they?"
+   },
+   {
+    "m_id": "Orang tua tinggal dekat New York. Kakak kerja di London. Keluarga Kimura gimana?",
+    "m_en": "My parents live near New York. My sister works in London. What about your family?"
+   },
+   {
+    "m_id": "3 orang. Bapak pegawai bank. Ibu ngajar bahasa Inggris di SMA.",
+    "m_en": "Three. Dad's a bank employee. Mom teaches English at a high school."
+   }
+  ]
+ },
+ "16": {
+  "reibun": [
+   {
+    "m_id": "Kemarin ngapain? Ke perpus, pinjam buku, terus ketemu teman.",
+    "m_en": "What'd you do yesterday? Went to the library, borrowed books, then met a friend."
+   },
+   {
+    "m_id": "Ke kampus gimana caranya? Dari Stasiun Kyoto naik bus 16, turun di depan kampus.",
+    "m_en": "How do you get to campus? Bus 16 from Kyoto Station, get off in front of the campus."
+   },
+   {
+    "m_id": "Sekarang mau lihat-lihat Istana Osaka? Nggak. Makan siang dulu baru jalan-jalan.",
+    "m_en": "Touring Osaka Castle now? No. Lunch first, then the tour."
+   },
+   {
+    "m_id": "Maria yang mana? Yang rambutnya panjang itu.",
+    "m_en": "Which one's Maria? The one with long hair."
+   },
+   {
+    "m_id": "Sepedanya Taro yang mana? Yang biru dan baru itu.",
+    "m_en": "Which one's Taro's bike? The blue new one."
+   },
+   {
+    "m_id": "Nara kotanya gimana? Tenang dan bersih.",
+    "m_en": "What's Nara like? A quiet, clean town."
+   },
+   {
+    "m_id": "Itu siapa? Karina. Orang Indonesia, mahasiswa asing di Universitas Fuji.",
+    "m_en": "Who's that? Karina. Indonesian, an exchange student at Fuji University."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Maaf, tolong ajarin cara pakainya sebentar.",
+    "m_en": "Sorry, show me how to use this for a sec."
+   },
+   {
+    "m_id": "Mau tarik tunai?",
+    "m_en": "Withdrawing?"
+   },
+   {
+    "m_id": "Iya.",
+    "m_en": "Yeah."
+   },
+   {
+    "m_id": "Kalau gitu, tekan ini dulu.",
+    "m_en": "Okay, press this first."
+   },
+   {
+    "m_id": "Iya.",
+    "m_en": "Okay."
+   },
+   {
+    "m_id": "Terus masukin kartu ATM-nya di sini, tekan PIN-nya.",
+    "m_en": "Then insert your card here and enter your PIN."
+   },
+   {
+    "m_id": "Iya. Udah.",
+    "m_en": "Okay. Done."
+   },
+   {
+    "m_id": "Sekarang tekan jumlahnya.",
+    "m_en": "Now enter the amount."
+   },
+   {
+    "m_id": "50 ribu yen, tapi 5...",
+    "m_en": "50,000 yen, but 5..."
+   },
+   {
+    "m_id": "Tekan \"man\" sama \"yen\" ini. Habis itu tekan tombol \"konfirmasi\".",
+    "m_en": "Press this \"ten thousand\" and \"yen\". Then press the confirm button."
+   },
+   {
+    "m_id": "Oke. Makasih banyak.",
+    "m_en": "Okay. Thanks a lot."
+   }
+  ]
+ },
+ "17": {
+  "reibun": [
+   {
+    "m_id": "Jangan parkir mobil di situ ya. Maaf.",
+    "m_en": "Don't park the car there. Sorry."
+   },
+   {
+    "m_id": "Udah jam 12 lho. Sendirian aman? Iya, jangan khawatir. Aku pulang naik taksi.",
+    "m_en": "It's 12 already. You okay alone? Yeah, don't worry. I'll take a taxi home."
+   },
+   {
+    "m_id": "Malam ini minum yuk? Maaf, besok harus dinas ke Hong Kong. Jadi aku pulang cepat.",
+    "m_en": "Drinks tonight? Sorry, I have to go to Hong Kong on business tomorrow. So I'm heading home early."
+   },
+   {
+    "m_id": "Anak-anak juga harus bayar? Nggak, nggak perlu bayar.",
+    "m_en": "Do kids have to pay too? No, they don't."
+   },
+   {
+    "m_id": "Laporannya harus dikumpul paling lambat kapan? Paling lambat Jumat ya.",
+    "m_en": "When's the report due by? By Friday, please."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Ada keluhan apa?",
+    "m_en": "What's wrong?"
+   },
+   {
+    "m_id": "Dari kemarin tenggorokan sakit, dan agak demam juga.",
+    "m_en": "My throat's been sore since yesterday, and I have a slight fever."
+   },
+   {
+    "m_id": "Oh gitu. Buka mulutnya sebentar ya.",
+    "m_en": "I see. Open your mouth a sec."
+   },
+   {
+    "m_id": "Masuk angin ya. Istirahat dulu 2-3 hari.",
+    "m_en": "It's a cold. Rest up for two or three days."
+   },
+   {
+    "m_id": "Eh, besok saya harus dinas ke Tokyo.",
+    "m_en": "Um, I have to go to Tokyo on business tomorrow."
+   },
+   {
+    "m_id": "Kalau gitu, hari ini minum obatnya, terus tidur cepat ya.",
+    "m_en": "Then take your medicine today and get to bed early."
+   },
+   {
+    "m_id": "Baik.",
+    "m_en": "Okay."
+   },
+   {
+    "m_id": "Oh iya, malam ini jangan mandi air panas ya.",
+    "m_en": "Oh, and don't take a bath tonight."
+   },
+   {
+    "m_id": "Baik, ngerti.",
+    "m_en": "Got it."
+   },
+   {
+    "m_id": "Ya sudah, semoga cepat sembuh.",
+    "m_en": "Alright, take care."
+   },
+   {
+    "m_id": "Makasih banyak, dok.",
+    "m_en": "Thank you very much."
+   }
+  ]
+ },
+ "18": {
+  "reibun": [
+   {
+    "m_id": "Bisa nyetir mobil? Bisa.",
+    "m_en": "Can you drive? Yes."
+   },
+   {
+    "m_id": "Maria bisa naik sepeda? Nggak bisa.",
+    "m_en": "Can Maria ride a bike? No."
+   },
+   {
+    "m_id": "Istana Osaka bisa dikunjungi sampai jam berapa? Sampai jam 5.",
+    "m_en": "How late can you tour Osaka Castle? Until 5."
+   },
+   {
+    "m_id": "Bisa bayar pakai kartu? Maaf, tolong tunai ya.",
+    "m_en": "Can I pay by card? Sorry, cash please."
+   },
+   {
+    "m_id": "Hobinya apa? Ngumpulin jam tangan antik.",
+    "m_en": "Your hobby? Collecting old watches."
+   },
+   {
+    "m_id": "Anak Jepang harus bisa hiragana sebelum masuk sekolah? Nggak, nggak harus.",
+    "m_en": "Do Japanese kids have to know hiragana before school? No, they don't."
+   },
+   {
+    "m_id": "Sebelum makan, minum obat ini ya. Baik.",
+    "m_en": "Take this medicine before meals. Got it."
+   },
+   {
+    "m_id": "Kapan nikahnya? Nikah 3 tahun lalu.",
+    "m_en": "When'd you get married? Three years ago."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Hobi Santos apa?",
+    "m_en": "What's your hobby, Santos?"
+   },
+   {
+    "m_id": "Fotografi.",
+    "m_en": "Photography."
+   },
+   {
+    "m_id": "Motret apa biasanya?",
+    "m_en": "What do you shoot?"
+   },
+   {
+    "m_id": "Foto hewan. Terutama kuda.",
+    "m_en": "Animals. Especially horses."
+   },
+   {
+    "m_id": "Wah, menarik tuh. Sejak ke Jepang udah motret kuda?",
+    "m_en": "Wow, interesting. Shot any horses since coming to Japan?"
+   },
+   {
+    "m_id": "Belum. Di Jepang susah banget ketemu kuda.",
+    "m_en": "Nope. It's hard to find horses in Japan."
+   },
+   {
+    "m_id": "Di Hokkaido banyak lho kudanya.",
+    "m_en": "There are tons of horses in Hokkaido."
+   },
+   {
+    "m_id": "Beneran? Kalau gitu libur musim panas aku pasti mau ke sana.",
+    "m_en": "Really? Then I definitely wanna go there over summer break."
+   }
+  ]
+ },
+ "19": {
+  "reibun": [
+   {
+    "m_id": "Udah pernah ke Hokkaido? Pernah sekali. 2 tahun lalu sama teman.",
+    "m_en": "Ever been to Hokkaido? Once. Two years ago with a friend."
+   },
+   {
+    "m_id": "Udah pernah naik kuda? Belum pernah sama sekali. Pengin banget.",
+    "m_en": "Ever ridden a horse? Never. Really wanna try."
+   },
+   {
+    "m_id": "Libur musim dingin ngapain? Lihat-lihat kuil sama jinja di Kyoto, terus pesta sama teman.",
+    "m_en": "What'd you do over winter break? Visited temples and shrines in Kyoto, partied with friends."
+   },
+   {
+    "m_id": "Di Jepang mau ngapain? Mau jalan-jalan, belajar upacara teh.",
+    "m_en": "What do you wanna do in Japan? Travel, learn tea ceremony."
+   },
+   {
+    "m_id": "Kondisi badan gimana? Alhamdulillah udah mendingan.",
+    "m_en": "How're you feeling? Thanks, much better now."
+   },
+   {
+    "m_id": "Bahasa Jepangnya makin jago ya. Makasih. Tapi masih jauh lah.",
+    "m_en": "Your Japanese's getting good. Thanks. Still a long way to go."
+   },
+   {
+    "m_id": "Teresa pengin jadi apa? Pengin jadi dokter.",
+    "m_en": "What do you wanna be, Teresa? A doctor."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Bersulang!",
+    "m_en": "Cheers!"
+   },
+   {
+    "m_id": "Maria, makannya dikit ya.",
+    "m_en": "Maria, you're not eating much."
+   },
+   {
+    "m_id": "Iya. Dari kemarin aku lagi diet.",
+    "m_en": "Yeah. I've been dieting since yesterday."
+   },
+   {
+    "m_id": "Oh ya. Aku juga pernah diet lho.",
+    "m_en": "I see. I've dieted too, you know."
+   },
+   {
+    "m_id": "Diet kayak apa?",
+    "m_en": "What kind of diet?"
+   },
+   {
+    "m_id": "Tiap hari cuma makan apel, minum banyak air. Tapi diet yang maksa itu nggak bagus buat badan ya.",
+    "m_en": "Just apples every day, lots of water. But extreme diets aren't good for you."
+   },
+   {
+    "m_id": "Iya ya.",
+    "m_en": "True."
+   },
+   {
+    "m_id": "Maria, es krim ini enak lho.",
+    "m_en": "Maria, this ice cream's really good."
+   },
+   {
+    "m_id": "Oh ya? ... Ya udah, dietnya mulai besok aja.",
+    "m_en": "Really? ...Fine, diet starts tomorrow."
+   }
+  ]
+ },
+ "20": {
+  "reibun": [
+   {
+    "m_id": "Makan es krim? Iya, makan.",
+    "m_en": "Eating ice cream? Yeah."
+   },
+   {
+    "m_id": "Guntingnya ada di situ? Nggak, nggak ada.",
+    "m_en": "Scissors over there? Nope, not there."
+   },
+   {
+    "m_id": "Kemarin ketemu Kimura? Nggak, nggak ketemu.",
+    "m_en": "See Kimura yesterday? Nope."
+   },
+   {
+    "m_id": "Kare itu enak? Iya, pedes tapi enak.",
+    "m_en": "That curry good? Yeah, spicy but good."
+   },
+   {
+    "m_id": "Besok pada ke Kyoto nggak? Ikut, boleh tuh.",
+    "m_en": "Everyone going to Kyoto tomorrow? Sure, I'm in."
+   },
+   {
+    "m_id": "Mau makan apa? Perut udah kenyang, jadi nggak mau makan apa-apa.",
+    "m_en": "What do you wanna eat? I'm full, so nothing."
+   },
+   {
+    "m_id": "Sekarang senggang? Iya, senggang. Kenapa? Bantuin sebentar.",
+    "m_en": "Free right now? Yeah. Why? Give me a hand."
+   },
+   {
+    "m_id": "Bawa kamus? Nggak, nggak bawa.",
+    "m_en": "Got a dictionary? Nope."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Libur musim panas pulang ke negara?",
+    "m_en": "Going home for summer break?"
+   },
+   {
+    "m_id": "Nggak. Pengin sih, tapi...",
+    "m_en": "No. I want to, but..."
+   },
+   {
+    "m_id": "Oh gitu. Tawapon, udah pernah naik Gunung Fuji?",
+    "m_en": "I see. Tawapon, ever climbed Mt. Fuji?"
+   },
+   {
+    "m_id": "Belum.",
+    "m_en": "Nope."
+   },
+   {
+    "m_id": "Kalau gitu, gimana kalau berangkat bareng?",
+    "m_en": "Then how about we go together?"
+   },
+   {
+    "m_id": "Boleh. Kira-kira kapan?",
+    "m_en": "Sure. Around when?"
+   },
+   {
+    "m_id": "Awal Agustus gimana?",
+    "m_en": "How's early August?"
+   },
+   {
+    "m_id": "Oke.",
+    "m_en": "Works for me."
+   },
+   {
+    "m_id": "Ya udah, aku cari-cari info dulu, nanti aku telepon lagi ya.",
+    "m_en": "Alright, I'll look into it and call you again."
+   },
+   {
+    "m_id": "Makasih. Aku tunggu ya.",
+    "m_en": "Thanks. I'll wait."
+   }
+  ]
+ },
+ "21": {
+  "reibun": [
+   {
+    "m_id": "Miller di mana? Kayaknya udah pulang deh.",
+    "m_en": "Where's Miller? I think he already went home."
+   },
+   {
+    "m_id": "Miller udah tahu berita ini? Kayaknya belum tahu.",
+    "m_en": "Does Miller know this news? I don't think so."
+   },
+   {
+    "m_id": "Kerja sama keluarga, mana yang lebih penting? Dua-duanya penting sih.",
+    "m_en": "Work or family, which matters more? Both, I think."
+   },
+   {
+    "m_id": "Soal Jepang gimana menurutmu? Menurutku harga-harga mahal.",
+    "m_en": "What do you think about Japan? Prices are high, I think."
+   },
+   {
+    "m_id": "Sebelum makan doa dulu? Nggak sih, tapi bilang \"itadakimasu\".",
+    "m_en": "Do you pray before eating? No, but I say itadakimasu."
+   },
+   {
+    "m_id": "Putri Kaguya bilang \"aku harus pulang ke bulan\". Terus dia pulang ke bulan. Tamat. Tamat? Bu, aku juga mau ke bulan.",
+    "m_en": "Princess Kaguya said \"I must return to the moon.\" And she went back. The end. The end? Mom, I wanna go to the moon too."
+   },
+   {
+    "m_id": "Di rapat nyampein pendapat? Iya. Aku bilang fotokopi kebanyakan yang nggak perlu.",
+    "m_en": "Say anything at the meeting? Yeah. I said there's too much wasted photocopying."
+   },
+   {
+    "m_id": "Juli di Kyoto ada festival kan? Iya, ada.",
+    "m_en": "There's a festival in Kyoto in July, right? Yeah, there is."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Oh, Santos. Lama nggak ketemu.",
+    "m_en": "Oh, Santos. Long time no see."
+   },
+   {
+    "m_id": "Oh, Matsumoto. Apa kabar?",
+    "m_en": "Oh, Matsumoto. How are you?"
+   },
+   {
+    "m_id": "Baik. Minum bir dulu yuk?",
+    "m_en": "Good. Wanna grab a beer?"
+   },
+   {
+    "m_id": "Boleh tuh.",
+    "m_en": "Sounds good."
+   },
+   {
+    "m_id": "Malam ini jam 10 ada pertandingan sepak bola Jepang lawan Brasil lho.",
+    "m_en": "There's a Japan vs Brazil soccer match at 10 tonight."
+   },
+   {
+    "m_id": "Oh iya ya. Santos, menurutmu siapa yang menang?",
+    "m_en": "Oh right. Santos, who do you think'll win?"
+   },
+   {
+    "m_id": "Brasil dong, jelas.",
+    "m_en": "Brazil, obviously."
+   },
+   {
+    "m_id": "Iya sih. Tapi akhir-akhir ini Jepang juga makin kuat lho.",
+    "m_en": "True. But Japan's gotten stronger lately."
+   },
+   {
+    "m_id": "Iya, aku juga mikir gitu, tapi... Eh, aku harus pulang nih...",
+    "m_en": "Yeah, I think so too, but... Oh, I gotta go home..."
+   },
+   {
+    "m_id": "Iya, yuk pulang.",
+    "m_en": "Yeah, let's head out."
+   }
+  ]
+ },
+ "22": {
+  "reibun": [
+   {
+    "m_id": "Ini foto yang diambil di Tembok Besar China. Oh ya? Keren.",
+    "m_en": "This is a photo I took at the Great Wall. Really? Cool."
+   },
+   {
+    "m_id": "Lukisan yang digambar Karina yang mana? Yang itu. Lukisan laut itu.",
+    "m_en": "Which painting did Karina do? That one. The sea painting."
+   },
+   {
+    "m_id": "Orang yang pakai kimono itu siapa? Kimura.",
+    "m_en": "Who's the person wearing that kimono? Kimura."
+   },
+   {
+    "m_id": "Yamada, pertama kali ketemu istri di mana? Di Istana Osaka.",
+    "m_en": "Yamada, where'd you first meet your wife? Osaka Castle."
+   },
+   {
+    "m_id": "Konser yang kamu datangi sama Kimura gimana? Bagus banget.",
+    "m_en": "How was the concert you went to with Kimura? Really good."
+   },
+   {
+    "m_id": "Kenapa? Payung yang kemarin aku beli hilang.",
+    "m_en": "What happened? I lost the umbrella I bought yesterday."
+   },
+   {
+    "m_id": "Pengin rumah kayak apa? Pengin yang punya halaman luas.",
+    "m_en": "What kind of house do you want? One with a big yard."
+   },
+   {
+    "m_id": "Minggu mau nonton bola? Maaf. Minggu aku ada janji ketemu teman.",
+    "m_en": "Wanna go watch soccer Sunday? Sorry. I've got plans to meet a friend Sunday."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Cari kamar kayak apa?",
+    "m_en": "What kind of place are you looking for?"
+   },
+   {
+    "m_id": "Hmm. Sewanya sekitar 80 ribu yen, dan nggak terlalu jauh dari stasiun.",
+    "m_en": "Well. Around 80,000 yen rent, and not too far from the station."
+   },
+   {
+    "m_id": "Kalau ini gimana? 10 menit dari stasiun, sewanya 83.000 yen.",
+    "m_en": "How about this one? Ten minutes from the station, 83,000 yen."
+   },
+   {
+    "m_id": "Dapur-dining sama kamar Jepang ya. Maaf, ini apa?",
+    "m_en": "A dining kitchen and a Japanese room. Sorry, what's this?"
+   },
+   {
+    "m_id": "Oshiire. Tempat naruh futon.",
+    "m_en": "A closet. Where you put the futon."
+   },
+   {
+    "m_id": "Oh gitu. Kamar ini bisa dilihat hari ini?",
+    "m_en": "I see. Can I see this room today?"
+   },
+   {
+    "m_id": "Bisa. Berangkat sekarang?",
+    "m_en": "Sure. Shall we go now?"
+   },
+   {
+    "m_id": "Iya, tolong.",
+    "m_en": "Yes, please."
+   }
+  ]
+ },
+ "23": {
+  "reibun": [
+   {
+    "m_id": "Sering nonton TV? Hmm. Kalau ada pertandingan bisbol, nonton.",
+    "m_en": "Watch TV a lot? Hmm. When there's a baseball game on."
+   },
+   {
+    "m_id": "Kalau kulkas kosong, ngapain? Ke restoran deket situ.",
+    "m_en": "What do you do when the fridge is empty? Go to a nearby restaurant."
+   },
+   {
+    "m_id": "Waktu keluar ruang rapat, AC-nya dimatiin? Iya, dimatiin.",
+    "m_en": "Did you turn off the AC when you left the meeting room? Yeah."
+   },
+   {
+    "m_id": "Santos beli baju sama sepatu di mana? Kalau pulang ke negara. Yang Jepang kekecilan soalnya.",
+    "m_en": "Where do you buy clothes and shoes? When I go home. Japanese ones are too small."
+   },
+   {
+    "m_id": "Itu apa? \"Genki-cha\". Diminum kalau badan kurang fit.",
+    "m_en": "What's that? Genki-cha. You drink it when you feel off."
+   },
+   {
+    "m_id": "Kalau senggang, main ke rumah? Boleh, makasih.",
+    "m_en": "Come over when you're free? Sure, thanks."
+   },
+   {
+    "m_id": "Waktu masih kuliah, pernah kerja sambilan? Pernah, kadang-kadang.",
+    "m_en": "Did you work part-time when you were a student? Yeah, sometimes."
+   },
+   {
+    "m_id": "Air panasnya nggak keluar. Tekan situ, keluar deh.",
+    "m_en": "No hot water coming out. Press there, it'll come out."
+   },
+   {
+    "m_id": "Permisi, kantor kecamatan di mana? Lurus terus jalan ini, nanti di kiri. Gedung yang tua.",
+    "m_en": "Excuse me, where's the city office? Go straight down this road, it's on your left. The old building."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Halo, Perpustakaan Midori.",
+    "m_en": "Hello, Midori Library."
+   },
+   {
+    "m_id": "Eh, ke sana gimana caranya?",
+    "m_en": "Um, how do I get there?"
+   },
+   {
+    "m_id": "Dari Stasiun Honda naik bus 16, turun di Perpustakaan-mae. Pemberhentian ketiga.",
+    "m_en": "Bus 16 from Honda Station, get off at Library-mae. Third stop."
+   },
+   {
+    "m_id": "Ketiga ya.",
+    "m_en": "Third stop, got it."
+   },
+   {
+    "m_id": "Iya. Pas turun, di depan ada taman. Perpustakaannya gedung putih di dalam taman itu.",
+    "m_en": "Right. When you get off, there's a park in front. The library's the white building inside the park."
+   },
+   {
+    "m_id": "Ngerti. Terus kalau mau pinjam buku, perlu apa?",
+    "m_en": "Got it. And what do I need to borrow books?"
+   },
+   {
+    "m_id": "Bawa sesuatu yang ada nama sama alamatnya ya.",
+    "m_en": "Bring something with your name and address on it."
+   },
+   {
+    "m_id": "Baik. Makasih banyak.",
+    "m_en": "Okay. Thanks a lot."
+   }
+  ]
+ },
+ "24": {
+  "reibun": [
+   {
+    "m_id": "Taro suka nenek? Iya. Nenek selalu kasih kue.",
+    "m_en": "Taro, you like grandma? Yeah. Grandma always gives me sweets."
+   },
+   {
+    "m_id": "Wine-nya enak ya. Iya, dikasih Sato. Wine Prancis.",
+    "m_en": "Good wine. Yeah, Sato gave it to me. French wine."
+   },
+   {
+    "m_id": "Miller, masakan pesta kemarin bikin sendiri semua? Nggak, dibantuin Wang.",
+    "m_en": "Miller, you make all the party food yourself yesterday? No, Wang helped me."
+   },
+   {
+    "m_id": "Naik kereta? Nggak. Yamada nganterin naik mobil.",
+    "m_en": "Go by train? No. Yamada gave me a ride."
+   },
+   {
+    "m_id": "Hari Ibu, Taro ngapain buat ibu? Main piano buat ibu.",
+    "m_en": "Taro, what do you do for your mom on Mother's Day? I play piano for her."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Wang, Minggu pindahan ya. Aku bantuin ya?",
+    "m_en": "Wang, moving Sunday, right? Want me to help?"
+   },
+   {
+    "m_id": "Makasih. Kalau gitu, maaf ya, sekitar jam 9 ya.",
+    "m_en": "Thanks. Then, sorry to ask, around 9 please."
+   },
+   {
+    "m_id": "Selain aku, siapa lagi yang bantuin?",
+    "m_en": "Who else is coming to help?"
+   },
+   {
+    "m_id": "Yamada sama Miller mau datang bantuin.",
+    "m_en": "Yamada and Miller are coming to help."
+   },
+   {
+    "m_id": "Mobilnya gimana?",
+    "m_en": "What about a car?"
+   },
+   {
+    "m_id": "Minjem mobilnya Yamada.",
+    "m_en": "Yamada's lending me his car."
+   },
+   {
+    "m_id": "Makan siangnya gimana?",
+    "m_en": "What about lunch?"
+   },
+   {
+    "m_id": "Hmm...",
+    "m_en": "Hmm..."
+   },
+   {
+    "m_id": "Aku bawain bento ya?",
+    "m_en": "Want me to bring bento?"
+   },
+   {
+    "m_id": "Maaf ya, tolong.",
+    "m_en": "Sorry for the trouble, please do."
+   },
+   {
+    "m_id": "Ya udah, sampai Minggu.",
+    "m_en": "Alright, see you Sunday."
+   }
+  ]
+ },
+ "25": {
+  "reibun": [
+   {
+    "m_id": "Kalau punya 100 juta yen, mau ngapain? Mau bangun sekolah.",
+    "m_en": "If you had 100 million yen, what would you do? Build a school."
+   },
+   {
+    "m_id": "Kalau kereta sama bus nggak jalan, gimana? Jalan kaki pulang.",
+    "m_en": "What if the trains and buses stop? Walk home."
+   },
+   {
+    "m_id": "Toko sepatu baru itu banyak sepatu bagus lho. Oh ya. Kalau murah, mau beli.",
+    "m_en": "That new shoe store has lots of good shoes. Really? If they're cheap, I'd buy some."
+   },
+   {
+    "m_id": "Besok juga harus datang? Kalau nggak bisa, datang minggu depan aja.",
+    "m_en": "Do I have to come tomorrow too? If you can't, come next week."
+   },
+   {
+    "m_id": "Nama anaknya udah dipikirin? Udah. Kalau laki-laki, \"Hikaru\". Kalau perempuan, \"Aya\".",
+    "m_en": "Thought of a name for the baby yet? Yeah. If it's a boy, Hikaru. If a girl, Aya."
+   },
+   {
+    "m_id": "Habis kuliah langsung kerja? Nggak. Mau keliling berbagai negara sekitar 1 tahun.",
+    "m_en": "Work right after graduating? No. I wanna travel around for about a year."
+   },
+   {
+    "m_id": "Pak, aku nggak ngerti arti kata ini. Udah lihat kamus? Udah. Tapi tetep nggak ngerti.",
+    "m_en": "Sir, I don't get what this word means. Did you check the dictionary? Yeah. But I still don't get it."
+   },
+   {
+    "m_id": "Kalau panas, nyalain AC? Nggak, walau panas tetep nggak nyalain. Nggak bagus buat badan soalnya.",
+    "m_en": "Turn on the AC when it's hot? No, even when it's hot I don't. Not good for you."
+   }
+  ],
+  "kaiwa": [
+   {
+    "m_id": "Selamat ya atas pindah tugasnya.",
+    "m_en": "Congrats on the transfer."
+   },
+   {
+    "m_id": "Makasih.",
+    "m_en": "Thanks."
+   },
+   {
+    "m_id": "Kalau Miller pindah ke Tokyo, pasti sepi ya.",
+    "m_en": "It'll be lonely once you move to Tokyo."
+   },
+   {
+    "m_id": "Iya ya.",
+    "m_en": "Yeah."
+   },
+   {
+    "m_id": "Walau udah di Tokyo, jangan lupa Osaka ya.",
+    "m_en": "Even in Tokyo, don't forget Osaka."
+   },
+   {
+    "m_id": "Tentu. Kalian kalau ada waktu, mampir ke Tokyo ya.",
+    "m_en": "Of course. If you guys have time, come visit Tokyo."
+   },
+   {
+    "m_id": "Miller juga kalau ke Osaka, telepon ya. Minum bareng.",
+    "m_en": "Miller, call us when you're in Osaka. Let's grab a drink."
+   },
+   {
+    "m_id": "Iya, pasti. Kalian udah banyak banget bantu aku.",
+    "m_en": "Definitely. You've all helped me so much."
+   },
+   {
+    "m_id": "Semangat ya. Jaga kesehatan.",
+    "m_en": "Good luck. Take care of yourself."
+   },
+   {
+    "m_id": "Iya. Kalian juga, jaga diri baik-baik.",
+    "m_en": "You too. Take care, everyone."
+   }
+  ]
+ },
  "_readme": "Arti kasual (tidak baku) per baris 例文 & 会話. Kunci = nomor bab. reibun: array sejajar dengan chapter.reibun (index 0 = no 1). kaiwa: array sejajar dengan chapter.conversation.lines. m_id = Indonesia kasual, m_en = English casual. Ditulis manual — bukan terjemahan mesin."
 }
