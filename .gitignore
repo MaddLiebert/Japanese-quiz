@@ -62,3 +62,7 @@ scripts/.scramble.jsonl
 
 # Kredensial lokal (JANGAN commit)
 .env.local
+
+# Buku MNN (hak cipta 3A Corporation) — PDF 120MB, JANGAN masuk git.
+# Hanya dipakai sebagai sumber bacaan lokal untuk menyusun materi kurikulum.
+kurikulum mnn/
