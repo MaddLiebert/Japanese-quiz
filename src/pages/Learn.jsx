@@ -3,10 +3,11 @@ import { motion } from "motion/react";
 import { useNavigate } from "react-router-dom";
 import hiraganaData from "../data/hiragana.json";
 import katakanaData from "../data/katakana.json";
+import katakanaSpecial from "../data/katakanaSpecial.json";
 import kotobaData from "../data/kotoba.json";
 import grammarData from "../data/grammar.json";
 import kanjiData from "../data/kanji.json";
-import syllabusData from "../data/syllabus.json";
+import curriculumData from "../data/curriculum.json";
 import { useItemProgress } from "../features/progress/ProgressContext";
 import { Flashcard } from "../features/learn/Flashcard";
 import { Button } from "../components/ui/Button";
@@ -117,7 +118,13 @@ export function Learn() {
               { id: 'seion', label: 'Seion (Basic)' },
               { id: 'dakuon', label: 'Dakuon (゛)' },
               { id: 'handakuon', label: 'Handakuon (゜)' },
-              { id: 'yoon', label: 'Yoon (ゃゅょ)' }
+              { id: 'yoon', label: 'Yoon (ゃゅょ)' },
+              // v3.0: bunyi serapan hanya ada di katakana (ファ/ティ/ヴ/シェ…).
+              // Tidak dirender di hiragana — bukan disabled, biar tidak memancing
+              // "kok tombolnya kosong".
+              ...(activeKanaType === 'katakana'
+                ? [{ id: 'modern', label: language === 'id' ? 'Modern (serapan)' : 'Modern (loanwords)' }]
+                : [])
             ].map(type => (
               <button
                 key={type.id}
@@ -137,34 +144,37 @@ export function Learn() {
         {activeKanaType === 'poem' ? (
           <PoemReader />
         ) : activeKanaType === 'kurikulum' ? (
-          <div className="flex flex-col gap-4 sm:gap-6">
-            {syllabusData.map(chapter => (
-              <motion.div
-                key={chapter.chapter}
-                whileHover={{ x: 4 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => handleRowSelect(chapter.chapter)}
-                className="bg-kinari border-[3px] border-sumi shadow-[6px_6px_0_0_rgba(var(--sumi-val),1)] hover:shadow-[2px_2px_0_0_rgba(var(--sumi-val),1)] transition-all cursor-pointer p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between relative overflow-hidden group gap-4"
-              >
-                <div className="absolute inset-0 bg-seigaiha opacity-[0.03] group-hover:opacity-10 transition-opacity"></div>
-                <div className="relative z-10 flex flex-col gap-2">
-                  <div className="text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-shu bg-shu/10 px-3 py-1 w-fit border-[2px] border-shu/20">
-                    {language === 'id' ? 'Bab' : 'Chapter'} {chapter.chapter}
+                  <div className="flex flex-col gap-4 sm:gap-6">
+                    {curriculumData.chapters.map(chapter => (
+                      <motion.div
+                        key={chapter.chapter}
+                        whileHover={{ x: 4 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => navigate(`/kurikulum/${chapter.chapter}`)}
+                        className="bg-kinari border-[3px] border-sumi shadow-[6px_6px_0_0_rgba(var(--sumi-val),1)] hover:shadow-[2px_2px_0_0_rgba(var(--sumi-val),1)] transition-all cursor-pointer p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between relative overflow-hidden group gap-4"
+                      >
+                        <div className="absolute inset-0 bg-seigaiha opacity-[0.03] group-hover:opacity-10 transition-opacity"></div>
+                        <div className="relative z-10 flex flex-col gap-2 min-w-0">
+                          <div className="text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-shu bg-shu/10 px-3 py-1 w-fit border-[2px] border-shu/20">
+                            {language === 'id' ? 'Bab' : 'Chapter'} {chapter.chapter}
+                          </div>
+                          <h2 className="text-2xl sm:text-3xl font-serif font-black text-sumi break-words">
+                            {chapter.title}
+                          </h2>
+                          <p className="text-sm font-medium text-sumi/70">
+                            {chapter.title_id}
+                          </p>
+                          <p className="text-[11px] font-serif text-sumi/45 italic">
+                            {chapter.conversation.title}
+                          </p>
+                        </div>
+                        <div className="relative z-10 text-[10px] font-bold tracking-widest uppercase text-sumi/40 group-hover:text-ai transition-colors whitespace-nowrap text-left sm:text-right mt-4 sm:mt-0">
+                          {chapter.bunpou.length} {language === 'id' ? 'Pola' : 'Patterns'} • {chapter.kotoba.length} {language === 'id' ? 'Kata' : 'Words'}
+                        </div>
+                      </motion.div>
+                    ))}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-serif font-black text-sumi">
-                    {chapter.title}
-                  </h2>
-                  <p className="text-sm font-medium text-sumi/70">
-                    {language === 'id' ? chapter.description_id : chapter.description_en}
-                  </p>
-                </div>
-                <div className="relative z-10 text-[10px] font-bold tracking-widest uppercase text-sumi/40 group-hover:text-ai transition-colors whitespace-nowrap text-left sm:text-right mt-4 sm:mt-0">
-                  {chapter.grammar_ids.length} {language === 'id' ? 'Tata Bahasa' : 'Grammar'} • {chapter.kotoba_ids.length} {language === 'id' ? 'Kosakata' : 'Kotoba'}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        ) : (
+                ) : (
           <>
             {/* Search Bar */}
             <div className="mb-8 max-w-md relative">
@@ -183,6 +193,29 @@ export function Learn() {
         {filteredRows.length === 0 && (
           <div className="py-12 text-center text-sumi/60 font-bold uppercase tracking-widest text-sm">
             {language === 'id' ? 'Kategori tidak ditemukan.' : 'No categories found.'}
+          </div>
+        )}
+
+        {/* v3.0: ッ (sokuon) & ー (chōon) bukan suku kata → tidak masuk kuis romaji,
+            jadi tidak ada di katakana.json. Ditampilkan di sini sebagai penjelasan
+            supaya pemain tetap belajar konsepnya. */}
+        {(activeKanaType === 'katakana') && (
+          <div className="mb-6 border-[2px] border-sumi/25 bg-kinari-light p-5">
+            <p className="mb-3 font-sans text-[0.65rem] font-bold uppercase tracking-[0.3em] text-renga">
+              {language === 'id' ? 'Bukan suku kata' : 'Not a syllable'}
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
+              {katakanaSpecial.map((s) => (
+                <div key={s.id} className="flex items-start gap-3">
+                  <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center border-[2px] border-sumi bg-sumi font-serif text-2xl text-kinari-light">
+                    {s.char}
+                  </span>
+                  <p className="max-w-xs font-sans text-xs leading-relaxed text-sumi/70">
+                    {language === 'id' ? s.note_id : s.note_en}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -241,10 +274,18 @@ export function Learn() {
   const isKurikulum = activeKanaType === 'kurikulum';
   let rowKana = [];
   if (isKurikulum && selectedRow) {
-    const chapter = syllabusData.find(c => c.chapter === selectedRow);
-    const combinedIds = [...(chapter?.grammar_ids || []), ...(chapter?.kotoba_ids || [])];
-    const allData = [...decorateKotobaItems(kotobaData, kotobaKanjiData), ...grammarData];
-    rowKana = allData.filter(item => combinedIds.includes(item.id));
+    // Kartu bab dari curriculum.json. 語彙 di sana bentuknya {w,k,m} (dari buku),
+    // bukan item kotoba.json yang punya id. Jadi dipetakan ke bentuk kartu:
+    // depan = bentuk kanji/kana, belakang = arti Indonesia.
+    const chapter = curriculumData.chapters.find(c => c.chapter === selectedRow);
+    rowKana = (chapter?.kotoba || []).map((w, i) => ({
+      id: `mnn_c${selectedRow}_${i}`,
+      char: w.k || w.w,
+      romaji: w.k ? w.w : '',
+      meaning: w.en,
+      meaning_id: w.m,
+      type: 'kotoba',
+    }));
   } else {
     rowKana = (activeKanaType === 'kotoba' || activeKanaType === 'grammar' || activeKanaType === 'kanji')
       ? activeData.filter(k => k.category === selectedRow)

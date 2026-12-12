@@ -10,19 +10,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "わたしは マイク・ミラーです。"
+     "text": "わたしは マイク・ミラーです。",
+     "note": "g:g_wa_topic"
     },
     {
      "no": 2,
-     "text": "サントスさんは 学生じゃ ありません。（では）"
+     "text": "サントスさんは 学生じゃ ありません。（では）",
+     "note": "g:g_wa_topic"
     },
     {
      "no": 3,
-     "text": "ミラーさんは 会社員ですか。"
+     "text": "ミラーさんは 会社員ですか。",
+     "note": "g:g_wa_topic"
     },
     {
      "no": 4,
-     "text": "サントスさんも 会社員です。"
+     "text": "サントスさんも 会社員です。",
+     "note": "g:g_mo_also"
     }
    ],
    "grammarIds": [
@@ -376,15 +380,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "これは 辞書です。"
+     "text": "これは 辞書です。",
+     "note": "g:g_no_possession"
     },
     {
      "no": 2,
-     "text": "それは わたしの 傘です。"
+     "text": "それは わたしの 傘です。",
+     "note": "g:g_no_possession"
     },
     {
      "no": 3,
-     "text": "この 本は わたしのです。"
+     "text": "この 本は わたしのです。",
+     "note": "g:g_no_possession"
     }
    ],
    "grammarIds": [
@@ -650,11 +657,13 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "ここは 食堂です。"
+     "text": "ここは 食堂です。",
+     "note": "x:g_koko_soko_asoko"
     },
     {
      "no": 2,
-     "text": "エレベーターは あそこです。"
+     "text": "エレベーターは あそこです。",
+     "note": "x:g_koko_soko_asoko"
     }
    ],
    "grammarIds": [],
@@ -1023,15 +1032,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "今 4時5分です。"
+     "text": "今 4時5分です。",
+     "note": "g:g_ni_time"
     },
     {
      "no": 2,
-     "text": "わたしは 毎朝 6時に 起きます。"
+     "text": "わたしは 毎朝 6時に 起きます。",
+     "note": "g:g_ni_time"
     },
     {
      "no": 3,
-     "text": "わたしは きのう 勉強しました。"
+     "text": "わたしは きのう 勉強しました。",
+     "note": "g:g_adj_past"
     }
    ],
    "grammarIds": [
@@ -1470,15 +1482,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "わたしは 京都へ 行きます。"
+     "text": "わたしは 京都へ 行きます。",
+     "note": "g:g_ni_destination"
     },
     {
      "no": 2,
-     "text": "わたしは タクシーで うちへ 帰ります。"
+     "text": "わたしは タクシーで うちへ 帰ります。",
+     "note": "g:g_de_tool"
     },
     {
      "no": 3,
-     "text": "わたしは 家族と 日本へ 来ました。"
+     "text": "わたしは 家族と 日本へ 来ました。",
+     "note": "g:g_to_with"
     }
    ],
    "grammarIds": [
@@ -1934,19 +1949,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "わたしは 本を 読みます。"
+     "text": "わたしは 本を 読みます。",
+     "note": "g:g_wo_object"
     },
     {
      "no": 2,
-     "text": "わたしは 駅で 新聞を 買います。"
+     "text": "わたしは 駅で 新聞を 買います。",
+     "note": "g:g_de_place"
     },
     {
      "no": 3,
-     "text": "いっしょに 神戸へ 行きませんか。"
+     "text": "いっしょに 神戸へ 行きませんか。",
+     "note": "g:g_masenka_invite"
     },
     {
      "no": 4,
-     "text": "ちょっと 休みましょう。"
+     "text": "ちょっと 休みましょう。",
+     "note": "g:g_mashou_let"
     }
    ],
    "grammarIds": [
@@ -2366,19 +2385,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "わたしは パソコンで 映画を 見ます。"
+     "text": "わたしは パソコンで 映画を 見ます。",
+     "note": "g:g_de_tool"
     },
     {
      "no": 2,
-     "text": "わたしは 木村さんに 花を あげます。"
+     "text": "わたしは 木村さんに 花を あげます。",
+     "note": "g:g_ageru_present"
     },
     {
      "no": 3,
-     "text": "わたしは カリナさんに チョコレートを もらいました。（から）"
+     "text": "わたしは カリナさんに チョコレートを もらいました。（から）",
+     "note": "g:g_morau_present"
     },
     {
      "no": 4,
-     "text": "わたしは もう メールを 送りました。"
+     "text": "わたしは もう メールを 送りました。",
+     "note": "g:g_mou_done"
     }
    ],
    "grammarIds": [
@@ -2769,19 +2792,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "桜は きれいです。"
+     "text": "桜は きれいです。",
+     "note": "g:g_adv_naadj"
     },
     {
      "no": 2,
-     "text": "富士山は 高いです。"
+     "text": "富士山は 高いです。",
+     "note": "g:g_adv_iadj"
     },
     {
      "no": 3,
-     "text": "桜は きれいな 花です。"
+     "text": "桜は きれいな 花です。",
+     "note": "g:g_adv_naadj"
     },
     {
      "no": 4,
-     "text": "富士山は 高い 山です。"
+     "text": "富士山は 高い 山です。",
+     "note": "g:g_adv_iadj"
     }
    ],
    "grammarIds": [
@@ -3237,15 +3264,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "わたしは イタリア料理が 好きです。"
+     "text": "わたしは イタリア料理が 好きです。",
+     "note": "g:g_ga_suki"
     },
     {
      "no": 2,
-     "text": "わたしは 日本語が 少し わかります。"
+     "text": "わたしは 日本語が 少し わかります。",
+     "note": "g:g_ga_suki"
     },
     {
      "no": 3,
-     "text": "きょうは 子どもの 誕生日ですから、早く 帰ります。"
+     "text": "きょうは 子どもの 誕生日ですから、早く 帰ります。",
+     "note": "g:g_dakara_because"
     }
    ],
    "grammarIds": [
@@ -3659,19 +3689,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "あそこに コンビニが あります。"
+     "text": "あそこに コンビニが あります。",
+     "note": "g:g_ga_exist"
     },
     {
      "no": 2,
-     "text": "ロビーに 佐藤さんが います。"
+     "text": "ロビーに 佐藤さんが います。",
+     "note": "g:g_ga_exist"
     },
     {
      "no": 3,
-     "text": "東京ディズニーランドは 千葉県に あります。"
+     "text": "東京ディズニーランドは 千葉県に あります。",
+     "note": "g:g_ga_exist"
     },
     {
      "no": 4,
-     "text": "家族は ニューヨークに います。"
+     "text": "家族は ニューヨークに います。",
+     "note": "g:g_ga_exist"
     }
    ],
    "grammarIds": [
@@ -4048,11 +4082,13 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "会議室に テーブルが 7つ あります。"
+     "text": "会議室に テーブルが 7つ あります。",
+     "note": "g:g_ni_freq"
     },
     {
      "no": 2,
-     "text": "わたしは 日本に 1年 います。"
+     "text": "わたしは 日本に 1年 います。",
+     "note": "g:g_ni_freq"
     }
    ],
    "grammarIds": [
@@ -4529,19 +4565,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "きのうは 雨でした。"
+     "text": "きのうは 雨でした。",
+     "note": "g:g_adj_past"
     },
     {
      "no": 2,
-     "text": "きのうは 寒かったです。"
+     "text": "きのうは 寒かったです。",
+     "note": "g:g_adj_past"
     },
     {
      "no": 3,
-     "text": "北海道は 九州より 大きいです。"
+     "text": "北海道は 九州より 大きいです。",
+     "note": "g:g_yori_than"
     },
     {
      "no": 4,
-     "text": "わたしは 1年で 夏が いちばん 好きです。"
+     "text": "わたしは 1年で 夏が いちばん 好きです。",
+     "note": "g:g_ichiban"
     }
    ],
    "grammarIds": [
@@ -4929,15 +4969,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "わたしは 車が 欲しいです。"
+     "text": "わたしは 車が 欲しいです。",
+     "note": "g:g_tai_want"
     },
     {
      "no": 2,
-     "text": "わたしは すしを 食べたいです。（が）"
+     "text": "わたしは すしを 食べたいです。（が）",
+     "note": "g:g_tai_want"
     },
     {
      "no": 3,
-     "text": "わたしは フランスへ 料理を 習いに 行きます。"
+     "text": "わたしは フランスへ 料理を 習いに 行きます。",
+     "note": "g:g_ni_purpose"
     }
    ],
    "grammarIds": [
@@ -5285,15 +5328,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "ちょっと 待って ください。"
+     "text": "ちょっと 待って ください。",
+     "note": "g:g_tekudasai_please"
     },
     {
      "no": 2,
-     "text": "荷物を 持ちましょうか。"
+     "text": "荷物を 持ちましょうか。",
+     "note": "g:g_mashou_let"
     },
     {
      "no": 3,
-     "text": "ミラーさんは 今 電話を かけて います。"
+     "text": "ミラーさんは 今 電話を かけて います。",
+     "note": "g:g_teiru_ing"
     }
    ],
    "grammarIds": [
@@ -5644,11 +5690,13 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "写真を 撮っても いいですか。"
+     "text": "写真を 撮っても いいですか。",
+     "note": "g:g_temoii_may"
     },
     {
      "no": 2,
-     "text": "サントスさんは 電子辞書を 持って います。"
+     "text": "サントスさんは 電子辞書を 持って います。",
+     "note": "g:g_teiru_ing"
     }
    ],
    "grammarIds": [
@@ -5908,19 +5956,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "朝 ジョギングを して、シャワーを 浴びて、会社へ 行きます。"
+     "text": "朝 ジョギングを して、シャワーを 浴びて、会社へ 行きます。",
+     "note": "g:g_tekara_after"
     },
     {
      "no": 2,
-     "text": "コンサートが 終わってから、レストランで 食事しました。"
+     "text": "コンサートが 終わってから、レストランで 食事しました。",
+     "note": "g:g_tekara_after"
     },
     {
      "no": 3,
-     "text": "大阪は 食べ物が おいしいです。"
+     "text": "大阪は 食べ物が おいしいです。",
+     "note": "g:g_adv_iadj"
     },
     {
      "no": 4,
-     "text": "この 部屋は 広くて、明るいです。"
+     "text": "この 部屋は 広くて、明るいです。",
+     "note": "g:g_adv_iadj"
     }
    ],
    "grammarIds": [
@@ -6328,15 +6380,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "写真を 撮らないで ください。"
+     "text": "写真を 撮らないで ください。",
+     "note": "g:g_naidekudasai"
     },
     {
      "no": 2,
-     "text": "パスポートを 見せなければ なりません。（見せないと いけません）"
+     "text": "パスポートを 見せなければ なりません。（見せないと いけません）",
+     "note": "g:g_nakerebanaranai"
     },
     {
      "no": 3,
-     "text": "日曜日は 早く 起きなくても いいです。"
+     "text": "日曜日は 早く 起きなくても いいです。",
+     "note": "g:g_nakerebanaranai"
     }
    ],
    "grammarIds": [
@@ -6592,15 +6647,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "ミラーさんは 漢字を 読む ことが できます。"
+     "text": "ミラーさんは 漢字を 読む ことが できます。",
+     "note": "g:g_koto_dekiru"
     },
     {
      "no": 2,
-     "text": "わたしの 趣味は 映画を 見る ことです。"
+     "text": "わたしの 趣味は 映画を 見る ことです。",
+     "note": "g:g_koto_dekiru"
     },
     {
      "no": 3,
-     "text": "寝る まえに、日記を 書きます。"
+     "text": "寝る まえに、日記を 書きます。",
+     "note": "g:g_maeni"
     }
    ],
    "grammarIds": [
@@ -6874,15 +6932,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "相撲を 見た ことが あります。"
+     "text": "相撲を 見た ことが あります。",
+     "note": "g:g_takotogaaru"
     },
     {
      "no": 2,
-     "text": "休みの 日は テニスを したり、散歩に 行ったり します。"
+     "text": "休みの 日は テニスを したり、散歩に 行ったり します。",
+     "note": "g:g_tari"
     },
     {
      "no": 3,
-     "text": "これから だんだん 暑く なります。"
+     "text": "これから だんだん 暑く なります。",
+     "note": "g:g_narimasu"
     }
    ],
    "grammarIds": [
@@ -7169,19 +7230,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "サントスさんは パーティーに 来なかった。"
+     "text": "サントスさんは パーティーに 来なかった。",
+     "note": "x:g_futsuu_kei"
     },
     {
      "no": 2,
-     "text": "東京は 人が 多い。"
+     "text": "東京は 人が 多い。",
+     "note": "x:g_futsuu_kei"
     },
     {
      "no": 3,
-     "text": "沖縄の 海は きれいだった。"
+     "text": "沖縄の 海は きれいだった。",
+     "note": "x:g_futsuu_kei"
     },
     {
      "no": 4,
-     "text": "きょうは 僕の 誕生日だ。"
+     "text": "きょうは 僕の 誕生日だ。",
+     "note": "x:g_futsuu_kei"
     }
    ],
    "grammarIds": [],
@@ -7460,15 +7525,18 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "わたしは あした 雨が 降ると 思います。"
+     "text": "わたしは あした 雨が 降ると 思います。",
+     "note": "g:g_tsumori"
     },
     {
      "no": 2,
-     "text": "わたしは 父に 留学したいと 言いました。"
+     "text": "わたしは 父に 留学したいと 言いました。",
+     "note": "g:g_tsumori"
     },
     {
      "no": 3,
-     "text": "疲れたでしょう？"
+     "text": "疲れたでしょう？",
+     "note": "g:g_tsumori"
     }
    ],
    "grammarIds": [
@@ -7803,19 +7871,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "これは ミラーさんが 作った ケーキです。"
+     "text": "これは ミラーさんが 作った ケーキです。",
+     "note": "x:g_meishi_shuushoku"
     },
     {
      "no": 2,
-     "text": "あそこに いる 人は ミラーさんです。"
+     "text": "あそこに いる 人は ミラーさんです。",
+     "note": "x:g_meishi_shuushoku"
     },
     {
      "no": 3,
-     "text": "きのう 習った ことは 忘れました。"
+     "text": "きのう 習った ことは 忘れました。",
+     "note": "x:g_meishi_shuushoku"
     },
     {
      "no": 4,
-     "text": "買い物に 行く 時間が ありません。"
+     "text": "買い物に 行く 時間が ありません。",
+     "note": "x:g_meishi_shuushoku"
     }
    ],
    "grammarIds": [],
@@ -8044,11 +8116,13 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "図書館で 本を 借りる とき、カードが 要ります。"
+     "text": "図書館で 本を 借りる とき、カードが 要ります。",
+     "note": "g:g_toki_when"
     },
     {
      "no": 2,
-     "text": "この ボタンを 押すと、お釣りが 出ます。"
+     "text": "この ボタンを 押すと、お釣りが 出ます。",
+     "note": "g:g_toki_when"
     }
    ],
    "grammarIds": [
@@ -8338,19 +8412,23 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "佐藤さんは わたしに チョコレートを くれました。"
+     "text": "佐藤さんは わたしに チョコレートを くれました。",
+     "note": "g:g_tearimasu"
     },
     {
      "no": 2,
-     "text": "わたしは 山田さんに レポートを 直して もらいました。"
+     "text": "わたしは 山田さんに レポートを 直して もらいました。",
+     "note": "g:g_tearimasu"
     },
     {
      "no": 3,
-     "text": "母は わたしに セーターを 送って くれました。"
+     "text": "母は わたしに セーターを 送って くれました。",
+     "note": "g:g_tearimasu"
     },
     {
      "no": 4,
-     "text": "わたしは 木村さんに 本を 貸して あげました。"
+     "text": "わたしは 木村さんに 本を 貸して あげました。",
+     "note": "g:g_tearimasu"
     }
    ],
    "grammarIds": [
@@ -8563,11 +8641,13 @@
    "bunpou": [
     {
      "no": 1,
-     "text": "雨が 降ったら、出かけません。"
+     "text": "雨が 降ったら、出かけません。",
+     "note": "x:g_tara"
     },
     {
      "no": 2,
-     "text": "雨が 降っても、出かけます。"
+     "text": "雨が 降っても、出かけます。",
+     "note": "x:g_temo"
     }
    ],
    "grammarIds": [],

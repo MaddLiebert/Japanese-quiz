@@ -32,13 +32,13 @@ const CyberpunkHistory = lazyNamed(() => import("./pages/CyberpunkHistory"), "Cy
 const OwariCheckpoint = lazyNamed(() => import("./pages/OwariCheckpoint"), "OwariCheckpoint");
 const Neologism = lazyNamed(() => import("./pages/Neologism"), "Neologism");
 const Codex = lazyNamed(() => import("./pages/Codex"), "Codex");
-const Koseki = lazyNamed(() => import("./pages/Koseki"), "Koseki");
 const CyberpunkGachaOverlay = lazyNamed(() => import("./features/gacha/CyberpunkGachaOverlay"), "CyberpunkGachaOverlay");
 const HakoneCheckpoint = lazyNamed(() => import("./pages/HakoneCheckpoint"), "HakoneCheckpoint");
 const KokkaiCheckpoint = lazyNamed(() => import("./pages/KokkaiCheckpoint"), "KokkaiCheckpoint");
 const Profile = lazy(() => import("./features/profile/Profile"));
 const PublicProfile = lazyNamed(() => import("./features/profile/PublicProfile"), "PublicProfile");
 const MondaiChapterFlow = lazy(() => import("./features/quiz/MondaiChapterFlow"));
+const ChapterReader = lazy(() => import("./features/kurikulum/ChapterReader"));
 const Shop = lazy(() => import("./features/shop/Shop"));
 const Inventory = lazy(() => import("./features/inventory/Inventory"));
 const DeathQuizScreen = lazyNamed(() => import("./features/deathquiz/DeathQuizScreen"), "DeathQuizScreen");
@@ -395,6 +395,7 @@ function App() {
                   <Route path="/typing" element={<Typing />} />
                   <Route path="/speaking" element={<Speaking />} />
                   <Route path="/mondai" element={<MondaiChapterFlow />} />
+                  <Route path="/kurikulum/:chapter" element={<ChapterReader />} />
                   <Route path="/review" element={<Review />} />
                   <Route path="/settings" element={<Settings />} />
                   <Route path="/shop" element={<Shop />} />
@@ -424,7 +425,6 @@ function App() {
                   <Route path="/sotsugyo-checkpoint" element={<SotsugyoCheckpoint />} />
                   <Route path="/neologism" element={<Neologism />} />
                   <Route path="/codex" element={<Codex />} />
-                  <Route path="/koseki" element={<Koseki />} />
                 </Routes>
                 </Suspense>
                 </ErrorBoundary>

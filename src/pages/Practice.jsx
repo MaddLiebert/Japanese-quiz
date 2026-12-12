@@ -12,7 +12,7 @@ import katakanaData from "../data/katakana.json";
 import kotobaData from "../data/kotoba.json";
 import grammarData from "../data/grammar.json";
 import kanjiData from "../data/kanji.json";
-import syllabusData from "../data/syllabus.json";
+import curriculumData from "../data/curriculum.json";
 import { useQuizSession } from "../features/quiz/useQuizSession";
 import { KOTOBA_READING_MODE, decorateKotobaItems } from "../features/quiz/kotobaReading";
 import kotobaKanjiData from "../data/kotobaKanji.json";
@@ -987,7 +987,12 @@ export function Practice() {
               { id: 'seion', label: 'Seion (Basic)' },
               { id: 'dakuon', label: 'Dakuon (゛)' },
               { id: 'handakuon', label: 'Handakuon (゜)' },
-              { id: 'yoon', label: 'Yoon (ゃゅょ)' }
+              { id: 'yoon', label: 'Yoon (ゃゅょ)' },
+              // v3.0: bunyi serapan hanya ada di katakana. Tidak dirender di
+              // hiragana (bukan disabled) supaya tidak memancing tombol kosong.
+              ...(activeKanaType === 'katakana'
+                ? [{ id: 'modern', label: language === 'id' ? 'Modern (serapan)' : 'Modern (loanwords)' }]
+                : [])
             ].map(type => (
               <button
                 key={type.id}
@@ -1007,33 +1012,42 @@ export function Practice() {
         {/* Row Selection / Kurikulum MNN Selection */}
         {activeKanaType === 'kurikulum' ? (
           <div className="flex flex-col gap-4 sm:gap-6">
-            {syllabusData.map(chapter => (
+            {curriculumData.chapters.map(chapter => (
               <motion.div
                 key={chapter.chapter}
                 whileHover={{ x: 4 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
-                  const combinedIds = [...chapter.grammar_ids, ...chapter.kotoba_ids];
-                  if (combinedIds.length === 0) return;
-                  initializeQuiz({ itemIds: combinedIds, difficulty: difficulty || 'Medium' });
+                  // Soal dari grammar bab ini. Kalau bab belum punya padanan
+                  // grammar.json (bab 3, 20, 22, 25), arahkan ke halaman baca
+                  // supaya pemain tidak dapat kuis kosong.
+                  if (!chapter.grammarIds?.length) {
+                    navigate(`/kurikulum/${chapter.chapter}`);
+                    return;
+                  }
+                  initializeQuiz({ itemIds: chapter.grammarIds, difficulty: difficulty || 'Medium' });
                   setQuizStarted(true);
                 }}
                 className="bg-kinari border-[3px] border-sumi shadow-[6px_6px_0_0_#1a1a1a] hover:shadow-[2px_2px_0_0_#1a1a1a] transition-all cursor-pointer p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between relative overflow-hidden group gap-4"
               >
                 <div className="absolute inset-0 bg-seigaiha opacity-[0.03] group-hover:opacity-10 transition-opacity"></div>
-                <div className="relative z-10 flex flex-col gap-2">
+                <div className="relative z-10 flex flex-col gap-2 min-w-0">
                   <div className="text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-shu bg-shu/10 px-3 py-1 w-fit border-[2px] border-shu/20">
                     {language === 'id' ? 'Bab' : 'Chapter'} {chapter.chapter}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-serif font-black text-sumi">
+                  <h2 className="text-2xl sm:text-3xl font-serif font-black text-sumi break-words">
                     {chapter.title}
                   </h2>
                   <p className="text-sm font-medium text-sumi/70">
-                    {language === 'id' ? chapter.description_id : chapter.description_en}
+                    {chapter.title_id}
                   </p>
                 </div>
                 <div className="relative z-10 text-[10px] font-bold tracking-widest uppercase text-sumi/40 group-hover:text-ai transition-colors whitespace-nowrap text-left sm:text-right mt-4 sm:mt-0">
-                  {chapter.grammar_ids.length} {language === 'id' ? 'Tata Bahasa' : 'Grammar'} • {chapter.kotoba_ids.length} {language === 'id' ? 'Kosakata' : 'Kotoba'}
+                  {chapter.grammarIds?.length
+                    ? `${chapter.grammarIds.length} ${language === 'id' ? 'Soal Pola' : 'Pattern Q'}`
+                    : (language === 'id' ? 'Baca dulu →' : 'Read first →')}
+                  {' • '}
+                  {chapter.kotoba.length} {language === 'id' ? 'Kata' : 'Words'}
                 </div>
               </motion.div>
             ))}

@@ -1,0 +1,396 @@
+import { useState } from "react";
+import { motion } from "motion/react";
+import { useParams, useNavigate } from "react-router-dom";
+import { EraPaper } from "../../components/EraPaper";
+import { useLanguage } from "../../context/LanguageContext";
+import curriculum from "../../data/curriculum.json";
+import { getBunpouNote } from "./bunpouNote";
+
+// Halaman materi satu bab MNN — tab 文型 / 例文 / 会話 (+ Video kalau ada).
+//
+// Kenapa tab, bukan tiga halaman: pemain biasanya baca 文型 dulu, lalu 会話,
+// kadang balik lagi. Kalau tiap bagian jadi halaman sendiri, dia harus bolak-balik
+// lewat menu. Satu halaman + tab = tetap di tempat.
+//
+// Kenapa Video kondisional: `video.youtubeId` null artinya belum ada video.
+// Menampilkan tombol mati lebih buruk daripada tidak menampilkan tombol sama sekali.
+
+const TABS = [
+  { key: "bunpou", label: "文型", sub: "Pola" },
+  { key: "reibun", label: "例文", sub: "Contoh" },
+  { key: "kaiwa", label: "会話", sub: "Percakapan" },
+  { key: "kotoba", label: "語彙", sub: "Kosakata" },
+];
+
+export default function ChapterReader() {
+  const { chapter: chapterParam } = useParams();
+  const navigate = useNavigate();
+  const { language } = useLanguage();
+
+  const chapterNo = Number(chapterParam);
+  const chapter = curriculum.chapters.find((c) => c.chapter === chapterNo);
+
+  const [tab, setTab] = useState("bunpou");
+
+  if (!chapter) {
+    return (
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-8 py-16 min-h-screen">
+        <EraPaper />
+        <div className="relative z-10 text-center">
+          <p className="text-2xl font-serif font-black text-sumi mb-4">
+            {language === "id" ? "Bab tidak ditemukan" : "Chapter not found"}
+          </p>
+          <button
+            onClick={() => navigate("/learn")}
+            className="text-[10px] uppercase tracking-[0.3em] font-bold text-shu underline"
+          >
+            ← {language === "id" ? "Kembali" : "Back"}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const hasVideo = Boolean(chapter.video?.youtubeId);
+  const tabs = hasVideo
+    ? [...TABS, { key: "video", label: "📺", sub: "Video" }]
+    : TABS;
+
+  const activeTab = tabs.some((t) => t.key === tab) ? tab : "bunpou";
+
+  return (
+    <div className="relative max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-14 min-h-screen">
+      <EraPaper />
+
+      {/* ── Header ───────────────────────────────────────────────────────── */}
+      <header className="relative z-10 mb-8">
+        <button
+          onClick={() => navigate("/learn")}
+          className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-4 group"
+        >
+          <span className="group-hover:-translate-x-1 transition-transform">←</span>
+          {language === "id" ? "Kembali ke Kurikulum" : "Back to Curriculum"}
+        </button>
+
+        <div className="flex items-start gap-4 flex-wrap">
+          <div className="shrink-0 border-[3px] border-sumi bg-sumi text-kinari-light px-4 py-2 shadow-[4px_4px_0_0_rgba(var(--shu-val),0.35)]">
+            <div className="text-[8px] font-black uppercase tracking-[0.25em] opacity-60 leading-none mb-1">
+              {language === "id" ? "Bab" : "Chapter"}
+            </div>
+            <div className="text-3xl font-serif font-black leading-none">{chapter.chapter}</div>
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <h1 className="text-2xl sm:text-4xl font-serif font-black text-sumi leading-tight break-words">
+              {chapter.title}
+            </h1>
+            <p className="text-sm text-sumi/60 font-medium mt-1">
+              {chapter.title_id}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      {/* ── Tab bar ──────────────────────────────────────────────────────── */}
+      <div className="relative z-10 flex gap-2 mb-6 overflow-x-auto pb-1 -mx-1 px-1">
+        {tabs.map((t) => {
+          const isActive = activeTab === t.key;
+          return (
+            <button
+              key={t.key}
+              onClick={() => setTab(t.key)}
+              className={`shrink-0 border-[3px] px-3 sm:px-4 py-2 transition-all ${
+                isActive
+                  ? "bg-sumi text-kinari-light border-sumi shadow-[3px_3px_0_0_rgba(var(--shu-val),0.4)]"
+                  : "bg-kinari text-sumi/60 border-sumi/25 hover:border-sumi/60 hover:text-sumi"
+              }`}
+            >
+              <div className="font-serif font-black text-base sm:text-lg leading-none">{t.label}</div>
+              <div className="text-[8px] font-bold uppercase tracking-[0.2em] mt-1 opacity-70">
+                {t.sub}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ── Isi tab ──────────────────────────────────────────────────────── */}
+      <motion.div
+        key={activeTab}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18 }}
+        className="relative z-10"
+      >
+        {activeTab === "bunpou" && <BunpouTab chapter={chapter} language={language} />}
+        {activeTab === "reibun" && <ReibunTab chapter={chapter} language={language} />}
+        {activeTab === "kaiwa" && <KaiwaTab chapter={chapter} language={language} />}
+        {activeTab === "kotoba" && <KotobaTab chapter={chapter} language={language} />}
+        {activeTab === "video" && <VideoTab chapter={chapter} language={language} />}
+      </motion.div>
+
+      {/* ── CTA latihan ──────────────────────────────────────────────────── */}
+      <div className="relative z-10 mt-10 pt-6 border-t-[3px] border-sumi/15 flex flex-wrap gap-3">
+        <button
+          onClick={() => navigate(`/practice?chapter=${chapter.chapter}`)}
+          className="border-[3px] border-sumi bg-ai text-kinari-light font-bold uppercase tracking-widest text-[10px] px-6 py-3 shadow-[4px_4px_0_0_rgba(var(--sumi-val),1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_rgba(var(--sumi-val),1)] transition-all"
+        >
+          {language === "id" ? "Latihan Bab Ini →" : "Practice This Chapter →"}
+        </button>
+        {chapter.mondaiIds?.length > 0 && (
+          <button
+            onClick={() => navigate("/mondai")}
+            className="border-[3px] border-sumi bg-kinari text-sumi font-bold uppercase tracking-widest text-[10px] px-6 py-3 shadow-[4px_4px_0_0_rgba(var(--sumi-val),1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_rgba(var(--sumi-val),1)] transition-all"
+          >
+            {language === "id"
+              ? `Soal Dengar (${chapter.mondaiIds.length})`
+              : `Listening (${chapter.mondaiIds.length})`}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ── 文型 ────────────────────────────────────────────────────────────────────
+// Ditampilkan sebagai penjelasan, bukan cuma kalimat buku: tiap pola dapat
+// "rumus" + kenapa begitu + contoh pemakaian. Pola yang sama dipakai beberapa
+// 文型 (mis. は di bab 1 nomor 1–3) → penjelasannya cukup muncul SEKALI.
+function BunpouTab({ chapter, language }) {
+  const isId = language === "id";
+
+  // kelompokkan 文型 per penjelasan supaya tidak mengulang blok yang sama
+  const groups = [];
+  for (const b of chapter.bunpou) {
+    const note = getBunpouNote(b.note);
+    const key = note?.id || `raw-${b.no}`;
+    let g = groups.find((x) => x.key === key);
+    if (!g) {
+      g = { key, note, items: [] };
+      groups.push(g);
+    }
+    g.items.push(b);
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <SectionLabel>
+        {isId
+          ? `${chapter.bunpou.length} pola kalimat bab ini`
+          : `${chapter.bunpou.length} sentence patterns`}
+      </SectionLabel>
+
+      {groups.map((g) => (
+        <div
+          key={g.key}
+          className="bg-kinari border-[3px] border-sumi shadow-[4px_4px_0_0_rgba(var(--sumi-val),0.9)] overflow-hidden"
+        >
+          {/* Kalimat asli dari buku — ini yang dipakai di JLPT */}
+          <div className="p-4 sm:p-5 border-b-[2px] border-sumi/10 bg-kinari-light">
+            <div className="text-[8px] font-black uppercase tracking-[0.3em] text-sumi/35 mb-2">
+              {isId ? "Pola dari buku" : "Textbook pattern"}
+            </div>
+            <div className="flex flex-col gap-2">
+              {g.items.map((b) => (
+                <div key={b.no} className="flex gap-3">
+                  <span className="shrink-0 w-5 h-5 border-[2px] border-shu text-shu font-black text-[10px] flex items-center justify-center mt-0.5">
+                    {b.no}
+                  </span>
+                  <p className="font-serif text-[14px] sm:text-base text-sumi leading-relaxed break-words">
+                    {b.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Penjelasan */}
+          {g.note ? (
+            <div className="p-4 sm:p-5">
+              {g.note.pola && (
+                <div className="mb-3 inline-flex items-center gap-2 border-[2px] border-ai/30 bg-ai/[0.06] px-3 py-1.5">
+                  <span className="text-[8px] font-black uppercase tracking-[0.25em] text-ai/70">
+                    {isId ? "Rumus" : "Formula"}
+                  </span>
+                  <span className="font-serif text-[13px] sm:text-sm font-bold text-ai">
+                    {g.note.pola}
+                  </span>
+                </div>
+              )}
+
+              <p className="text-[13px] sm:text-[14px] text-sumi/85 leading-relaxed">
+                {isId ? g.note.desc : g.note.desc_en || g.note.desc}
+              </p>
+
+              {g.note.ex?.length > 0 && (
+                <div className="mt-4 space-y-2.5">
+                  <div className="text-[8px] font-black uppercase tracking-[0.3em] text-sumi/35">
+                    {isId ? "Contoh" : "Examples"}
+                  </div>
+                  {g.note.ex.map((e, i) => (
+                    <div key={i} className="border-l-[3px] border-ai/40 pl-3">
+                      <p className="font-serif text-[13px] sm:text-sm text-sumi leading-snug break-words">
+                        {e.w}
+                      </p>
+                      {e.k && (
+                        <p className="text-[10px] text-sumi/45 italic break-words">{e.k}</p>
+                      )}
+                      <p className="text-[11px] sm:text-[12px] text-sumi/70 mt-0.5">{e.m}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="p-4 text-[11px] text-sumi/45">
+              {isId
+                ? "Penjelasan pola ini belum ditulis."
+                : "Explanation for this pattern is not written yet."}
+            </div>
+          )}
+        </div>
+      ))}
+
+      {chapter.grammarIds?.length > 0 && (
+        <p className="text-[10px] text-sumi/40">
+          {isId
+            ? `${chapter.grammarIds.length} pola punya soal latihan — tekan "Latihan Bab Ini" di bawah.`
+            : `${chapter.grammarIds.length} patterns have practice questions.`}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// ── 例文 ────────────────────────────────────────────────────────────────────
+function ReibunTab({ chapter, language }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <SectionLabel>
+        {language === "id" ? "Contoh pemakaian" : "Example sentences"}
+      </SectionLabel>
+
+      {chapter.reibun.map((r) => (
+        <div
+          key={r.no}
+          className="bg-kinari-light border-l-[4px] border-ai pl-4 pr-3 py-3"
+        >
+          <div className="flex gap-3">
+            <span className="shrink-0 text-[10px] font-black text-ai/50 mt-1">{r.no}</span>
+            <p className="font-serif text-[14px] sm:text-base text-sumi leading-relaxed break-words whitespace-pre-wrap">
+              {r.text}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ── 会話 ────────────────────────────────────────────────────────────────────
+function KaiwaTab({ chapter, language }) {
+  const { title, cd, lines } = chapter.conversation;
+
+  return (
+    <div>
+      <div className="mb-4 flex items-end justify-between gap-3 flex-wrap">
+        <div>
+          <div className="text-[9px] font-black uppercase tracking-[0.3em] text-sumi/40 mb-1">
+            {language === "id" ? "Percakapan" : "Conversation"}
+          </div>
+          <h2 className="text-xl sm:text-2xl font-serif font-black text-sumi break-words">
+            {title}
+          </h2>
+        </div>
+        {cd && (
+          <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-sumi/40 border-[2px] border-sumi/20 px-2 py-1">
+            CD {cd}
+          </span>
+        )}
+      </div>
+
+      <div className="bg-kinari border-[3px] border-sumi shadow-[4px_4px_0_0_rgba(var(--sumi-val),0.9)] divide-y-[2px] divide-sumi/10">
+        {lines.map((l, i) => (
+          <div key={i} className="p-3 sm:p-4 flex gap-3">
+            <div className="shrink-0 min-w-[4.5rem] sm:min-w-[6rem]">
+              <span className="text-[10px] sm:text-[11px] font-black text-shu tracking-wide">
+                {l.speaker}
+              </span>
+            </div>
+            <p className="font-serif text-[14px] sm:text-[15px] text-sumi leading-relaxed break-words flex-1">
+              {l.text}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <p className="text-[10px] text-sumi/40 mt-3">
+        {language === "id"
+          ? "Audio percakapan belum tersedia — baca dulu, nanti menyusul."
+          : "Conversation audio not available yet."}
+      </p>
+    </div>
+  );
+}
+
+// ── 語彙 ────────────────────────────────────────────────────────────────────
+function KotobaTab({ chapter, language }) {
+  return (
+    <div>
+      <SectionLabel>
+        {language === "id"
+          ? `${chapter.kotoba.length} kata bab ini`
+          : `${chapter.kotoba.length} words`}
+      </SectionLabel>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {chapter.kotoba.map((w, i) => (
+          <div
+            key={`${w.w}-${i}`}
+            className="bg-kinari-light border-[2px] border-sumi/15 px-3 py-2 hover:border-sumi/40 transition-colors"
+          >
+            <div className="flex items-baseline gap-2 flex-wrap">
+              <span className="font-serif text-base sm:text-lg font-bold text-sumi break-words">
+                {w.k || w.w}
+              </span>
+              {w.k && (
+                <span className="text-[11px] text-sumi/50 break-words">{w.w}</span>
+              )}
+            </div>
+            <p className="text-[11px] text-sumi/70 mt-0.5">{w.m}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── Video ───────────────────────────────────────────────────────────────────
+function VideoTab({ chapter, language }) {
+  const { youtubeId, title } = chapter.video;
+
+  return (
+    <div>
+      <SectionLabel>{title || (language === "id" ? "Video bab ini" : "Chapter video")}</SectionLabel>
+      <div className="relative w-full border-[3px] border-sumi shadow-[6px_6px_0_0_rgba(var(--sumi-val),1)] bg-sumi">
+        <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+          <iframe
+            className="absolute inset-0 w-full h-full"
+            src={`https://www.youtube.com/embed/${youtubeId}`}
+            title={title || `Bab ${chapter.chapter}`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SectionLabel({ children }) {
+  return (
+    <div className="text-[9px] font-black uppercase tracking-[0.3em] text-sumi/40 mb-3">
+      {children}
+    </div>
+  );
+}
