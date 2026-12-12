@@ -18,6 +18,7 @@ import {
 } from './socialApi.js';
 import { bucketConnections, requestCount, BUCKET_TABS, relFromBucket } from './socialView.js';
 import { FollowButton } from './FollowButton.jsx';
+import { goBackOr } from "../profile/backNav";
 
 export function Friends() {
   const { language } = useLanguage();
@@ -113,7 +114,7 @@ export function Friends() {
     <div className="relative max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-16 min-h-screen">
       <EraPaper />
       <button
-        onClick={() => navigate(-1)}
+        onClick={() => goBackOr(navigate, "/profile")}
         className="mb-6 flex items-center gap-2 px-4 py-2 bg-kinari-light border-[3px] border-sumi font-black uppercase text-xs shadow-[3px_3px_0_0_#1a1a1a] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#1a1a1a] transition-all cursor-pointer"
       >
         ← {id ? 'Kembali' : 'Back'}

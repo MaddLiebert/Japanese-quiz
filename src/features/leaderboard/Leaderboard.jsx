@@ -13,6 +13,7 @@ import { Glyph } from '../../components/icons/Glyph';
 import { fetchConnections, clearSocialCache } from '../social/socialApi.js';
 import { stateMap } from '../social/socialView.js';
 import { FollowButton } from '../social/FollowButton.jsx';
+import { goBackOr } from "../profile/backNav";
 
 // Papan Peringkat 番付 — global. Dua papan: sepanjang masa (XP) & mingguan.
 export function Leaderboard() {
@@ -78,7 +79,7 @@ export function Leaderboard() {
 
         <header className="border-b-[4px] border-sumi p-6 sm:p-12 relative z-10">
           <button
-            onClick={() => navigate(-1)}
+            onClick={() => goBackOr(navigate, "/")}
             className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-8 group cursor-pointer"
           >
             <span className="group-hover:-translate-x-1 transition-transform">←</span> {id ? 'Kembali' : 'Back'}
