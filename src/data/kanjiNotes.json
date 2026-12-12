@@ -1,5 +1,5 @@
 {
-  "_readme": "Penjelasan kanji bahasa Indonesia. Key = id di kanji.json. Field: desc = kegunaan/asal bentuk/tips baca; ex = contoh kata [{w: tulisan, k: kana + romaji, m: arti}]. Dijaga oleh src/features/learn/notes.test.js",
+  "_readme": "Penjelasan kanji bahasa Indonesia. Key = id di kanji.json. Field: desc = kegunaan/asal bentuk/tips baca; ex = contoh kata [{w: tulisan, k: kana + romaji, m: arti}]. Minimal 4 contoh per kanji, semua diverifikasi ke JMdict. Dijaga oleh src/features/learn/notes.test.js dan src/features/learn/kanjiVariants.test.js",
   "kj_ichi": {
     "desc": "Angka 'satu'. Bentuknya satu garis mendatar — satu jari, satu batang. Dipakai sebagai bahan dasar semua angka Jepang (一、十一、百). Baca イチ kalau jadi bagian angka (いち、いちがつ), baca ひと(つ) kalau dipakai sendiri sebagai kata hitung benda.",
     "ex": [
@@ -12,6 +12,16 @@
         "w": "一月",
         "k": "いちがつ (ichigatsu)",
         "m": "Januari"
+      },
+      {
+        "w": "一",
+        "k": "いち (ichi)",
+        "m": "satu"
+      },
+      {
+        "w": "一人",
+        "k": "ひとり (hitori)",
+        "m": "satu orang"
       }
     ]
   },
@@ -27,6 +37,16 @@
         "w": "二日",
         "k": "ふつか (futsuka)",
         "m": "tanggal 2 / dua hari"
+      },
+      {
+        "w": "二",
+        "k": "に (ni)",
+        "m": "dua"
+      },
+      {
+        "w": "二階",
+        "k": "にかい (nikai)",
+        "m": "lantai dua"
       }
     ]
   },
@@ -42,6 +62,16 @@
         "w": "三月",
         "k": "さんがつ (sangatsu)",
         "m": "Maret"
+      },
+      {
+        "w": "三時",
+        "k": "さんじ (sanji)",
+        "m": "jam tiga"
+      },
+      {
+        "w": "三人",
+        "k": "さんにん (sannin)",
+        "m": "tiga orang"
       }
     ]
   },
@@ -57,6 +87,16 @@
         "w": "四月",
         "k": "しがつ (shigatsu)",
         "m": "April"
+      },
+      {
+        "w": "四時",
+        "k": "よじ (yoji)",
+        "m": "jam empat"
+      },
+      {
+        "w": "四国",
+        "k": "しこく (shikoku)",
+        "m": "Shikoku (pulau)"
       }
     ]
   },
@@ -72,6 +112,16 @@
         "w": "五つ",
         "k": "いつつ (itsutsu)",
         "m": "lima buah"
+      },
+      {
+        "w": "五日",
+        "k": "いつか (itsuka)",
+        "m": "tanggal lima"
+      },
+      {
+        "w": "五輪",
+        "k": "ごりん (gorin)",
+        "m": "Olimpiade"
       }
     ]
   },
@@ -87,6 +137,16 @@
         "w": "六日",
         "k": "むいか (muika)",
         "m": "tanggal 6"
+      },
+      {
+        "w": "六月",
+        "k": "ろくがつ (rokugatsu)",
+        "m": "Juni"
+      },
+      {
+        "w": "十六",
+        "k": "じゅうろく (juuroku)",
+        "m": "enam belas"
       }
     ]
   },
@@ -102,6 +162,16 @@
         "w": "七月",
         "k": "しちがつ (shichigatsu)",
         "m": "Juli"
+      },
+      {
+        "w": "七時",
+        "k": "しちじ (shichiji)",
+        "m": "jam tujuh"
+      },
+      {
+        "w": "七夕",
+        "k": "たなばた (tanabata)",
+        "m": "festival Tanabata"
       }
     ]
   },
@@ -117,6 +187,16 @@
         "w": "八百屋",
         "k": "やおや (yaoya)",
         "m": "toko sayur (harfiah: 800 barang)"
+      },
+      {
+        "w": "八月",
+        "k": "はちがつ (hachigatsu)",
+        "m": "Agustus"
+      },
+      {
+        "w": "十八",
+        "k": "じゅうはち (juuhachi)",
+        "m": "delapan belas"
       }
     ]
   },
@@ -132,6 +212,16 @@
         "w": "九月",
         "k": "くがつ (kugatsu)",
         "m": "September"
+      },
+      {
+        "w": "九日",
+        "k": "ここのか (kokonoka)",
+        "m": "tanggal sembilan"
+      },
+      {
+        "w": "九州",
+        "k": "きゅうしゅう (kyuushuu)",
+        "m": "Kyushu (pulau)"
       }
     ]
   },
@@ -147,6 +237,16 @@
         "w": "十日",
         "k": "とおか (tooka)",
         "m": "tanggal 10"
+      },
+      {
+        "w": "十月",
+        "k": "じゅうがつ (juugatsu)",
+        "m": "Oktober"
+      },
+      {
+        "w": "十一",
+        "k": "じゅういち (juuichi)",
+        "m": "sebelas"
       }
     ]
   },
@@ -162,6 +262,16 @@
         "w": "三百",
         "k": "さんびゃく (sanbyaku)",
         "m": "300"
+      },
+      {
+        "w": "数百",
+        "k": "すうひゃく (suuhyaku)",
+        "m": "ratusan"
+      },
+      {
+        "w": "百貨店",
+        "k": "ひゃっかてん (hyakkaten)",
+        "m": "toko serba ada"
       }
     ]
   },
@@ -177,6 +287,16 @@
         "w": "三千",
         "k": "さんぜん (sanzen)",
         "m": "3.000"
+      },
+      {
+        "w": "数千",
+        "k": "すうせん (suusen)",
+        "m": "ribuan"
+      },
+      {
+        "w": "千葉",
+        "k": "ちば (chiba)",
+        "m": "Chiba (prefektur)"
       }
     ]
   },
@@ -192,6 +312,16 @@
         "w": "万歳",
         "k": "ばんざい (banzai)",
         "m": "hore! (seruan sorak)"
+      },
+      {
+        "w": "万年筆",
+        "k": "まんねんひつ (mannenhitsu)",
+        "m": "pulpen"
+      },
+      {
+        "w": "万一",
+        "k": "まんいち (manichi)",
+        "m": "kalau-kalau"
       }
     ]
   },
@@ -207,6 +337,16 @@
         "w": "毎日",
         "k": "まいにち (mainichi)",
         "m": "setiap hari"
+      },
+      {
+        "w": "今日",
+        "k": "きょう (kyou)",
+        "m": "hari ini"
+      },
+      {
+        "w": "明日",
+        "k": "あした (ashita)",
+        "m": "besok"
       }
     ]
   },
@@ -222,6 +362,16 @@
         "w": "月",
         "k": "つき (tsuki)",
         "m": "bulan (di langit)"
+      },
+      {
+        "w": "一月",
+        "k": "いちがつ (ichigatsu)",
+        "m": "Januari"
+      },
+      {
+        "w": "九月",
+        "k": "くがつ (kugatsu)",
+        "m": "September"
       }
     ]
   },
@@ -237,6 +387,16 @@
         "w": "花火",
         "k": "はなび (hanabi)",
         "m": "kembang api"
+      },
+      {
+        "w": "火山",
+        "k": "かざん (kazan)",
+        "m": "gunung berapi"
+      },
+      {
+        "w": "火花",
+        "k": "ひばな (hibana)",
+        "m": "percikan api"
       }
     ]
   },
@@ -252,6 +412,16 @@
         "w": "水曜日",
         "k": "すいようび (suiyoubi)",
         "m": "hari Rabu"
+      },
+      {
+        "w": "水道",
+        "k": "すいどう (suidou)",
+        "m": "saluran air"
+      },
+      {
+        "w": "水分",
+        "k": "すいぶん (suibun)",
+        "m": "kadar air"
       }
     ]
   },
@@ -267,6 +437,16 @@
         "w": "木曜日",
         "k": "もくようび (mokuyoubi)",
         "m": "hari Kamis"
+      },
+      {
+        "w": "並木",
+        "k": "なみき (namiki)",
+        "m": "pohon di tepi jalan"
+      },
+      {
+        "w": "植木",
+        "k": "うえき (ueki)",
+        "m": "tanaman hias"
       }
     ]
   },
@@ -282,6 +462,16 @@
         "w": "金曜日",
         "k": "きんようび (kinyoubi)",
         "m": "hari Jumat"
+      },
+      {
+        "w": "金魚",
+        "k": "きんぎょ (kingyo)",
+        "m": "ikan mas koki"
+      },
+      {
+        "w": "金色",
+        "k": "きんいろ (kiniro)",
+        "m": "warna emas"
       }
     ]
   },
@@ -297,6 +487,16 @@
         "w": "土曜日",
         "k": "どようび (doyoubi)",
         "m": "hari Sabtu"
+      },
+      {
+        "w": "土産",
+        "k": "みやげ (miyage)",
+        "m": "oleh-oleh"
+      },
+      {
+        "w": "粘土",
+        "k": "ねんど (nendo)",
+        "m": "tanah liat"
       }
     ]
   },
@@ -312,6 +512,16 @@
         "w": "三年生",
         "k": "さんねんせい (sannensei)",
         "m": "murid kelas 3"
+      },
+      {
+        "w": "去年",
+        "k": "きょねん (kyonen)",
+        "m": "tahun lalu"
+      },
+      {
+        "w": "来年",
+        "k": "らいねん (rainen)",
+        "m": "tahun depan"
       }
     ]
   },
@@ -327,6 +537,16 @@
         "w": "今週",
         "k": "こんしゅう (konshuu)",
         "m": "minggu ini"
+      },
+      {
+        "w": "今日",
+        "k": "きょう (kyou)",
+        "m": "hari ini"
+      },
+      {
+        "w": "今朝",
+        "k": "けさ (kesa)",
+        "m": "pagi ini"
       }
     ]
   },
@@ -342,6 +562,16 @@
         "w": "時々",
         "k": "ときどき (tokidoki)",
         "m": "kadang-kadang"
+      },
+      {
+        "w": "時計",
+        "k": "とけい (tokei)",
+        "m": "jam (arloji)"
+      },
+      {
+        "w": "時間",
+        "k": "じかん (jikan)",
+        "m": "waktu"
       }
     ]
   },
@@ -357,6 +587,16 @@
         "w": "分かる",
         "k": "わかる (wakaru)",
         "m": "mengerti"
+      },
+      {
+        "w": "自分",
+        "k": "じぶん (jibun)",
+        "m": "diri sendiri"
+      },
+      {
+        "w": "多分",
+        "k": "たぶん (tabun)",
+        "m": "mungkin"
       }
     ]
   },
@@ -372,6 +612,16 @@
         "w": "半分",
         "k": "はんぶん (hanbun)",
         "m": "setengah"
+      },
+      {
+        "w": "半年",
+        "k": "はんとし (hantoshi)",
+        "m": "setengah tahun"
+      },
+      {
+        "w": "半島",
+        "k": "はんとう (hantou)",
+        "m": "semenanjung"
       }
     ]
   },
@@ -387,6 +637,16 @@
         "w": "富士山",
         "k": "ふじさん (fujisan)",
         "m": "Gunung Fuji"
+      },
+      {
+        "w": "山道",
+        "k": "やまみち (yamamichi)",
+        "m": "jalan gunung"
+      },
+      {
+        "w": "登山",
+        "k": "とざん (tozan)",
+        "m": "mendaki gunung"
       }
     ]
   },
@@ -402,6 +662,16 @@
         "w": "小川",
         "k": "おがわ (ogawa)",
         "m": "sungai kecil"
+      },
+      {
+        "w": "川上",
+        "k": "かわかみ (kawakami)",
+        "m": "hulu sungai"
+      },
+      {
+        "w": "川下",
+        "k": "かわしも (kawashimo)",
+        "m": "hilir sungai"
       }
     ]
   },
@@ -417,6 +687,16 @@
         "w": "天国",
         "k": "てんごく (tengoku)",
         "m": "surga"
+      },
+      {
+        "w": "天井",
+        "k": "てんじょう (tenjou)",
+        "m": "langit-langit"
+      },
+      {
+        "w": "天才",
+        "k": "てんさい (tensai)",
+        "m": "jenius"
       }
     ]
   },
@@ -432,6 +712,16 @@
         "w": "気持ち",
         "k": "きもち (kimochi)",
         "m": "perasaan"
+      },
+      {
+        "w": "天気",
+        "k": "てんき (tenki)",
+        "m": "cuaca"
+      },
+      {
+        "w": "病気",
+        "k": "びょうき (byouki)",
+        "m": "penyakit"
       }
     ]
   },
@@ -447,6 +737,16 @@
         "w": "空港",
         "k": "くうこう (kuukou)",
         "m": "bandara"
+      },
+      {
+        "w": "空気",
+        "k": "くうき (kuuki)",
+        "m": "udara"
+      },
+      {
+        "w": "青空",
+        "k": "あおぞら (aozora)",
+        "m": "langit biru"
       }
     ]
   },
@@ -462,6 +762,16 @@
         "w": "梅雨",
         "k": "つゆ (tsuyu)",
         "m": "musim hujan (pengecualian baca)"
+      },
+      {
+        "w": "大雨",
+        "k": "おおあめ (ooame)",
+        "m": "hujan deras"
+      },
+      {
+        "w": "雨具",
+        "k": "あまぐ (amagu)",
+        "m": "perlengkapan hujan"
       }
     ]
   },
@@ -477,6 +787,16 @@
         "w": "北海道",
         "k": "ほっかいどう (hokkaidou)",
         "m": "Hokkaido"
+      },
+      {
+        "w": "北口",
+        "k": "きたぐち (kitaguchi)",
+        "m": "pintu utara"
+      },
+      {
+        "w": "南北",
+        "k": "なんぼく (nanboku)",
+        "m": "utara dan selatan"
       }
     ]
   },
@@ -492,6 +812,16 @@
         "w": "南口",
         "k": "みなみぐち (minamiguchi)",
         "m": "pintu keluar selatan"
+      },
+      {
+        "w": "南米",
+        "k": "なんべい (nanbei)",
+        "m": "Amerika Selatan"
+      },
+      {
+        "w": "南極",
+        "k": "なんきょく (nankyoku)",
+        "m": "Kutub Selatan"
       }
     ]
   },
@@ -507,6 +837,16 @@
         "w": "東京",
         "k": "とうきょう (toukyou)",
         "m": "Tokyo"
+      },
+      {
+        "w": "東口",
+        "k": "ひがしぐち (higashiguchi)",
+        "m": "pintu timur"
+      },
+      {
+        "w": "東西",
+        "k": "とうざい (touzai)",
+        "m": "timur dan barat"
       }
     ]
   },
@@ -522,6 +862,16 @@
         "w": "関西",
         "k": "かんさい (kansai)",
         "m": "Kansai (wilayah barat)"
+      },
+      {
+        "w": "西口",
+        "k": "にしぐち (nishiguchi)",
+        "m": "pintu barat"
+      },
+      {
+        "w": "東西",
+        "k": "とうざい (touzai)",
+        "m": "timur dan barat"
       }
     ]
   },
@@ -537,6 +887,16 @@
         "w": "右手",
         "k": "みぎて (migite)",
         "m": "tangan kanan"
+      },
+      {
+        "w": "右折",
+        "k": "うせつ (usetsu)",
+        "m": "belok kanan"
+      },
+      {
+        "w": "右側",
+        "k": "みぎがわ (migigawa)",
+        "m": "sisi kanan"
       }
     ]
   },
@@ -552,6 +912,16 @@
         "w": "左手",
         "k": "ひだりて (hidarite)",
         "m": "tangan kiri"
+      },
+      {
+        "w": "左折",
+        "k": "させつ (sasetsu)",
+        "m": "belok kiri"
+      },
+      {
+        "w": "左側",
+        "k": "ひだりがわ (hidarigawa)",
+        "m": "sisi kiri"
       }
     ]
   },
@@ -567,6 +937,16 @@
         "w": "上手",
         "k": "じょうず (jouzu)",
         "m": "pandai, mahir"
+      },
+      {
+        "w": "屋上",
+        "k": "おくじょう (okujou)",
+        "m": "atap gedung"
+      },
+      {
+        "w": "上着",
+        "k": "うわぎ (uwagi)",
+        "m": "jaket"
       }
     ]
   },
@@ -582,6 +962,16 @@
         "w": "地下鉄",
         "k": "ちかてつ (chikatetsu)",
         "m": "kereta bawah tanah"
+      },
+      {
+        "w": "靴下",
+        "k": "くつした (kutsushita)",
+        "m": "kaos kaki"
+      },
+      {
+        "w": "下着",
+        "k": "したぎ (shitagi)",
+        "m": "pakaian dalam"
       }
     ]
   },
@@ -597,6 +987,16 @@
         "w": "一日中",
         "k": "いちにちじゅう (ichinichijuu)",
         "m": "sepanjang hari"
+      },
+      {
+        "w": "中心",
+        "k": "ちゅうしん (chuushin)",
+        "m": "pusat"
+      },
+      {
+        "w": "中学校",
+        "k": "ちゅうがっこう (chuugakkou)",
+        "m": "SMP"
       }
     ]
   },
@@ -612,6 +1012,16 @@
         "w": "外国",
         "k": "がいこく (gaikoku)",
         "m": "negara asing"
+      },
+      {
+        "w": "外側",
+        "k": "そとがわ (sotogawa)",
+        "m": "sisi luar"
+      },
+      {
+        "w": "屋外",
+        "k": "おくがい (okugai)",
+        "m": "luar ruangan"
       }
     ]
   },
@@ -627,6 +1037,16 @@
         "w": "日本人",
         "k": "にほんじん (nihonjin)",
         "m": "orang Jepang"
+      },
+      {
+        "w": "一人",
+        "k": "ひとり (hitori)",
+        "m": "satu orang"
+      },
+      {
+        "w": "二人",
+        "k": "ふたり (futari)",
+        "m": "dua orang"
       }
     ]
   },
@@ -642,6 +1062,16 @@
         "w": "男性",
         "k": "だんせい (dansei)",
         "m": "pria (formal)"
+      },
+      {
+        "w": "長男",
+        "k": "ちょうなん (chounan)",
+        "m": "anak laki-laki tertua"
+      },
+      {
+        "w": "男前",
+        "k": "おとこまえ (otokomae)",
+        "m": "tampan"
       }
     ]
   },
@@ -657,6 +1087,16 @@
         "w": "女の人",
         "k": "おんなのひと (onna no hito)",
         "m": "wanita"
+      },
+      {
+        "w": "長女",
+        "k": "ちょうじょ (choujo)",
+        "m": "anak perempuan tertua"
+      },
+      {
+        "w": "女性",
+        "k": "じょせい (josei)",
+        "m": "perempuan"
       }
     ]
   },
@@ -672,6 +1112,16 @@
         "w": "女の子",
         "k": "おんなのこ (onnanoko)",
         "m": "anak perempuan"
+      },
+      {
+        "w": "双子",
+        "k": "ふたご (futago)",
+        "m": "anak kembar"
+      },
+      {
+        "w": "調子",
+        "k": "ちょうし (choushi)",
+        "m": "kondisi"
       }
     ]
   },
@@ -687,6 +1137,16 @@
         "w": "一日目",
         "k": "いちにちめ (ichinichime)",
         "m": "hari pertama"
+      },
+      {
+        "w": "目薬",
+        "k": "めぐすり (megusuri)",
+        "m": "tetes mata"
+      },
+      {
+        "w": "目次",
+        "k": "もくじ (mokuji)",
+        "m": "daftar isi"
       }
     ]
   },
@@ -702,6 +1162,16 @@
         "w": "耳鼻科",
         "k": "じびか (jibika)",
         "m": "klinik THT"
+      },
+      {
+        "w": "中耳",
+        "k": "ちゅうじ (chuuji)",
+        "m": "telinga bagian tengah"
+      },
+      {
+        "w": "耳元",
+        "k": "みみもと (mimimoto)",
+        "m": "dekat telinga"
       }
     ]
   },
@@ -717,6 +1187,16 @@
         "w": "入口",
         "k": "いりぐち (iriguchi)",
         "m": "pintu masuk"
+      },
+      {
+        "w": "口紅",
+        "k": "くちべに (kuchibeni)",
+        "m": "lipstik"
+      },
+      {
+        "w": "窓口",
+        "k": "まどぐち (madoguchi)",
+        "m": "loket"
       }
     ]
   },
@@ -732,6 +1212,16 @@
         "w": "手紙",
         "k": "てがみ (tegami)",
         "m": "surat"
+      },
+      {
+        "w": "切手",
+        "k": "きって (kitte)",
+        "m": "perangko"
+      },
+      {
+        "w": "上手",
+        "k": "じょうず (jouzu)",
+        "m": "pintar"
       }
     ]
   },
@@ -747,6 +1237,16 @@
         "w": "足りる",
         "k": "たりる (tariru)",
         "m": "cukup"
+      },
+      {
+        "w": "足首",
+        "k": "あしくび (ashikubi)",
+        "m": "pergelangan kaki"
+      },
+      {
+        "w": "遠足",
+        "k": "えんそく (ensoku)",
+        "m": "karyawisata"
       }
     ]
   },
@@ -762,6 +1262,16 @@
         "w": "大学",
         "k": "だいがく (daigaku)",
         "m": "universitas"
+      },
+      {
+        "w": "大丈夫",
+        "k": "だいじょうぶ (daijoubu)",
+        "m": "tidak apa-apa"
+      },
+      {
+        "w": "大会",
+        "k": "たいかい (taikai)",
+        "m": "kejuaraan"
       }
     ]
   },
@@ -777,6 +1287,16 @@
         "w": "小学校",
         "k": "しょうがっこう (shougakkou)",
         "m": "sekolah dasar"
+      },
+      {
+        "w": "小鳥",
+        "k": "ことり (kotori)",
+        "m": "burung kecil"
+      },
+      {
+        "w": "小説",
+        "k": "しょうせつ (shousetsu)",
+        "m": "novel"
       }
     ]
   },
@@ -792,6 +1312,16 @@
         "w": "高校",
         "k": "こうこう (koukou)",
         "m": "SMA"
+      },
+      {
+        "w": "最高",
+        "k": "さいこう (saikou)",
+        "m": "terbaik / tertinggi"
+      },
+      {
+        "w": "高級",
+        "k": "こうきゅう (koukyuu)",
+        "m": "mewah"
       }
     ]
   },
@@ -807,6 +1337,16 @@
         "w": "安心",
         "k": "あんしん (anshin)",
         "m": "merasa lega"
+      },
+      {
+        "w": "安物",
+        "k": "やすもの (yasumono)",
+        "m": "barang murah"
+      },
+      {
+        "w": "安易",
+        "k": "あんい (ani)",
+        "m": "gampang / mudah"
       }
     ]
   },
@@ -822,6 +1362,16 @@
         "w": "新聞",
         "k": "しんぶん (shinbun)",
         "m": "koran"
+      },
+      {
+        "w": "新年",
+        "k": "しんねん (shinnen)",
+        "m": "tahun baru"
+      },
+      {
+        "w": "新人",
+        "k": "しんじん (shinjin)",
+        "m": "pendatang baru"
       }
     ]
   },
@@ -837,6 +1387,16 @@
         "w": "中古",
         "k": "ちゅうこ (chuuko)",
         "m": "barang bekas"
+      },
+      {
+        "w": "古本",
+        "k": "ふるほん (furuhon)",
+        "m": "buku bekas"
+      },
+      {
+        "w": "古典",
+        "k": "こてん (koten)",
+        "m": "karya klasik"
       }
     ]
   },
@@ -852,6 +1412,16 @@
         "w": "社長",
         "k": "しゃちょう (shachou)",
         "m": "direktur"
+      },
+      {
+        "w": "長所",
+        "k": "ちょうしょ (chousho)",
+        "m": "kelebihan"
+      },
+      {
+        "w": "長年",
+        "k": "ながねん (naganen)",
+        "m": "bertahun-tahun"
       }
     ]
   },
@@ -867,6 +1437,16 @@
         "w": "多分",
         "k": "たぶん (tabun)",
         "m": "mungkin"
+      },
+      {
+        "w": "多数",
+        "k": "たすう (tasuu)",
+        "m": "banyak"
+      },
+      {
+        "w": "多様",
+        "k": "たよう (tayou)",
+        "m": "beragam"
       }
     ]
   },
@@ -882,6 +1462,16 @@
         "w": "少し",
         "k": "すこし (sukoshi)",
         "m": "sedikit (kata keterangan)"
+      },
+      {
+        "w": "少数",
+        "k": "しょうすう (shousuu)",
+        "m": "sedikit"
+      },
+      {
+        "w": "少年",
+        "k": "しょうねん (shounen)",
+        "m": "anak laki-laki"
       }
     ]
   },
@@ -897,6 +1487,16 @@
         "w": "面白い",
         "k": "おもしろい (omoshiroi)",
         "m": "menarik, lucu"
+      },
+      {
+        "w": "白黒",
+        "k": "しろくろ (shirokuro)",
+        "m": "hitam putih"
+      },
+      {
+        "w": "白鳥",
+        "k": "はくちょう (hakuchou)",
+        "m": "angsa"
       }
     ]
   },
@@ -912,6 +1512,16 @@
         "w": "花見",
         "k": "はなみ (hanami)",
         "m": "hanami (melihat sakura)"
+      },
+      {
+        "w": "見方",
+        "k": "みかた (mikata)",
+        "m": "cara pandang"
+      },
+      {
+        "w": "意見",
+        "k": "いけん (iken)",
+        "m": "pendapat"
       }
     ]
   },
@@ -927,6 +1537,16 @@
         "w": "銀行",
         "k": "ぎんこう (ginkou)",
         "m": "bank"
+      },
+      {
+        "w": "旅行",
+        "k": "りょこう (ryokou)",
+        "m": "jalan-jalan"
+      },
+      {
+        "w": "飛行機",
+        "k": "ひこうき (hikouki)",
+        "m": "pesawat"
       }
     ]
   },
@@ -942,6 +1562,16 @@
         "w": "来年",
         "k": "らいねん (rainen)",
         "m": "tahun depan"
+      },
+      {
+        "w": "来週",
+        "k": "らいしゅう (raishuu)",
+        "m": "minggu depan"
+      },
+      {
+        "w": "来月",
+        "k": "らいげつ (raigetsu)",
+        "m": "bulan depan"
       }
     ]
   },
@@ -957,6 +1587,16 @@
         "w": "食堂",
         "k": "しょくどう (shokudou)",
         "m": "kantin, ruang makan"
+      },
+      {
+        "w": "定食",
+        "k": "ていしょく (teishoku)",
+        "m": "set makanan"
+      },
+      {
+        "w": "食器",
+        "k": "しょっき (shokki)",
+        "m": "peralatan makan"
       }
     ]
   },
@@ -972,6 +1612,16 @@
         "w": "飲み物",
         "k": "のみもの (nomimono)",
         "m": "minuman"
+      },
+      {
+        "w": "飲料",
+        "k": "いんりょう (inryou)",
+        "m": "minuman"
+      },
+      {
+        "w": "飲食",
+        "k": "いんしょく (inshoku)",
+        "m": "makan minum"
       }
     ]
   },
@@ -987,6 +1637,16 @@
         "w": "会社",
         "k": "かいしゃ (kaisha)",
         "m": "perusahaan"
+      },
+      {
+        "w": "会議",
+        "k": "かいぎ (kaigi)",
+        "m": "rapat"
+      },
+      {
+        "w": "会社員",
+        "k": "かいしゃいん (kaishain)",
+        "m": "pegawai perusahaan"
       }
     ]
   },
@@ -1002,6 +1662,16 @@
         "w": "休み",
         "k": "やすみ (yasumi)",
         "m": "libur"
+      },
+      {
+        "w": "休日",
+        "k": "きゅうじつ (kyuujitsu)",
+        "m": "hari libur"
+      },
+      {
+        "w": "休憩",
+        "k": "きゅうけい (kyuukei)",
+        "m": "istirahat"
       }
     ]
   },
@@ -1017,6 +1687,16 @@
         "w": "買い物",
         "k": "かいもの (kaimono)",
         "m": "belanja"
+      },
+      {
+        "w": "売買",
+        "k": "ばいばい (baibai)",
+        "m": "jual beli"
+      },
+      {
+        "w": "購買",
+        "k": "こうばい (koubai)",
+        "m": "pembelian"
       }
     ]
   },
@@ -1032,6 +1712,16 @@
         "w": "言葉",
         "k": "ことば (kotoba)",
         "m": "kata, bahasa"
+      },
+      {
+        "w": "一言",
+        "k": "ひとこと (hitokoto)",
+        "m": "sepatah kata"
+      },
+      {
+        "w": "方言",
+        "k": "ほうげん (hougen)",
+        "m": "dialek"
       }
     ]
   },
@@ -1047,6 +1737,16 @@
         "w": "電話",
         "k": "でんわ (denwa)",
         "m": "telepon"
+      },
+      {
+        "w": "会話",
+        "k": "かいわ (kaiwa)",
+        "m": "percakapan"
+      },
+      {
+        "w": "童話",
+        "k": "どうわ (douwa)",
+        "m": "dongeng"
       }
     ]
   },
@@ -1062,6 +1762,16 @@
         "w": "読書",
         "k": "どくしょ (dokusho)",
         "m": "membaca buku"
+      },
+      {
+        "w": "読者",
+        "k": "どくしゃ (dokusha)",
+        "m": "pembaca"
+      },
+      {
+        "w": "朗読",
+        "k": "ろうどく (roudoku)",
+        "m": "membaca nyaring"
       }
     ]
   },
@@ -1077,6 +1787,16 @@
         "w": "辞書",
         "k": "じしょ (jisho)",
         "m": "kamus"
+      },
+      {
+        "w": "図書館",
+        "k": "としょかん (toshokan)",
+        "m": "perpustakaan"
+      },
+      {
+        "w": "葉書",
+        "k": "はがき (hagaki)",
+        "m": "kartu pos"
       }
     ]
   },
@@ -1092,6 +1812,16 @@
         "w": "学ぶ",
         "k": "まなぶ (manabu)",
         "m": "mempelajari"
+      },
+      {
+        "w": "大学",
+        "k": "だいがく (daigaku)",
+        "m": "universitas"
+      },
+      {
+        "w": "学校",
+        "k": "がっこう (gakkou)",
+        "m": "sekolah"
       }
     ]
   },
@@ -1107,6 +1837,16 @@
         "w": "高校",
         "k": "こうこう (koukou)",
         "m": "SMA"
+      },
+      {
+        "w": "校長",
+        "k": "こうちょう (kouchou)",
+        "m": "kepala sekolah"
+      },
+      {
+        "w": "校則",
+        "k": "こうそく (kousoku)",
+        "m": "peraturan sekolah"
       }
     ]
   },
@@ -1122,6 +1862,16 @@
         "w": "生まれる",
         "k": "うまれる (umareru)",
         "m": "lahir"
+      },
+      {
+        "w": "学生",
+        "k": "がくせい (gakusei)",
+        "m": "mahasiswa"
+      },
+      {
+        "w": "誕生日",
+        "k": "たんじょうび (tanjoubi)",
+        "m": "ulang tahun"
       }
     ]
   },
@@ -1137,6 +1887,16 @@
         "w": "先に",
         "k": "さきに (saki ni)",
         "m": "duluan"
+      },
+      {
+        "w": "先生",
+        "k": "せんせい (sensei)",
+        "m": "guru"
+      },
+      {
+        "w": "先月",
+        "k": "せんげつ (sengetsu)",
+        "m": "bulan lalu"
       }
     ]
   },
@@ -1152,6 +1912,16 @@
         "w": "何時",
         "k": "なんじ (nanji)",
         "m": "jam berapa"
+      },
+      {
+        "w": "何故",
+        "k": "なぜ (naze)",
+        "m": "mengapa"
+      },
+      {
+        "w": "何日",
+        "k": "なんにち (nannichi)",
+        "m": "tanggal berapa"
       }
     ]
   },
@@ -1167,6 +1937,16 @@
         "w": "日本",
         "k": "にほん (nihon)",
         "m": "Jepang"
+      },
+      {
+        "w": "一本",
+        "k": "いっぽん (ippon)",
+        "m": "satu batang"
+      },
+      {
+        "w": "三本",
+        "k": "さんぼん (sanbon)",
+        "m": "tiga batang"
       }
     ]
   },
@@ -1182,6 +1962,16 @@
         "w": "英語",
         "k": "えいご (eigo)",
         "m": "bahasa Inggris"
+      },
+      {
+        "w": "主語",
+        "k": "しゅご (shugo)",
+        "m": "subjek"
+      },
+      {
+        "w": "敬語",
+        "k": "けいご (keigo)",
+        "m": "bahasa hormat"
       }
     ]
   },
@@ -1197,6 +1987,16 @@
         "w": "外国",
         "k": "がいこく (gaikoku)",
         "m": "luar negeri"
+      },
+      {
+        "w": "国王",
+        "k": "こくおう (kokuou)",
+        "m": "raja"
+      },
+      {
+        "w": "中国",
+        "k": "ちゅうごく (chuugoku)",
+        "m": "Tiongkok"
       }
     ]
   },
@@ -1212,6 +2012,16 @@
         "w": "神社",
         "k": "じんじゃ (jinja)",
         "m": "kuil Shinto"
+      },
+      {
+        "w": "社長",
+        "k": "しゃちょう (shachou)",
+        "m": "presiden direktur"
+      },
+      {
+        "w": "入社",
+        "k": "にゅうしゃ (nyuusha)",
+        "m": "masuk kerja"
       }
     ]
   },
@@ -1227,6 +2037,16 @@
         "w": "喫茶店",
         "k": "きっさてん (kissaten)",
         "m": "kafe"
+      },
+      {
+        "w": "店長",
+        "k": "てんちょう (tenchou)",
+        "m": "manajer toko"
+      },
+      {
+        "w": "書店",
+        "k": "しょてん (shoten)",
+        "m": "toko buku"
       }
     ]
   },
@@ -1242,6 +2062,16 @@
         "w": "駅前",
         "k": "えきまえ (ekimae)",
         "m": "depan stasiun"
+      },
+      {
+        "w": "駅員",
+        "k": "えきいん (ekiin)",
+        "m": "petugas stasiun"
+      },
+      {
+        "w": "駅弁",
+        "k": "えきべん (ekiben)",
+        "m": "bento stasiun"
       }
     ]
   },
@@ -1257,6 +2087,16 @@
         "w": "電車",
         "k": "でんしゃ (densha)",
         "m": "kereta listrik"
+      },
+      {
+        "w": "自転車",
+        "k": "じてんしゃ (jitensha)",
+        "m": "sepeda"
+      },
+      {
+        "w": "自動車",
+        "k": "じどうしゃ (jidousha)",
+        "m": "mobil"
       }
     ]
   },
@@ -1272,6 +2112,16 @@
         "w": "電話",
         "k": "でんわ (denwa)",
         "m": "telepon"
+      },
+      {
+        "w": "電車",
+        "k": "でんしゃ (densha)",
+        "m": "kereta listrik"
+      },
+      {
+        "w": "電灯",
+        "k": "でんとう (dentou)",
+        "m": "lampu listrik"
       }
     ]
   },
@@ -1287,6 +2137,16 @@
         "w": "円い",
         "k": "まるい (marui)",
         "m": "bulat"
+      },
+      {
+        "w": "円高",
+        "k": "えんだか (endaka)",
+        "m": "yen menguat"
+      },
+      {
+        "w": "円安",
+        "k": "えんやす (enyasu)",
+        "m": "yen melemah"
       }
     ]
   },
@@ -1302,6 +2162,16 @@
         "w": "出口",
         "k": "でぐち (deguchi)",
         "m": "pintu keluar"
+      },
+      {
+        "w": "出発",
+        "k": "しゅっぱつ (shuppatsu)",
+        "m": "keberangkatan"
+      },
+      {
+        "w": "出張",
+        "k": "しゅっちょう (shucchou)",
+        "m": "perjalanan dinas"
       }
     ]
   },
@@ -1317,6 +2187,16 @@
         "w": "午後",
         "k": "ごご (gogo)",
         "m": "sore / siang"
+      },
+      {
+        "w": "明後日",
+        "k": "あさって (asatte)",
+        "m": "besok lusa"
+      },
+      {
+        "w": "最後",
+        "k": "さいご (saigo)",
+        "m": "terakhir"
       }
     ]
   },
@@ -1332,6 +2212,16 @@
         "w": "名前",
         "k": "なまえ (namae)",
         "m": "nama"
+      },
+      {
+        "w": "前回",
+        "k": "ぜんかい (zenkai)",
+        "m": "waktu sebelumnya"
+      },
+      {
+        "w": "前半",
+        "k": "ぜんはん (zenhan)",
+        "m": "paruh pertama"
       }
     ]
   },
@@ -1347,6 +2237,16 @@
         "w": "間",
         "k": "あいだ (aida)",
         "m": "antara"
+      },
+      {
+        "w": "年間",
+        "k": "ねんかん (nenkan)",
+        "m": "per tahun"
+      },
+      {
+        "w": "人間",
+        "k": "にんげん (ningen)",
+        "m": "manusia"
       }
     ]
   },
@@ -1362,6 +2262,16 @@
         "w": "入れる",
         "k": "いれる (ireru)",
         "m": "memasukkan"
+      },
+      {
+        "w": "入学",
+        "k": "にゅうがく (nyuugaku)",
+        "m": "masuk sekolah"
+      },
+      {
+        "w": "入口",
+        "k": "いりぐち (iriguchi)",
+        "m": "pintu masuk"
       }
     ]
   },
@@ -1377,6 +2287,16 @@
         "w": "立派",
         "k": "りっぱ (rippa)",
         "m": "hebat/mewah"
+      },
+      {
+        "w": "夕立",
+        "k": "ゆうだち (yuudachi)",
+        "m": "hujan sore hari"
+      },
+      {
+        "w": "国立",
+        "k": "こくりつ (kokuritsu)",
+        "m": "negeri (milik negara)"
       }
     ]
   },
@@ -1392,6 +2312,16 @@
         "w": "午後",
         "k": "ごご (gogo)",
         "m": "sore"
+      },
+      {
+        "w": "午前中",
+        "k": "ごぜんちゅう (gozenchuu)",
+        "m": "sepanjang pagi"
+      },
+      {
+        "w": "正午",
+        "k": "しょうご (shougo)",
+        "m": "tengah hari"
       }
     ]
   },
@@ -1407,6 +2337,16 @@
         "w": "有名",
         "k": "ゆうめい (yuumei)",
         "m": "terkenal"
+      },
+      {
+        "w": "名刺",
+        "k": "めいし (meishi)",
+        "m": "kartu nama"
+      },
+      {
+        "w": "名人",
+        "k": "めいじん (meijin)",
+        "m": "ahli"
       }
     ]
   },
@@ -1422,6 +2362,16 @@
         "w": "水道",
         "k": "すいどう (suidou)",
         "m": "pipa air"
+      },
+      {
+        "w": "書道",
+        "k": "しょどう (shodou)",
+        "m": "kaligrafi"
+      },
+      {
+        "w": "道場",
+        "k": "どうじょう (doujou)",
+        "m": "dojo"
       }
     ]
   },
@@ -1437,6 +2387,16 @@
         "w": "新聞",
         "k": "しんぶん (shinbun)",
         "m": "koran"
+      },
+      {
+        "w": "新聞社",
+        "k": "しんぶんしゃ (shinbunsha)",
+        "m": "perusahaan koran"
+      },
+      {
+        "w": "新聞紙",
+        "k": "しんぶんし (shinbunshi)",
+        "m": "kertas koran"
       }
     ]
   },
@@ -1452,6 +2412,16 @@
         "w": "毎週",
         "k": "まいしゅう (maishuu)",
         "m": "setiap minggu"
+      },
+      {
+        "w": "毎朝",
+        "k": "まいあさ (maiasa)",
+        "m": "setiap pagi"
+      },
+      {
+        "w": "毎晩",
+        "k": "まいばん (maiban)",
+        "m": "setiap malam"
       }
     ]
   },
@@ -1467,6 +2437,16 @@
         "w": "一週間",
         "k": "いっしゅうかん (isshuukan)",
         "m": "satu minggu"
+      },
+      {
+        "w": "先週",
+        "k": "せんしゅう (senshuu)",
+        "m": "minggu lalu"
+      },
+      {
+        "w": "今週",
+        "k": "こんしゅう (konshuu)",
+        "m": "minggu ini"
       }
     ]
   },
@@ -1482,6 +2462,16 @@
         "w": "お母さん",
         "k": "おかあさん (okaasan)",
         "m": "ibu (hormat)"
+      },
+      {
+        "w": "祖母",
+        "k": "そぼ (sobo)",
+        "m": "nenek"
+      },
+      {
+        "w": "叔母",
+        "k": "おば (oba)",
+        "m": "bibi"
       }
     ]
   },
@@ -1497,6 +2487,16 @@
         "w": "花見",
         "k": "はなみ (hanami)",
         "m": "piknik melihat bunga"
+      },
+      {
+        "w": "花瓶",
+        "k": "かびん (kabin)",
+        "m": "vas bunga"
+      },
+      {
+        "w": "花屋",
+        "k": "はなや (hanaya)",
+        "m": "toko bunga"
       }
     ]
   },
@@ -1512,6 +2512,16 @@
         "w": "友人",
         "k": "ゆうじん (yuujin)",
         "m": "teman (formal)"
+      },
+      {
+        "w": "親友",
+        "k": "しんゆう (shinyuu)",
+        "m": "sahabat"
+      },
+      {
+        "w": "友好",
+        "k": "ゆうこう (yuukou)",
+        "m": "persahabatan"
       }
     ]
   },
@@ -1527,6 +2537,16 @@
         "w": "お父さん",
         "k": "おとうさん (otousan)",
         "m": "ayah (hormat)"
+      },
+      {
+        "w": "祖父",
+        "k": "そふ (sofu)",
+        "m": "kakek"
+      },
+      {
+        "w": "叔父",
+        "k": "おじ (oji)",
+        "m": "paman"
       }
     ]
   },
@@ -1542,6 +2562,16 @@
         "w": "魚屋",
         "k": "さかなや (sakanaya)",
         "m": "toko ikan"
+      },
+      {
+        "w": "魚市場",
+        "k": "うおいちば (uoichiba)",
+        "m": "pasar ikan"
+      },
+      {
+        "w": "魚類",
+        "k": "ぎょるい (gyorui)",
+        "m": "jenis ikan"
       }
     ]
   }
