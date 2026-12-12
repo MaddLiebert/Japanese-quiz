@@ -6,7 +6,6 @@ import { applyStreakBonus } from './streak';
 import { WRITE_GATE_KEY } from '../writing/writeGate';
 import { GOGO_KEY } from '../news/gogo';
 import { MEIJI_SETTINGS_KEY } from '../meiji/meijiSettings';
-import { KOSEKI_KEY } from '../profile/koseki';
 import { COMPANION_KEY } from '../companion/questions';
 import { emptyExamRecord, mergeExamRecord, n5BadgesFor } from '../n5exam/certificate';
 import { dateKey, emptyQuests, ensureToday, bumpEvent, canClaim, markClaimed, questDef, SIDE_SOURCES, emptyWeekly, ensureWeek, weekBump, weekKey, canClaimWeek, markWeekClaimed, weeklyQuestDef } from '../quests/quests';
@@ -235,6 +234,12 @@ export const ProgressProvider = ({ children }) => {
   const [username, setUsername] = useState(() => {
     return localStorage.getItem('username') || '';
   });
+
+  // v3.0: fitur 戸籍 "Buku Hidupmu" dihapus. Bersihkan sisa key-nya di perangkat
+  // pemain lama supaya tidak jadi sampah permanen di localStorage.
+  useEffect(() => {
+    try { localStorage.removeItem('app_koseki_v1'); } catch { /* diblokir */ }
+  }, []);
 
   // 2. Item Progress State
   const [itemProgress, setItemProgress] = useState(() => {
@@ -835,7 +840,6 @@ export const ProgressProvider = ({ children }) => {
     localStorage.removeItem(WRITE_GATE_KEY);
     localStorage.removeItem(GOGO_KEY);
     localStorage.removeItem(MEIJI_SETTINGS_KEY);
-    localStorage.removeItem(KOSEKI_KEY);
     localStorage.removeItem(COMPANION_KEY);
     setProgress(DEFAULT_PROGRESS);
     setItemProgress(DEFAULT_ITEM_PROGRESS);

@@ -23,8 +23,11 @@ export const strokeDataPath = (char) => {
   return hex ? `/strokes/${hex}.json` : null;
 };
 
-// Karakter bisa dilatih tulis kalau 1 code point.
-export const isWritable = (item) => Boolean(item && strokeHex(item.char));
+// Karakter bisa dilatih tulis kalau 1 code point DAN punya data goresan.
+// `noStroke` dipakai untuk karakter yang tidak ada di kanji-writer-data-jp
+// (saat ini hanya ヴ) — tanpa ini, Menulis akan meminta /strokes/030f4.json
+// yang tidak ada → kanvas kosong tanpa penjelasan.
+export const isWritable = (item) => Boolean(item && !item.noStroke && strokeHex(item.char));
 
 // XP untuk menyelesaikan 1 karakter pada level tertentu.
 export const writeXpFor = (item, level = DEFAULT_WRITE_LEVEL) => {

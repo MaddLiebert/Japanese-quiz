@@ -162,12 +162,15 @@ const cleanReadings = (k) =>
 
 // Ambil 4 opsi unik: 1 benar + 3 distraktor dari pool.
 // Skip item jika tidak cukup distraktor (pool < 3 unik setelah remove correct).
-const pickOptions = (correct, pool, rng) => {
+// `avoid` = daftar char yang TIDAK boleh jadi distraktor untuk soal ini
+// (lihat buildGrammarDistractorPool: char sekategori bisa gramatikal juga).
+const pickOptions = (correct, pool, rng, avoid = null) => {
   const seen = new Set([correct]);
   const out = [correct];
   for (const v of shuffle(pool, rng)) {
     if (out.length >= 4) break;
     if (v == null || seen.has(v) || DASH_ONLY.test(String(v).trim())) continue;
+    if (avoid && avoid.has(v)) continue;
     seen.add(v);
     out.push(v);
   }
@@ -206,11 +209,140 @@ const kanjiReading = (datasets, rng) => {
   }).filter(Boolean);
 };
 
+// ── Distraktor bunpou: dibatasi per kategori ─────────────────────────────────
+// Sebelum v3.0, grammarForm mengambil pengganggu dari SELURUH grammar.json.
+// Akibatnya soal "デパートへ かいもの ___ いきます。" bisa dapat opsi
+// "あとで" — yang JUGA gramatikal ("belanja nanti"), jadi jawaban benar
+// dianggap salah. Ini kelas bug yang sama dengan tabemono di bank orthography.
+//
+// Perbaikan: pengganggu hanya diambil dari kategori yang sama, sehingga
+// fungsinya mirip (partikel vs partikel, konjugasi vs konjugasi).
+// Kategori dengan < 4 char unik tetap boleh meminjam kategori lain, karena
+// kalau tidak soalnya hilang sama sekali — itu lebih buruk.
+const GRAMMAR_SIBLING = {
+  Adverbs: ['Adverbs'],
+  Conjunctions: ['Conjunctions'],
+  Comparisons: ['Comparisons'],
+  GivingReceiving: ['GivingReceiving'],
+  VerbForms: ['VerbForms', 'VerbFormsExt'],
+  VerbFormsExt: ['VerbFormsExt', 'VerbForms'],
+  Particles: ['Particles'],
+  AdjectivesGrammar: ['AdjectivesGrammar', 'VerbForms'],
+};
+
+// Pasangan yang dua-duanya bisa masuk kalimat yang sama. Untuk soal dengan
+// char di kunci, char di nilai tidak boleh muncul sebagai pengganggu.
+// Ini pengaman tambahan di atas pembatasan kategori.
+const GRAMMAR_CONFLICT = {
+  // Bentuk sopan vs biasa untuk slot yang sama
+  'ました': ['ます', 'ません', 'ませんでした', 'ましょう'],
+  'ません': ['ます', 'ました', 'ませんでした', 'ましょう'],
+  'ませんでした': ['ます', 'ました', 'ません', 'ましょう'],
+  'ましょう': ['ます', 'ました', 'ません', 'ませんでした', 'ましょうか'],
+  'ましょうか': ['ましょう', 'ます', 'ました', 'ません'],
+  // て形 yang bisa saling menggantikan di kalimat tertentu
+  'てください': ['ないでください', 'ておきます', 'てしまいます', 'てみます'],
+  'ないでください': ['てください', 'なくてもいい', 'なければなりません'],
+  'ておきます': ['てあります', 'てしまいます', 'てみます', 'ています'],
+  'てあります': ['ておきます', 'ています', 'てしまいます'],
+  'てしまいます': ['ておきます', 'てみます', 'ています'],
+  'てみます': ['ておきます', 'てしまいます', 'ています'],
+  'ています': ['ていません', 'てあります', 'ておきます'],
+  'ていません': ['ています', 'ません', 'ませんでした'],
+  // ながら vs たり vs てから — semuanya menyambung dua aktivitas
+  'ながら': ['たり', 'てから', 'あとで', 'まえに'],
+  'たり': ['ながら', 'てから', 'あとで'],
+  'てから': ['ながら', 'たり', 'あとで', 'まえに'],
+  'あとで': ['まえに', 'ながら', 'たり', 'てから'],
+  'まえに': ['あとで', 'ながら', 'たり', 'てから'],
+  // あげる/もらう/くれる — arahnya beda, tapi di kalimat tertentu dua-duanya sah
+  'あげました': ['もらいました', 'くれました', 'あげます', 'もらいます', 'くれます'],
+  'もらいました': ['あげました', 'くれました', 'あげます', 'もらいます', 'くれます'],
+  'くれました': ['あげました', 'もらいました', 'あげます', 'もらいます', 'くれます'],
+  'あげます': ['もらいます', 'くれます', 'あげました', 'もらいました', 'くれました'],
+  'もらいます': ['あげます', 'くれます', 'あげました', 'もらいました', 'くれました'],
+  'くれます': ['あげます', 'もらいます', 'あげました', 'もらいました', 'くれました'],
+  'あげて': ['もらって', 'くれて'],
+  'もらって': ['あげて', 'くれて'],
+  'くれて': ['あげて', 'もらって'],
+  // Perbandingan
+  'より': ['ほど', 'のほうが', 'くらい'],
+  'ほど': ['より', 'のほうが', 'くらい'],
+  'のほうが': ['より', 'ほど'],
+  'くらい': ['より', 'ほど', 'のほうが'],
+  'どちら': ['どれ', 'いちばん'],
+  'どれ': ['どちら', 'いちばん'],
+  // Konjungsi yang mirip fungsi
+  'でも': ['しかし', 'けれども', 'が'],
+  'しかし': ['でも', 'けれども', 'が'],
+  'けれども': ['でも', 'しかし', 'が'],
+  'それから': ['そして', 'それでは', 'じゃあ', 'また', 'まず'],
+  'そして': ['それから', 'それでは', 'じゃあ'],
+  'それでは': ['じゃあ', 'それから', 'そして'],
+  'じゃあ': ['それでは', 'それから', 'そして'],
+  // Keterangan frekuensi/kualitas
+  'いつも': ['よく', 'ときどき', 'あまり'],
+  'よく': ['いつも', 'ときどき', 'あまり'],
+  'ときどき': ['いつも', 'よく', 'あまり'],
+  'あまり': ['いつも', 'よく', 'ときどき', 'ぜんぜん'],
+  'ぜんぜん': ['あまり', 'いつも', 'よく'],
+  'もう': ['まだ'],
+  'まだ': ['もう'],
+  'たくさん': ['すこし'],
+  'すこし': ['たくさん'],
+};
+
+const buildGrammarDistractorPool = (item, pool) => {
+  const cats = GRAMMAR_SIBLING[item.category] || [item.category];
+  const chars = [...new Set(
+    pool.filter((g) => cats.includes(g.category)).map((g) => g.char).filter(Boolean),
+  )];
+  // Kategori terlalu kecil → jatuh ke seluruh pool supaya soal tidak hilang.
+  if (chars.length < 4) {
+    return [...new Set(pool.map((g) => g.char).filter(Boolean))];
+  }
+  return chars;
+};
+
+// Bangun peta konflik SIMETRIS. Tabel di atas ditulis satu arah supaya ringkas,
+// tapi kalau tidak disimetriskan, 'どちら' akan menghindari 'どれ' sementara
+// 'どれ' tetap boleh menghadirkan 'どちら' — dan soal double-answer kembali.
+// Sekaligus: semua anggota satu kelompok konflik saling menghindar.
+const CONFLICT_SYMMETRIC = (() => {
+  const map = new Map();
+  const add = (a, b) => {
+    if (!map.has(a)) map.set(a, new Set());
+    map.get(a).add(b);
+  };
+  for (const [key, list] of Object.entries(GRAMMAR_CONFLICT)) {
+    for (const other of list) {
+      add(key, other);
+      add(other, key); // ← ini yang sebelumnya hilang
+    }
+  }
+  // Tutup transitif per kelompok: A↔B dan B↔C → A juga menghindari C.
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [a, set] of map) {
+      for (const b of [...set]) {
+        const bs = map.get(b);
+        if (!bs) continue;
+        for (const c of bs) {
+          if (c !== a && !set.has(c)) { set.add(c); changed = true; }
+        }
+      }
+    }
+  }
+  return map;
+})();
+
 const grammarForm = (datasets, rng) => {
   const pool = datasets.grammar || [];
-  const particles = [...new Set(pool.map((g) => g.char).filter(Boolean))];
   return pool.map((g) => {
-    const options = pickOptions(g.char, particles, rng);
+    const distractorPool = buildGrammarDistractorPool(g, pool);
+    const avoid = CONFLICT_SYMMETRIC.get(g.char) || new Set();
+    const options = pickOptions(g.char, distractorPool, rng, avoid);
     if (!options) return null; // pool < 4 unik → jangan lempar null ke indexOf
     return {
       id: `n5_grm_${g.id}`,

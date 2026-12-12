@@ -72,8 +72,11 @@ test('writeXpFor: level default & level tak dikenal → trace (aman)', () => {
 test('writingGroups: memisah script & hanya 1 code point, urut row/category', () => {
   const groups = writingGroups(DATA);
   const keys = groups.map((g) => g.key);
-  // Hiragana 16 row + Katakana 11 row + Kanji 7 kategori = 34 grup
-  assert.equal(groups.length, 34);
+  // Jumlah grup dihitung dari data: tiap `row` yang punya karakter bisa ditulis.
+  // (v3.0 menambah dakuon/handakuon katakana → row katakana 11 → 16.)
+  const rowsOf = (data) => new Set(data.filter(isWritable).map((d) => d.row)).size;
+  const catsOf = (data) => new Set(data.filter(isWritable).map((d) => d.category)).size;
+  assert.equal(groups.length, rowsOf(DATA.hiragana) + rowsOf(DATA.katakana) + catsOf(DATA.kanji));
   assert.ok(keys.includes('hiragana:a'));
   assert.ok(keys.includes('katakana:a'));
   assert.ok(keys.includes('kanji:NumbersKanji'));
@@ -97,9 +100,14 @@ test('writingGroups: setiap item punya strokePath valid', () => {
   }
 });
 
-test('writingGroups: total item = 71 hiragana + 46 katakana + 103 kanji = 220', () => {
+test('writingGroups: total item = semua karakter yang punya data goresan', () => {
   const total = writingGroups(DATA).reduce((n, g) => n + g.items.length, 0);
-  assert.equal(total, 220);
+  // Dihitung dari data, bukan angka mati: katakana bertambah 46 → 130 di v3.0
+  // dan ヴ tidak punya goresan (noStroke), jadi jumlahnya ikut berubah.
+  const expected = DATA.hiragana.filter(isWritable).length
+    + DATA.katakana.filter(isWritable).length
+    + DATA.kanji.filter(isWritable).length;
+  assert.equal(total, expected);
 });
 
 test('writingGroups: argumen kosong → [] (aman, tidak melempar)', () => {

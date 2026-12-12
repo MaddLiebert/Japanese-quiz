@@ -34,7 +34,6 @@ export const BACKUP_KEYS = [
   'ui_language',
   'app_meiji_settings_v1',
   'app_gogo_v1',
-  'app_koseki_v1',
   'app_companion_v1',
   'app_theme_bgm',
   'app_theme_bgm_volume',
