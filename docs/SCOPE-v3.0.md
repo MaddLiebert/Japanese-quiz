@@ -13,14 +13,14 @@ Prinsip: **fitur yang sudah jalan tidak diubah** kecuali yang eksplisit diminta 
 | 0 | **Fix `kotobaKanji.json`** (prasyarat) | Perbaikan bug | XS (30 mnt) | ✅ `2b4f907` |
 | 1 | Hapus 戸籍 Koseki ("Buku Hidupmu") | Penghapusan | S (2–3 jam) | ✅ selesai |
 | 2 | Katakana lanjutan (84 item) | Penambahan | M (2–3 hari) | ✅ 130 item |
-| 3 | Mode Baca / Nonton YouTube per materi | Penambahan (fondasi) | M (2 hari) | ⬜ belum |
+| 3 | Mode Baca / Nonton YouTube per materi | Penambahan (fondasi) | M (2 hari) | ✅ `/kurikulum/:chapter` |
 | 4 | Varian kosakata di info kanji | Penambahan data | M (1–2 hari) | ✅ 412 contoh |
 | 5 | Perbaikan bank soal JLPT (jawaban ganda + katakana nyelip) | Perbaikan | S (3–4 jam) | ✅ selesai |
 | 6 | Variasi soal **bunpou** (tanpa audio) | Perbaikan data | L (1–2 minggu) | ✅ +117 soal |
-| 7 | Performa tema awal (Home) | Perbaikan | M (2–3 hari) | ⬜ belum |
-| 8 | Hapus akun "Saku" & "Smoke Tester" di leaderboard | Operasional DB | XS (10 mnt) | ⬜ belum |
+| 7 | Performa tema awal (Home) | Perbaikan | M (2–3 hari) | ✅ turbulence → PNG |
+| 8 | Hapus akun "Saku" & "Smoke Tester" di leaderboard | Operasional DB | XS (10 mnt) | ⬜ butuh akses DB |
 
-Sisa: poin 3 (mode Baca/Video), 7 (performa Home), 8 (hapus akun leaderboard).
+Sisa: poin 8 (hapus akun leaderboard) — butuh akses Supabase, bukan kode.
 
 ### ✅ Semua keputusan sudah dijawab
 | Pertanyaan | Keputusan |

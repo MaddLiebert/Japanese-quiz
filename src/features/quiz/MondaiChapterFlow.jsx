@@ -1,12 +1,43 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
-import mondaiChaptersData from "../../data/mondai-chapters.json";
+import curriculum from "../../data/curriculum.json";
+import mondaiData from "../../data/mondai.json";
 import Quiz from "./Quiz";
 import { useLanguage } from "../../context/LanguageContext";
 
 import { localized, localizedArray } from "../../utils/localize";
 import { EraPaper } from "../../components/EraPaper";
+import { goBackOr } from "../profile/backNav";
+
+// Halaman /mondai (soal dengar per bab).
+//
+// MIGRASI: dulu memakai `mondai-chapters.json` — kurikulum KEDUA yang tidak
+// sinkron dengan buku (judul generik "Perkenalan Dasar", objectives template,
+// 50 referensi audio mati, dan field `description_id` yang dirender padahal
+// tidak ada di data → tampil kosong).
+//
+// Sekarang memakai `curriculum.json` (struktur bab) + `mondai.json` (soal).
+// Adapter di bawah menyusun bentuk yang dibutuhkan komponen, jadi bagian
+// render tidak perlu diubah.
+const SOAL = Array.isArray(mondaiData) ? mondaiData : (mondaiData.questions || []);
+const SOAL_BY_ID = new Map(SOAL.map((q) => [q.id, q]));
+
+const CHAPTERS = curriculum.chapters.map((ch) => {
+  // mondaiIds berisi id soal; Quiz butuh objek soalnya lengkap.
+  const questions = (ch.mondaiIds || []).map((id) => SOAL_BY_ID.get(id)).filter(Boolean);
+  return {
+    id: ch.id,
+    chapter: ch.chapter,
+    title: ch.title,
+    title_en: ch.title_en,
+    // objectives tidak ada di buku; pakai 文型 bab sebagai "yang dipelajari"
+    objectives: (ch.bunpou || []).map((b) => b.text),
+    objectives_en: (ch.bunpou || []).map((b) => b.text),
+    questions,
+    mondaiIds: ch.mondaiIds || [],
+  };
+});
 
 const MondaiChapterFlow = () => {
   const navigate = useNavigate();
@@ -23,7 +54,7 @@ const MondaiChapterFlow = () => {
     }
   }, []);
 
-  const chapters = mondaiChaptersData.chapters;
+  const chapters = CHAPTERS;
 
   const handleSelectChapter = (chapter) => {
     setSelectedChapter(chapter);
@@ -58,7 +89,7 @@ const MondaiChapterFlow = () => {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-16 min-h-screen">
         <EraPaper />
         <button 
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/mondai")}
           className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-6 group relative z-20"
         >
           <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === 'id' ? 'Kembali' : 'Back'}
@@ -98,7 +129,7 @@ const MondaiChapterFlow = () => {
                     {localized(chapter, 'title', language)}
                   </h2>
                   <p className="text-sm font-medium text-sumi/70">
-                    {language === 'id' ? chapter.description_id : chapter.description_en}
+                    {localized(chapter, 'subtitle', language) || (language === 'id' ? 'Soal dengar bab ini' : 'Listening questions for this chapter')}
                   </p>
                 </div>
                 <div className="relative z-10 flex flex-col sm:items-end gap-2 mt-4 sm:mt-0">

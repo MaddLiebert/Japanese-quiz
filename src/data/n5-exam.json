@@ -7,7 +7,7 @@
         "先生",
         "先王",
         "生先",
-        "先制"
+        "先日"
       ],
       "correctIndex": 0,
       "answer": "先生",
@@ -46,7 +46,7 @@
         "食べ物",
         "食べ方",
         "食物",
-        "食ベ物"
+        "飲み物"
       ],
       "correctIndex": 0,
       "answer": "食べ物",
@@ -103,6 +103,110 @@
       "correctIndex": 0,
       "answer": "友達",
       "explanation": "「ともだち」= 友達 (teman)."
+    },
+    {
+      "id": "n5ort_009",
+      "prompt": "つぎの ことばを かんじで かきます。いちばん いい ものを えらんで ください。\n「えき」",
+      "options": [
+        "駅",
+        "馬",
+        "駐",
+        "駒"
+      ],
+      "correctIndex": 0,
+      "answer": "駅",
+      "explanation": "「えき」= 駅 (stasiun). 馬=うま, 駒=こま, 駐=ちゅう — beda bacaan & arti."
+    },
+    {
+      "id": "n5ort_010",
+      "prompt": "つぎの ことばを かんじで かきます。いちばん いい ものを えらんで ください。\n「くすり」",
+      "options": [
+        "薬",
+        "楽",
+        "菜",
+        "草"
+      ],
+      "correctIndex": 0,
+      "answer": "薬",
+      "explanation": "「くすり」= 薬 (obat). 楽=らく, 菜=な, 草=くさ — 薬 memakai 楽 sebagai komponen bunyi."
+    },
+    {
+      "id": "n5ort_011",
+      "prompt": "つぎの ことばを かんじで かきます。いちばん いい ものを えらんで ください。\n「じしょ」",
+      "options": [
+        "辞書",
+        "辞所",
+        "寺書",
+        "詞書"
+      ],
+      "correctIndex": 0,
+      "answer": "辞書",
+      "explanation": "「じしょ」= 辞書 (kamus). 辞 = kata, 書 = tulisan."
+    },
+    {
+      "id": "n5ort_012",
+      "prompt": "つぎの ことばを かんじで かきます。いちばん いい ものを えらんで ください。\n「でんわ」",
+      "options": [
+        "電話",
+        "田話",
+        "電詰",
+        "伝話"
+      ],
+      "correctIndex": 0,
+      "answer": "電話",
+      "explanation": "「でんわ」= 電話 (telepon). 電 = listrik, 話 = bicara."
+    },
+    {
+      "id": "n5ort_013",
+      "prompt": "つぎの ことばを かんじで かきます。いちばん いい ものを えらんで ください。\n「せんたく」",
+      "options": [
+        "洗濯",
+        "洗宅",
+        "洗託",
+        "洗択"
+      ],
+      "correctIndex": 0,
+      "answer": "洗濯",
+      "explanation": "「せんたく」= 洗濯 (mencuci). 洗 = cuci, 濯 = bilas."
+    },
+    {
+      "id": "n5ort_014",
+      "prompt": "つぎの ことばを かんじで かきます。いちばん いい ものを えらんで ください。\n「りょうり」",
+      "options": [
+        "料理",
+        "料里",
+        "量理",
+        "科理"
+      ],
+      "correctIndex": 0,
+      "answer": "料理",
+      "explanation": "「りょうり」= 料理 (masakan). 料 = bahan, 理 = atur."
+    },
+    {
+      "id": "n5ort_015",
+      "prompt": "つぎの ことばを かんじで かきます。いちばん いい ものを えらんで ください。\n「べんきょう」",
+      "options": [
+        "勉強",
+        "勉供",
+        "免強",
+        "勉張"
+      ],
+      "correctIndex": 0,
+      "answer": "勉強",
+      "explanation": "「べんきょう」= 勉強 (belajar). 勉 = usaha, 強 = kuat."
+    },
+    {
+      "id": "n5ort_016",
+      "prompt": "つぎの ことばを かんじで かきます。いちばん いい ものを えらんで ください。\n「しごと」",
+      "options": [
+        "仕事",
+        "土事",
+        "仕多",
+        "住事"
+      ],
+      "correctIndex": 0,
+      "answer": "仕事",
+      "explanation": "「しごと」= 仕事 (pekerjaan). 仕 = mengerjakan, 事 = hal."
     }
   ],
   "context_vocab": [
@@ -235,6 +339,110 @@
       "correctIndex": 0,
       "answer": "おもい",
       "explanation": "Sifat tas = おもい (berat)."
+    },
+    {
+      "id": "n5ctx_011",
+      "prompt": "あしたは （　　）が やすみです。",
+      "options": [
+        "がっこう",
+        "ほん",
+        "くつ",
+        "かさ"
+      ],
+      "correctIndex": 0,
+      "answer": "がっこう",
+      "explanation": "Besok sekolah libur = がっこうが やすみ. Opsi lain benda, bukan tempat."
+    },
+    {
+      "id": "n5ctx_012",
+      "prompt": "でんしゃの なかで （　　）を よみます。",
+      "options": [
+        "ほん",
+        "くつ",
+        "みず",
+        "でんわ"
+      ],
+      "correctIndex": 0,
+      "answer": "ほん",
+      "explanation": "Membaca buku di kereta = ほんを よむ. よむ hanya cocok untuk ほん."
+    },
+    {
+      "id": "n5ctx_013",
+      "prompt": "さむいですから、（　　）を きます。",
+      "options": [
+        "コート",
+        "ぼうし",
+        "くつした",
+        "めがね"
+      ],
+      "correctIndex": 0,
+      "answer": "コート",
+      "explanation": "Pakai mantel saat dingin. きます (memakai badan) cocok untuk コート."
+    },
+    {
+      "id": "n5ctx_014",
+      "prompt": "のどが かわきました。（　　）を のみます。",
+      "options": [
+        "みず",
+        "ごはん",
+        "パン",
+        "くだもの"
+      ],
+      "correctIndex": 0,
+      "answer": "みず",
+      "explanation": "Haus → minum air. のみます hanya untuk cairan."
+    },
+    {
+      "id": "n5ctx_015",
+      "prompt": "へやが （　　）ですから、まどを しめます。",
+      "options": [
+        "さむい",
+        "あつい",
+        "ひろい",
+        "あかるい"
+      ],
+      "correctIndex": 0,
+      "answer": "さむい",
+      "explanation": "Menutup jendela karena dingin. あつい akan membuat orang membuka jendela."
+    },
+    {
+      "id": "n5ctx_016",
+      "prompt": "この みせの ケーキは とても （　　）です。",
+      "options": [
+        "おいしい",
+        "たかい",
+        "ながい",
+        "はやい"
+      ],
+      "correctIndex": 0,
+      "answer": "おいしい",
+      "explanation": "Kue dinilai dari rasa = おいしい. Opsi lain mengukur harga/panjang/kecepatan."
+    },
+    {
+      "id": "n5ctx_017",
+      "prompt": "まいばん １１じに （　　）。",
+      "options": [
+        "ねます",
+        "おきます",
+        "たべます",
+        "よみます"
+      ],
+      "correctIndex": 0,
+      "answer": "ねます",
+      "explanation": "Jam 11 malam kegiatan wajar = ねます (tidur)."
+    },
+    {
+      "id": "n5ctx_018",
+      "prompt": "ともだちと えきで （　　）。",
+      "options": [
+        "あいました",
+        "たべました",
+        "のみました",
+        "かきました"
+      ],
+      "correctIndex": 0,
+      "answer": "あいました",
+      "explanation": "Bertemu di stasiun = あいました. Opsi lain tidak cocok dengan で あう."
     }
   ],
   "paraphrase": [
@@ -315,6 +523,110 @@
       "correctIndex": 0,
       "answer": "ともだちは わたしに ほんを かしました。",
       "explanation": "かりる (meminjam) ↔ かす (meminjamkan). Sisi berlawanan."
+    },
+    {
+      "id": "n5par_007",
+      "prompt": "「この へやは とても ひろいです。」と おなじ いみは どれですか。",
+      "options": [
+        "この へやは おおきいです。",
+        "この へやは せまいです。",
+        "この へやは くらいです。",
+        "この へやは あたらしいです。"
+      ],
+      "correctIndex": 0,
+      "answer": "この へやは おおきいです。",
+      "explanation": "ひろい (luas) ≈ おおきい (besar). Lawannya せまい."
+    },
+    {
+      "id": "n5par_008",
+      "prompt": "「あした がっこうへ いきません。」と おなじ いみは どれですか。",
+      "options": [
+        "あしたは やすみです。",
+        "あしたは がっこうへ いきます。",
+        "あしたは べんきょうします。",
+        "あしたは しごとを します。"
+      ],
+      "correctIndex": 0,
+      "answer": "あしたは やすみです。",
+      "explanation": "Tidak pergi ke sekolah = libur (やすみ)."
+    },
+    {
+      "id": "n5par_009",
+      "prompt": "「わたしは たなかさんに ほんを かりました。」と おなじ いみは どれですか。",
+      "options": [
+        "たなかさんは わたしに ほんを かしました。",
+        "たなかさんは わたしに ほんを あげました。",
+        "わたしは たなかさんに ほんを あげました。",
+        "たなかさんは わたしに ほんを もらいました。"
+      ],
+      "correctIndex": 0,
+      "answer": "たなかさんは わたしに ほんを かしました。",
+      "explanation": "かりる (meminjam) dari sudut pemilik = かす (meminjamkan)."
+    },
+    {
+      "id": "n5par_010",
+      "prompt": "「きのうは とても さむかったです。」と おなじ いみは どれですか。",
+      "options": [
+        "きのうは あまり あたたかくなかったです。",
+        "きのうは とても あつかったです。",
+        "きのうは すずしかったです。",
+        "きのうは あたたかかったです。"
+      ],
+      "correctIndex": 0,
+      "answer": "きのうは あまり あたたかくなかったです。",
+      "explanation": "さむい (dingin) ≈ あたたかくない (tidak hangat)."
+    },
+    {
+      "id": "n5par_011",
+      "prompt": "「まいにち にほんごを べんきょうしています。」と おなじ いみは どれですか。",
+      "options": [
+        "にほんごを べんきょうする ことが すきです。",
+        "にほんごを べんきょうした ことが ありません。",
+        "にほんごは あまり わかりません。",
+        "にほんごを べんきょうしません。"
+      ],
+      "correctIndex": 0,
+      "answer": "にほんごを べんきょうする ことが すきです。",
+      "explanation": "Kebiasaan setiap hari = kegiatan yang disukai/dilakukan rutin."
+    },
+    {
+      "id": "n5par_012",
+      "prompt": "「この みせは やすくて おいしいです。」と おなじ いみは どれですか。",
+      "options": [
+        "この みせは ねだんが ひくくて おいしいです。",
+        "この みせは たかくて おいしいです。",
+        "この みせは やすくて おいしくないです。",
+        "この みせは たかくて まずいです。"
+      ],
+      "correctIndex": 0,
+      "answer": "この みせは ねだんが ひくくて おいしいです。",
+      "explanation": "やすい (murah) = ねだんが ひくい (harga rendah)."
+    },
+    {
+      "id": "n5par_013",
+      "prompt": "「わたしは くるまを もっていません。」と おなじ いみは どれですか。",
+      "options": [
+        "わたしの くるまは ありません。",
+        "わたしは くるまが すきです。",
+        "わたしは くるまを かいました。",
+        "わたしは くるまに のります。"
+      ],
+      "correctIndex": 0,
+      "answer": "わたしの くるまは ありません。",
+      "explanation": "もっていません = tidak memiliki."
+    },
+    {
+      "id": "n5par_014",
+      "prompt": "「でんしゃの ほうが バスより はやいです。」と おなじ いみは どれですか。",
+      "options": [
+        "バスは でんしゃほど はやくないです。",
+        "バスは でんしゃより はやいです。",
+        "でんしゃは バスほど はやいです。",
+        "でんしゃと バスは おなじです。"
+      ],
+      "correctIndex": 0,
+      "answer": "バスは でんしゃほど はやくないです。",
+      "explanation": "A のほうが B より = B は A ほど 〜ない."
     }
   ],
   "sentence_composition": [
@@ -421,6 +733,136 @@
       "correctIndex": 0,
       "answer": "おもしろい",
       "explanation": "Kata sifat predikat: この ほんは おもしろいです."
+    },
+    {
+      "id": "n5cmp_009",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nわたしは あした ★ へ いきます。（かいもの／に／を／で）",
+      "options": [
+        "かいもの",
+        "に",
+        "を",
+        "で"
+      ],
+      "correctIndex": 0,
+      "answer": "かいもの",
+      "explanation": "Tujuan + へ: かいものへ いきます."
+    },
+    {
+      "id": "n5cmp_010",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nこれは わたしの ★ です。（ほん／に／を／は）",
+      "options": [
+        "ほん",
+        "に",
+        "を",
+        "は"
+      ],
+      "correctIndex": 0,
+      "answer": "ほん",
+      "explanation": "Kata benda pemilik: わたしの ほんです."
+    },
+    {
+      "id": "n5cmp_011",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nきのう ともだちと ★ を たべました。（すし／に／で／へ）",
+      "options": [
+        "すし",
+        "に",
+        "で",
+        "へ"
+      ],
+      "correctIndex": 0,
+      "answer": "すし",
+      "explanation": "Objek + を: すしを たべました."
+    },
+    {
+      "id": "n5cmp_012",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nあしたは ★ が あります。（テスト／を／に／で）",
+      "options": [
+        "テスト",
+        "を",
+        "に",
+        "で"
+      ],
+      "correctIndex": 0,
+      "answer": "テスト",
+      "explanation": "Subjek + が: テストが あります."
+    },
+    {
+      "id": "n5cmp_013",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nわたしは まいにち ★ を のみます。（みず／に／が／と）",
+      "options": [
+        "みず",
+        "に",
+        "が",
+        "と"
+      ],
+      "correctIndex": 0,
+      "answer": "みず",
+      "explanation": "Objek + を: みずを のみます."
+    },
+    {
+      "id": "n5cmp_014",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nここは わたしの ★ です。（がっこう／を／に／へ）",
+      "options": [
+        "がっこう",
+        "を",
+        "に",
+        "へ"
+      ],
+      "correctIndex": 0,
+      "answer": "がっこう",
+      "explanation": "Predikat kata benda: わたしの がっこうです."
+    },
+    {
+      "id": "n5cmp_015",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nでんしゃで ★ へ いきます。（えき／を／が／と）",
+      "options": [
+        "えき",
+        "を",
+        "が",
+        "と"
+      ],
+      "correctIndex": 0,
+      "answer": "えき",
+      "explanation": "Tujuan + へ: えきへ いきます."
+    },
+    {
+      "id": "n5cmp_016",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nこの ケーキは ★ です。（おいしい／の／を／に）",
+      "options": [
+        "おいしい",
+        "の",
+        "を",
+        "に"
+      ],
+      "correctIndex": 0,
+      "answer": "おいしい",
+      "explanation": "Kata sifat い sebagai predikat: おいしいです."
+    },
+    {
+      "id": "n5cmp_017",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nわたしは あさ ★ を よみます。（しんぶん／に／で／へ）",
+      "options": [
+        "しんぶん",
+        "に",
+        "で",
+        "へ"
+      ],
+      "correctIndex": 0,
+      "answer": "しんぶん",
+      "explanation": "Objek + を: しんぶんを よみます."
+    },
+    {
+      "id": "n5cmp_018",
+      "prompt": "つぎの ことばを ならべて ぶんを つくります。★ に はいる ものを えらんで ください。\nたなかさんは ★ です。（せんせい／の／を／に）",
+      "options": [
+        "せんせい",
+        "の",
+        "を",
+        "に"
+      ],
+      "correctIndex": 0,
+      "answer": "せんせい",
+      "explanation": "Predikat kata benda: せんせいです."
     }
   ],
   "text_grammar": [
@@ -535,6 +977,174 @@
       "correctIndex": 0,
       "answer": "そして",
       "explanation": "Penambahan: Tanaka pelajar, そして saya juga."
+    },
+    {
+      "id": "n5txt_009",
+      "passage": "わたしは まいにち ７じに おきます。（　　）、ごはんを たべます。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "それから",
+        "しかし",
+        "でも",
+        "だから"
+      ],
+      "correctIndex": 0,
+      "answer": "それから",
+      "explanation": "Urutan kegiatan: bangun → lalu makan."
+    },
+    {
+      "id": "n5txt_010",
+      "passage": "きょうは あめです。（　　）、でんしゃで いきます。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "だから",
+        "しかし",
+        "そして",
+        "それから"
+      ],
+      "correctIndex": 0,
+      "answer": "だから",
+      "explanation": "Hujan → karena itu naik kereta."
+    },
+    {
+      "id": "n5txt_011",
+      "passage": "この みせは ちいさいです。（　　）、とても おいしいです。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "でも",
+        "だから",
+        "そして",
+        "それから"
+      ],
+      "correctIndex": 0,
+      "answer": "でも",
+      "explanation": "Kontras: kecil tapi enak."
+    },
+    {
+      "id": "n5txt_012",
+      "passage": "あしたは にちようびです。（　　）、がっこうは やすみです。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "だから",
+        "しかし",
+        "でも",
+        "それから"
+      ],
+      "correctIndex": 0,
+      "answer": "だから",
+      "explanation": "Minggu → karena itu sekolah libur."
+    },
+    {
+      "id": "n5txt_013",
+      "passage": "わたしは えいがを みました。（　　）、ともだちと ごはんを たべました。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "それから",
+        "だから",
+        "しかし",
+        "でも"
+      ],
+      "correctIndex": 0,
+      "answer": "それから",
+      "explanation": "Urutan: nonton → lalu makan."
+    },
+    {
+      "id": "n5txt_014",
+      "passage": "たなかさんは とても べんきょうしました。（　　）、テストは むずかしかったです。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "しかし",
+        "だから",
+        "そして",
+        "それから"
+      ],
+      "correctIndex": 0,
+      "answer": "しかし",
+      "explanation": "Kontras: sudah belajar tapi ujian sulit."
+    },
+    {
+      "id": "n5txt_015",
+      "passage": "わたしの かぞくは よにんです。（　　）、ちちと ははと あねと わたしです。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "つまり",
+        "しかし",
+        "でも",
+        "だから"
+      ],
+      "correctIndex": 0,
+      "answer": "つまり",
+      "explanation": "つまり = yaitu; merinci empat orang."
+    },
+    {
+      "id": "n5txt_016",
+      "passage": "きのう こうえんへ いきました。（　　）、あまり ひろくありませんでした。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "でも",
+        "だから",
+        "そして",
+        "それから"
+      ],
+      "correctIndex": 0,
+      "answer": "でも",
+      "explanation": "Kontras: pergi tapi tidak luas."
+    },
+    {
+      "id": "n5txt_017",
+      "passage": "まいあさ おんがくを ききます。（　　）、コーヒーを のみます。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "それから",
+        "しかし",
+        "でも",
+        "だから"
+      ],
+      "correctIndex": 0,
+      "answer": "それから",
+      "explanation": "Urutan: dengar musik → lalu minum kopi."
+    },
+    {
+      "id": "n5txt_018",
+      "passage": "わたしは にほんごを べんきょうしています。（　　）、にほんへ いきたいです。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "だから",
+        "しかし",
+        "でも",
+        "それから"
+      ],
+      "correctIndex": 0,
+      "answer": "だから",
+      "explanation": "Sebab-akibat: belajar → ingin ke Jepang."
+    },
+    {
+      "id": "n5txt_019",
+      "passage": "この へやは しずかです。（　　）、すこし くらいです。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "でも",
+        "だから",
+        "そして",
+        "それから"
+      ],
+      "correctIndex": 0,
+      "answer": "でも",
+      "explanation": "Kontras: tenang tapi agak gelap."
+    },
+    {
+      "id": "n5txt_020",
+      "passage": "わたしは まいばん ほんを よみます。（　　）、すぐ ねます。",
+      "prompt": "（　　）に なにを いれますか。",
+      "options": [
+        "それから",
+        "しかし",
+        "でも",
+        "だから"
+      ],
+      "correctIndex": 0,
+      "answer": "それから",
+      "explanation": "Urutan: baca buku → lalu langsung tidur."
     }
   ],
   "reading_short": [
@@ -607,6 +1217,76 @@
       "correctIndex": 0,
       "answer": "にほんの アニメが すきですから。",
       "explanation": "Teks: にほんの アニメが すきですから (karena suka anime)."
+    },
+    {
+      "id": "n5rs_006",
+      "passage": "わたしの あねは びょういんで はたらいて います。かんごしです。まいにち とても いそがしいです。でも、しごとが すきです。",
+      "prompt": "あねは どんな しごとを して いますか。",
+      "options": [
+        "かんごしです。",
+        "せんせいです。",
+        "えきいんです。",
+        "コックです。"
+      ],
+      "correctIndex": 0,
+      "answer": "かんごしです。",
+      "explanation": "Teks: びょういんで はたらいて います。かんごしです."
+    },
+    {
+      "id": "n5rs_007",
+      "passage": "きょうは とても さむいです。ゆきが ふって います。わたしは うちで コーヒーを のんで、ほんを よみます。",
+      "prompt": "きょう わたしは なにを しますか。",
+      "options": [
+        "うちで ほんを よみます。",
+        "そとで あそびます。",
+        "こうえんへ いきます。",
+        "かいものに いきます。"
+      ],
+      "correctIndex": 0,
+      "answer": "うちで ほんを よみます。",
+      "explanation": "Teks: うちで コーヒーを のんで、ほんを よみます."
+    },
+    {
+      "id": "n5rs_008",
+      "passage": "わたしは まいばん １１じに ねます。あさは ６じに おきます。だから いつも げんきです。",
+      "prompt": "わたしは まいばん なんじに ねますか。",
+      "options": [
+        "１１じに ねます。",
+        "６じに ねます。",
+        "１０じに ねます。",
+        "１２じに ねます。"
+      ],
+      "correctIndex": 0,
+      "answer": "１１じに ねます。",
+      "explanation": "Teks: まいばん １１じに ねます."
+    },
+    {
+      "id": "n5rs_009",
+      "passage": "わたしの ちちは くるまの かいしゃで はたらいて います。ちちは くるまが とても すきです。やすみの ひは いつも くるまを あらいます。",
+      "prompt": "ちちは やすみの ひに なにを しますか。",
+      "options": [
+        "くるまを あらいます。",
+        "くるまを うります。",
+        "くるまに のります。",
+        "くるまを かいます。"
+      ],
+      "correctIndex": 0,
+      "answer": "くるまを あらいます。",
+      "explanation": "Teks: やすみの ひは いつも くるまを あらいます."
+    },
+    {
+      "id": "n5rs_010",
+      "passage": "あした わたしは ともだちと えいがを みに いきます。えいがは ３じから です。えきで ２じはんに あいます。",
+      "prompt": "わたしは なんじに えきで あいますか。",
+      "options": [
+        "２じはんに あいます。",
+        "３じに あいます。",
+        "２じに あいます。",
+        "４じはんに あいます。"
+      ],
+      "correctIndex": 0,
+      "answer": "２じはんに あいます。",
+      "explanation": "Teks: えきで ２じはんに あいます."
     }
   ],
   "reading_mid": [
@@ -651,6 +1331,76 @@
       "correctIndex": 0,
       "answer": "秋[あき]",
       "explanation": "Teks: わたしは 秋が いちばん 好きです."
+    },
+    {
+      "id": "n5rm_004",
+      "passage": "わたしは 毎朝[まいあさ] ６時[じ]に 起[お]きます。まず 顔[かお]を 洗[あら]って、それから 朝[あさ]ごはんを 食[た]べます。朝[あさ]ごはんは パンと 牛乳[ぎゅうにゅう]です。７時[じ]半[はん]に 家[いえ]を 出[で]て、８時[じ]に 会社[かいしゃ]に 着[つ]きます。会社[かいしゃ]では ９時[じ]から ５時[じ]まで 働[はたら]きます。",
+      "prompt": "わたしは 朝[あさ]ごはんに なにを 食[た]べますか。",
+      "options": [
+        "パンと 牛乳[ぎゅうにゅう]",
+        "ごはんと みそ汁[しる]",
+        "たまごと お茶[ちゃ]",
+        "くだものと パン"
+      ],
+      "correctIndex": 0,
+      "answer": "パンと 牛乳[ぎゅうにゅう]",
+      "explanation": "Teks: 朝ごはんは パンと 牛乳です."
+    },
+    {
+      "id": "n5rm_005",
+      "passage": "わたしの 町[まち]には 大[おお]きい 公園[こうえん]が あります。公園[こうえん]の 中[なか]に 小[ちい]さい 池[いけ]が あって、魚[さかな]が たくさん います。日曜日[にちようび]は 子[こ]どもと 一緒[いっしょ]に 公園[こうえん]へ 行[い]きます。子[こ]どもは 池[いけ]の そばで 遊[あそ]びます。",
+      "prompt": "公園[こうえん]の 池[いけ]に なにが いますか。",
+      "options": [
+        "魚[さかな]が います。",
+        "鳥[とり]が います。",
+        "犬[いぬ]が います。",
+        "虫[むし]が います。"
+      ],
+      "correctIndex": 0,
+      "answer": "魚[さかな]が います。",
+      "explanation": "Teks: 池が あって、魚が たくさん います."
+    },
+    {
+      "id": "n5rm_006",
+      "passage": "せんしゅう わたしは 初[はじ]めて 日本[にほん]の 映画[えいが]を 見[み]ました。日本語[にほんご]の 音[おと]は とても きれいでした。でも、速[はや]くて あまり わかりませんでした。次[つぎ]は 字幕[じまく]を 見[み]ながら 見[み]たいです。",
+      "prompt": "映画[えいが]は どうでしたか。",
+      "options": [
+        "音[おと]は きれいでしたが、あまり わかりませんでした。",
+        "とても よく わかりました。",
+        "つまらなかったです。",
+        "日本語[にほんご]では ありませんでした。"
+      ],
+      "correctIndex": 0,
+      "answer": "音[おと]は きれいでしたが、あまり わかりませんでした。",
+      "explanation": "Teks: 音は きれいでした。でも、速くて あまり わかりませんでした."
+    },
+    {
+      "id": "n5rm_007",
+      "passage": "わたしは スーパーで アルバイトを して います。時間[じかん]は 夕方[ゆうがた]５時[じ]から ９時[じ]まで です。仕事[しごと]は 品物[しなもの]を 棚[たな]に 並[なら]べることです。大変[たいへん]ですが、店[みせ]の 人[ひと]は みんな 親切[しんせつ]です。",
+      "prompt": "わたしの アルバイトは なんじから なんじまでですか。",
+      "options": [
+        "５時[じ]から ９時[じ]まで",
+        "９時[じ]から ５時[じ]まで",
+        "５時[じ]から ７時[じ]まで",
+        "６時[じ]から ９時[じ]まで"
+      ],
+      "correctIndex": 0,
+      "answer": "５時[じ]から ９時[じ]まで",
+      "explanation": "Teks: 夕方５時から ９時まで です."
+    },
+    {
+      "id": "n5rm_008",
+      "passage": "日本[にほん]の 家[いえ]には 玄関[げんかん]が あります。玄関[げんかん]で くつを 脱[ぬ]ぎます。それから 部屋[へや]に 入[はい]ります。部屋[へや]の 中[なか]では くつを はきません。わたしの 国[くに]では くつを はいたまま 家[いえ]に 入[はい]りますから、少[すこ]し 変[へん]だと 思[おも]いました。",
+      "prompt": "日本[にほん]の 家[いえ]では どう しますか。",
+      "options": [
+        "玄関[げんかん]で くつを 脱[ぬ]ぎます。",
+        "部屋[へや]で くつを はきます。",
+        "玄関[げんかん]で ごはんを 食[た]べます。",
+        "くつを はいたまま 入[はい]ります。"
+      ],
+      "correctIndex": 0,
+      "answer": "玄関[げんかん]で くつを 脱[ぬ]ぎます。",
+      "explanation": "Teks: 玄関で くつを 脱ぎます."
     }
   ],
   "info_retrieval": [
@@ -681,6 +1431,62 @@
       "correctIndex": 0,
       "answer": "800円",
       "explanation": "Teks: ひる：11じ〜14じ（ランチ 800円）."
+    },
+    {
+      "id": "n5inf_003",
+      "passage": "【としょかんの おしらせ】\n・月よう日〜金よう日：９じ〜１９じ\n・土よう日・日よう日：１０じ〜１７じ\n・月よう日は やすみです\n・本は ５さつまで かりられます",
+      "prompt": "どよう日に としょかんへ いけますか。",
+      "options": [
+        "はい、１０じから １７じまで いけます。",
+        "いいえ、やすみです。",
+        "はい、９じから １９じまで いけます。",
+        "いいえ、あさだけです。"
+      ],
+      "correctIndex": 0,
+      "answer": "はい、１０じから １７じまで いけます。",
+      "explanation": "Tabel: 土よう日は １０じ〜１７じ."
+    },
+    {
+      "id": "n5inf_004",
+      "passage": "【バスの おしらせ】\n・えき → びょういん：３０ぷん\n・えき → だいがく：４５ぷん\n・えき → くうこう：９０ぷん\n・きっぷは バスの 中で かいます",
+      "prompt": "えきから だいがくまで なんぷん かかりますか。",
+      "options": [
+        "４５ぷん",
+        "３０ぷん",
+        "９０ぷん",
+        "１５ぷん"
+      ],
+      "correctIndex": 0,
+      "answer": "４５ぷん",
+      "explanation": "Tabel: えき → だいがく：４５ぷん."
+    },
+    {
+      "id": "n5inf_005",
+      "passage": "【クラブの おしらせ】\n・かいかつ：火よう日と 木よう日\n・じかん：１８じ〜２０じ\n・ばしょ：たいいくかん\n・もちもの：うわぐつと タオル",
+      "prompt": "なにを もって いきますか。",
+      "options": [
+        "うわぐつと タオル",
+        "ほんと えんぴつ",
+        "おべんとうと おちゃ",
+        "きっぷと かさ"
+      ],
+      "correctIndex": 0,
+      "answer": "うわぐつと タオル",
+      "explanation": "Tabel: もちもの：うわぐつと タオル."
+    },
+    {
+      "id": "n5inf_006",
+      "passage": "【みせの おしらせ】\n・くだもの：やすくて おいしいです\n・やさい：まいにち あたらしいです\n・たまご：１０こで ２００円\n・おかし：３つで ５００円",
+      "prompt": "たまごは いくらですか。",
+      "options": [
+        "１０こで ２００円",
+        "３つで ５００円",
+        "１０こで ５００円",
+        "１こで ２００円"
+      ],
+      "correctIndex": 0,
+      "answer": "１０こで ２００円",
+      "explanation": "Tabel: たまご：１０こで ２００円."
     }
   ],
   "verbal_expression": [

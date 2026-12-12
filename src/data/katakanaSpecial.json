@@ -1,0 +1,22 @@
+[
+  {
+    "id": "kata_sokuon",
+    "char": "ッ",
+    "romaji": "",
+    "script": "katakana",
+    "type": "sokuon_choon",
+    "row": "special",
+    "note_id": "Sokuon — jeda/hentakan singkat. Ditulis kecil, menggandakan konsonan berikutnya (ガッコウ = gakkou).",
+    "note_en": "Sokuon — a short pause/gemination. Written small, doubles the next consonant (ガッコウ = gakkou)."
+  },
+  {
+    "id": "kata_choon",
+    "char": "ー",
+    "romaji": "",
+    "script": "katakana",
+    "type": "sokuon_choon",
+    "row": "special",
+    "note_id": "Chōon — garis panjang, memanjangkan vokal sebelumnya (コーヒー = koohii).",
+    "note_en": "Chōon — long vowel mark, lengthens the previous vowel (コーヒー = koohii)."
+  }
+]

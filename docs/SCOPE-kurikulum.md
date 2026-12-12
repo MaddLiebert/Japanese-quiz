@@ -371,7 +371,7 @@ pemain mengeluh. Jadi Fase A harus iteratif: gw draft → lu review → gw perba
 
 ---
 
-## 9. ✅ STATUS NYATA (2026-12-12)
+## 9. ✅ STATUS NYATA (diperbarui)
 
 ### Yang sudah selesai
 
@@ -379,9 +379,13 @@ pemain mengeluh. Jadi Fase A harus iteratif: gw draft → lu review → gw perba
 |---|---|---|
 | A1–A2 | Mapping 文型 → bab | dibaca dari 目次 buku, 80 文型 |
 | A3 | 25 会話 | 234 baris dialog, dari buku |
-| A4 | Judul & tujuan bab | 25 judul + 25 `title_id` |
+| A4 | Judul & tujuan bab | 25 judul + `title_id` + `title_en` |
 | B1 | `curriculum.json` | commit `699315c` |
+| B2 | 50 referensi audio mati | hilang bersama `mondai-chapters.json` |
 | B3 | `mondaiIds` | 87 soal tersambung |
+| B4 | Migrasi pemakai `syllabus.json` | `syllabus.json` dihapus |
+| B5 | Hapus `mondai-chapters.json` | dihapus, `MondaiChapterFlow` → `curriculum.json` + `mondai.json` |
+| C1–C5 | Halaman `/kurikulum/:chapter` | 4 tab + video kondisional |
 
 **Data lengkap:** 25 bab · 80 文型 · 173 例文 · **1001 語彙** · 234 baris 会話 · 87 soal.
 
@@ -389,49 +393,31 @@ pemain mengeluh. Jadi Fase A harus iteratif: gw draft → lu review → gw perba
 dibaca lewat render 130 DPI + vision). Hasil bacaan tersimpan di `docs/mnn-*.md`
 supaya bisa diaudit ulang.
 
+### Yang ditambahkan setelah migrasi
+
+| Fitur | Isi |
+|---|---|
+| Furigana | 82.5% cakupan; 語彙 pakai data buku (0 salah baca dari 662 kata berkanji) |
+| Garis bawah pola | partikel/pola bab ditandai di 文型, 例文, 会話 |
+| Arti kasual | 407 baris (173 例文 + 234 会話), ID + EN |
+| Penjelasan dwibahasa | 115 pola: `desc`/`desc_en`, `pola`/`pola_en`, `m`/`m_en` |
+| Perbaikan back-nav | 29 `navigate(-1)` mentah + 6 tombol push → `goBackOr` |
+| Performa tema | `feTurbulence` → tekstur PNG (0 turbulence aktif) |
+
 ### Yang BELUM
 
-| Fase | Isi | Status |
+| Fase | Isi | Kenapa |
 |---|---|---|
-| B2 | Hapus 50 referensi audio mati | belum (masih di `mondai-chapters.json`) |
-| B4 | Ganti pemakai `syllabus.json` → `curriculum.json` | belum |
-| B5 | Hapus `mondai-chapters.json` | belum |
-| C1–C5 | Halaman `/kurikulum/:chapter` + tab + video | belum |
+| — | 12 文型 tanpa item `grammar.json` | keputusan: tampil sebagai **baca saja** (sudah punya penjelasan lengkap) |
+| — | Video per bab | `youtubeId: null` semua — menunggu URL dari lu |
+| — | Akun "Saku"/"Smoke Tester" di leaderboard | butuh akses DB Supabase, bukan kode |
 
-### Temuan baru yang harus lu tahu
+### Temuan yang tetap berlaku
 
-**1. `grammar.json` sekarang cuma 49 dari 110 yang terpakai.** 61 yatim:
+**1. `grammar.json` 49 dari 110 terpakai.** 61 yatim (Adverbs 11 · Conjunctions 11 ·
+VerbFormsExt 12 · VerbForms 10 · GivingReceiving 8 · Comparisons 7 · Particles 2).
+Bukan karena mapping malas — buku MNN I memang hanya punya 80 文型.
 
-```
-Adverbs 11 · Conjunctions 11 · VerbFormsExt 12 · VerbForms 10
-GivingReceiving 8 · Comparisons 7 · Particles 2
-```
-
-Ini **bukan** karena mapping-nya malas. Buku MNN I memang hanya punya 80 文型,
-sementara `grammar.json` punya 110 item. Sisanya (drill tambahan, pola lanjutan)
-memang di luar cakupan buku bab 1–25.
-
-**2. Ada 12 文型 buku yang belum punya padanan id di `grammar.json`** — 4 bab:
-
-| Bab | 文型 | Kenapa belum ada |
-|---|---|---|
-| 3 | ここは〜です / 〜は あそこです | pola ここ/そこ/あそこ belum ada itemnya |
-| 20 | 普通形 (4 pola) | bentuk kasual belum ada item |
-| 22 | klausa relatif (4 pola) | belum ada item |
-| 25 | たら / ても | belum ada item |
-
-**Ini keputusan untuk lu:** apakah 12 文型 ini perlu dibuatkan item `grammar.json`
-baru (supaya bisa dites), atau cukup ditampilkan sebagai materi baca saja.
-Rekomendasi gw: **tampilkan sebagai baca dulu**, karena keempatnya sudah punya
-penjelasan lengkap di `curriculum.json` (`bunpou` + `reibun`).
-
-**3. `syllabus.json` dan `mondai-chapters.json` masih ada dan masih dipakai UI.**
-`curriculum.json` sudah siap, tapi belum disambungkan. Sampai B4 selesai, app
-masih memakai data lama yang bermasalah (4 bab tanpa grammar).
-
-### Langkah berikutnya (kalau lu mau lanjut)
-
-1. **B4** — ganti `syllabus.json` di `Learn.jsx` + `Practice.jsx` → `curriculum.json`
-2. **C1** — halaman `/kurikulum/:chapter` dengan tab 文型 / 例文 / 会話
-3. **C2** — tab video (kondisional)
-4. **B2/B5** — bersihkan `mondai-chapters.json` setelah migrasi
+**2. 12 文型 buku tanpa padanan `grammar.json`** — bab 3, 20, 22, 25.
+Rekomendasi tetap: **tampilkan sebagai baca dulu**, karena keempatnya sudah punya
+penjelasan lengkap di `bunpouExtra.json` (ID + EN) dan bisa tampil di halaman baca.

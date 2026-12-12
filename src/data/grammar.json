@@ -475,5 +475,518 @@
     "answer": "shiteimasu",
     "type": "grammar",
     "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_itsumo_habit",
+    "char": "いつも",
+    "romaji": "itsumo",
+    "question": "わたしは あさ ___ パンを たべます。",
+    "answer": "itsumo",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_yoku_freq",
+    "char": "よく",
+    "romaji": "yoku",
+    "question": "たなかさんは ___ えいがを みます。",
+    "answer": "yoku",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_tokidoki_freq",
+    "char": "ときどき",
+    "romaji": "tokidoki",
+    "question": "にちようびに ___ テニスを します。",
+    "answer": "tokidoki",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_amari_neg",
+    "char": "あまり",
+    "romaji": "amari",
+    "question": "この ほんは ___ おもしろくないです。",
+    "answer": "amari",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_takusan_qty",
+    "char": "たくさん",
+    "romaji": "takusan",
+    "question": "スーパーで くだものを ___ かいました。",
+    "answer": "takusan",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_sukoshi_qty",
+    "char": "すこし",
+    "romaji": "sukoshi",
+    "question": "にほんごが ___ わかります。",
+    "answer": "sukoshi",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_mou_done",
+    "char": "もう",
+    "romaji": "mou",
+    "question": "あさごはんは ___ たべました。",
+    "answer": "mou",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_mada_notyet",
+    "char": "まだ",
+    "romaji": "mada",
+    "question": "しゅくだいは ___ していません。",
+    "answer": "mada",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_zenzen_neg",
+    "char": "ぜんぜん",
+    "romaji": "zenzen",
+    "question": "この へやは ___ しずかじゃありません。",
+    "answer": "zenzen",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_sugu_soon",
+    "char": "すぐ",
+    "romaji": "sugu",
+    "question": "うちへ かえって、___ ねました。",
+    "answer": "sugu",
+    "type": "grammar",
+    "category": "Adverbs"
+  },
+  {
+    "id": "g_demo_but",
+    "char": "でも",
+    "romaji": "demo",
+    "question": "この みせは たかいです。___、おいしいです。",
+    "answer": "demo",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_sorekara_then",
+    "char": "それから",
+    "romaji": "sorekara",
+    "question": "あさごはんを たべます。___、がっこうへ いきます。",
+    "answer": "sorekara",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_dakara_because",
+    "char": "だから",
+    "romaji": "dakara",
+    "question": "あしたは テストです。___、べんきょうします。",
+    "answer": "dakara",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_soshite_and",
+    "char": "そして",
+    "romaji": "soshite",
+    "question": "たなかさんは せんせいです。___、わたしの ともだちです。",
+    "answer": "soshite",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_keredomo_but",
+    "char": "けれども",
+    "romaji": "keredomo",
+    "question": "この へやは せまいです。___、しずかです。",
+    "answer": "keredomo",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_shikashi_but",
+    "char": "しかし",
+    "romaji": "shikashi",
+    "question": "いっしょうけんめい べんきょうしました。___、テストは むずかしかったです。",
+    "answer": "shikashi",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_soredewa_then",
+    "char": "それでは",
+    "romaji": "soredewa",
+    "question": "___、じゅぎょうを はじめましょう。",
+    "answer": "soredewa",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_jaa_then",
+    "char": "じゃあ",
+    "romaji": "jaa",
+    "question": "___、また あした。",
+    "answer": "jaa",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_mata_again",
+    "char": "また",
+    "romaji": "mata",
+    "question": "___ あした あいましょう。",
+    "answer": "mata",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_mazu_first",
+    "char": "まず",
+    "romaji": "mazu",
+    "question": "___、てを あらいましょう。",
+    "answer": "mazu",
+    "type": "grammar",
+    "category": "Conjunctions"
+  },
+  {
+    "id": "g_yori_train",
+    "char": "より",
+    "romaji": "yori",
+    "question": "でんしゃは バス ___ はやいです。",
+    "answer": "yori",
+    "type": "grammar",
+    "category": "Comparisons"
+  },
+  {
+    "id": "g_hodo_neg",
+    "char": "ほど",
+    "romaji": "hodo",
+    "question": "きょうは きのう ___ さむくないです。",
+    "answer": "hodo",
+    "type": "grammar",
+    "category": "Comparisons"
+  },
+  {
+    "id": "g_nohouga",
+    "char": "のほうが",
+    "romaji": "no hou ga",
+    "question": "バスより でんしゃ ___ はやいです。",
+    "answer": "no hou ga",
+    "type": "grammar",
+    "category": "Comparisons"
+  },
+  {
+    "id": "g_dore_which",
+    "char": "どれ",
+    "romaji": "dore",
+    "question": "この みっつの なかで、___ が いちばん いいですか。",
+    "answer": "dore",
+    "type": "grammar",
+    "category": "Comparisons"
+  },
+  {
+    "id": "g_kurai_about",
+    "char": "くらい",
+    "romaji": "kurai",
+    "question": "この かばんは わたしの かばんと おなじ ___ です。",
+    "answer": "kurai",
+    "type": "grammar",
+    "category": "Comparisons"
+  },
+  {
+    "id": "g_ichiban_super",
+    "char": "いちばん",
+    "romaji": "ichiban",
+    "question": "クラスで たなかさんが ___ せが たかいです。",
+    "answer": "ichiban",
+    "type": "grammar",
+    "category": "Comparisons"
+  },
+  {
+    "id": "g_dochira_choice",
+    "char": "どちら",
+    "romaji": "dochira",
+    "question": "コーヒーと おちゃと、___ が のみたいですか。",
+    "answer": "dochira",
+    "type": "grammar",
+    "category": "Comparisons"
+  },
+  {
+    "id": "g_ageru_present",
+    "char": "あげます",
+    "romaji": "agemasu",
+    "question": "わたしは ともだちに えんぴつを ___。",
+    "answer": "agemasu",
+    "type": "grammar",
+    "category": "GivingReceiving"
+  },
+  {
+    "id": "g_morau_present",
+    "char": "もらいます",
+    "romaji": "moraimasu",
+    "question": "わたしは せんせいに ほんを ___。",
+    "answer": "moraimasu",
+    "type": "grammar",
+    "category": "GivingReceiving"
+  },
+  {
+    "id": "g_kureru_present",
+    "char": "くれます",
+    "romaji": "kuremasu",
+    "question": "せんせいは わたしに じしょを ___。",
+    "answer": "kuremasu",
+    "type": "grammar",
+    "category": "GivingReceiving"
+  },
+  {
+    "id": "g_yaru_animal",
+    "char": "やります",
+    "romaji": "yarimasu",
+    "question": "わたしは いぬに えさを ___。",
+    "answer": "yarimasu",
+    "type": "grammar",
+    "category": "GivingReceiving"
+  },
+  {
+    "id": "g_morau_te",
+    "char": "もらって",
+    "romaji": "moratte",
+    "question": "わたしは たなかさんに チケットを ___、とても うれしかったです。",
+    "answer": "moratte",
+    "type": "grammar",
+    "category": "GivingReceiving"
+  },
+  {
+    "id": "g_kureru_te",
+    "char": "くれて",
+    "romaji": "kurete",
+    "question": "たなかさんは わたしに チケットを ___、わたしは とても うれしかったです。",
+    "answer": "kurete",
+    "type": "grammar",
+    "category": "GivingReceiving"
+  },
+  {
+    "id": "g_ageru_te",
+    "char": "あげて",
+    "romaji": "agete",
+    "question": "わたしは たなかさんに チケットを ___、いっしょに えいがを みました。",
+    "answer": "agete",
+    "type": "grammar",
+    "category": "GivingReceiving"
+  },
+  {
+    "id": "g_masen_neg",
+    "char": "ません",
+    "romaji": "masen",
+    "question": "あしたは がっこうへ ___。",
+    "answer": "masen",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_mashita_past",
+    "char": "ました",
+    "romaji": "mashita",
+    "question": "きのう えいがを ___。",
+    "answer": "mashita",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_masendeshita",
+    "char": "ませんでした",
+    "romaji": "masen deshita",
+    "question": "きのうは べんきょう ___。",
+    "answer": "masen deshita",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_mashouka_offer",
+    "char": "ましょうか",
+    "romaji": "mashou ka",
+    "question": "でんきを けし ___。",
+    "answer": "mashou ka",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_tekara_after",
+    "char": "てから",
+    "romaji": "te kara",
+    "question": "ごはんを たべ ___、さんぽします。",
+    "answer": "te kara",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_takotogaaru",
+    "char": "たことがあります",
+    "romaji": "ta koto ga arimasu",
+    "question": "にほんへ いっ ___。",
+    "answer": "ta koto ga arimasu",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_tearimasu",
+    "char": "てあります",
+    "romaji": "te arimasu",
+    "question": "まどが あけ ___。",
+    "answer": "te arimasu",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_teokimasu",
+    "char": "ておきます",
+    "romaji": "te okimasu",
+    "question": "まえもって しらべ ___。",
+    "answer": "te okimasu",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_teshimaimashita",
+    "char": "てしまいました",
+    "romaji": "te shimaimashita",
+    "question": "ケーキを たべ ___。",
+    "answer": "te shimaimashita",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_temimasu",
+    "char": "てみます",
+    "romaji": "te mimasu",
+    "question": "この ふくを き ___。",
+    "answer": "te mimasu",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_nakerebanaranai",
+    "char": "なければなりません",
+    "romaji": "nakereba narimasen",
+    "question": "あした はやく おき ___。",
+    "answer": "nakereba narimasen",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_naidekudasai",
+    "char": "ないでください",
+    "romaji": "naide kudasai",
+    "question": "ここで しゃしんを とら ___。",
+    "answer": "naide kudasai",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_teimasen",
+    "char": "ていません",
+    "romaji": "te imasen",
+    "question": "いま、あめは ふっ ___。",
+    "answer": "te imasen",
+    "type": "grammar",
+    "category": "VerbForms"
+  },
+  {
+    "id": "g_toki_when",
+    "char": "とき",
+    "romaji": "toki",
+    "question": "こどもの ___、よく あそびました。",
+    "answer": "toki",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_tokoro_place",
+    "char": "ところ",
+    "romaji": "tokoro",
+    "question": "いま ごはんを たべて いる ___ です。",
+    "answer": "tokoro",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_maeni2",
+    "char": "まえに",
+    "romaji": "mae ni",
+    "question": "ごはんを たべる ___、てを あらいます。",
+    "answer": "mae ni",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_atode2",
+    "char": "あとで",
+    "romaji": "ato de",
+    "question": "しゅくだいを した ___、テレビを みます。",
+    "answer": "ato de",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_nagara2",
+    "char": "ながら",
+    "romaji": "nagara",
+    "question": "テレビを み ___、ごはんを たべます。",
+    "answer": "nagara",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_tsumori2",
+    "char": "つもり",
+    "romaji": "tsumori",
+    "question": "らいねん にほんへ いく ___ です。",
+    "answer": "tsumori",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_tari2",
+    "char": "たり",
+    "romaji": "tari",
+    "question": "どようびは テニスを し ___、えいがを みたり します。",
+    "answer": "tari",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_koto2",
+    "char": "こと",
+    "romaji": "koto",
+    "question": "わたしの しゅみは ほんを よむ ___ です。",
+    "answer": "koto",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_narimasu2",
+    "char": "なります",
+    "romaji": "narimasu",
+    "question": "たなかさんは せんせいに ___。",
+    "answer": "narimasu",
+    "type": "grammar",
+    "category": "VerbFormsExt"
+  },
+  {
+    "id": "g_shiteimasu2",
+    "char": "しています",
+    "romaji": "shite imasu",
+    "question": "ちちは かいしゃで はたらいて ___。",
+    "answer": "shite imasu",
+    "type": "grammar",
+    "category": "VerbFormsExt"
   }
 ]
