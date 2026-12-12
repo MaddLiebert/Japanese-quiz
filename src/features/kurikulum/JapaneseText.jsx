@@ -1,4 +1,5 @@
 import { annotate } from "./furiganaText";
+import { alignReading } from "./kotobaFurigana";
 import { buildPatternRegex, SINGLE_PARTICLES, isInsideWord } from "./targetPatterns";
 import readingDict from "../../data/readingDict.json";
 
@@ -14,6 +15,38 @@ import readingDict from "../../data/readingDict.json";
 //   2. Setiap potongan dicek: apakah mengandung `highlight` (pola target bab)?
 //      Kalau ya, potong lagi supaya HANYA bagian target yang bergaris bawah.
 //   3. Kanji dirender sebagai <ruby>; sisanya <span>.
+
+/**
+ * Furigana untuk satu entri 語彙.
+ *
+ * Beda dengan <JapaneseText>: di sini kita TIDAK menebak lewat kamus. Data buku
+ * sudah menyimpan pasangan pasti { k: bentuk kanji, w: bacaan kana }, jadi
+ * bacaan tinggal diselaraskan. Ini mencegah 〜人 terbaca ひと (harusnya じん)
+ * dan 〜円 terbaca まる (harusnya えん) — 224 kata sempat salah baca.
+ */
+export function KotobaFurigana({ k, w }) {
+  if (!k) return <>{w}</>;
+
+  const parts = alignReading(k, w);
+  // tidak bisa diselaraskan (mis. お手洗い vs トイレ) → tampilkan kanji saja,
+  // JANGAN paksakan furigana yang salah
+  if (!parts) return <>{k}</>;
+
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.r ? (
+          <ruby key={i}>
+            {p.t}
+            <rt className="text-[0.55em] font-normal text-sumi/55">{p.r}</rt>
+          </ruby>
+        ) : (
+          <span key={i}>{p.t}</span>
+        )
+      )}
+    </>
+  );
+}
 
 /**
  * Versi yang menangani BEBERAPA pola sekaligus — dipakai di 例文 & 会話, di mana

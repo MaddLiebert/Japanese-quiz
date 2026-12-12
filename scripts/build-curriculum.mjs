@@ -37,7 +37,7 @@ const TITLES = {
   19: '~ ta koto ga arimasu',
   20: 'Futsuu-kei (Plain Form)',
   21: '~ to omoimasu',
-  22: 'Kata benda + klausa (relative)',
+  22: 'Noun + clause (relative)',
   23: '~ toki / ~ to',
   24: '~ te agemasu / te moraimasu',
   25: '~ tara / ~ te mo',
@@ -71,6 +71,37 @@ const TITLES_ID = {
   25: 'Pengandaian (tara / te mo)',
 };
 
+// Judul versi Inggris. Sebelumnya hanya ada TITLES (romaji) + TITLES_ID
+// (Indonesia), jadi saat bahasa = Inggris subtitle tetap Indonesia — bug yang
+// sama seperti penjelasan pola.
+const TITLES_EN = {
+  1: 'Introducing Yourself',
+  2: 'This / That (kore, sore, are)',
+  3: 'Here / There',
+  4: 'Telling Time',
+  5: 'Going to a Place',
+  6: 'Doing Something',
+  7: 'Tools & Giving-Receiving',
+  8: 'Adjectives',
+  9: 'Likes & Ability',
+  10: 'Existence of Things & People',
+  11: 'Counters',
+  12: 'Comparison',
+  13: 'Desire & Intention',
+  14: 'Making Requests (te kudasai)',
+  15: 'Permission & Prohibition',
+  16: 'Linking Actions',
+  17: 'Prohibition & Obligation',
+  18: 'Ability & Hobbies',
+  19: 'Experience & Change',
+  20: 'Casual Form (Plain Form)',
+  21: 'Opinions & Conjecture',
+  22: 'Modifying Nouns',
+  23: 'Time & Cause-Effect',
+  24: 'Giving & Receiving Favours',
+  25: 'Conditionals (tara / te mo)',
+};
+
 // --- peta 文型 buku -> id grammar.json yang sudah ada -------------------------
 // Hanya dipakai kalau polanya benar-benar sama. Yang tidak ada padanannya
 // dibiarkan kosong (grammarIds: []) supaya jelas mana yang perlu dibuat baru.
@@ -102,6 +133,34 @@ const BUNPOU_TO_GRAMMAR = {
   25: [],
 };
 
+const BUNPOU_NOTE_MAP = {
+  1: { 1: 'g:g_wa_topic', 2: 'g:g_wa_topic', 3: 'g:g_wa_topic', 4: 'g:g_mo_also' },
+  2: { 1: 'g:g_no_possession', 2: 'g:g_no_possession', 3: 'g:g_no_possession' },
+  3: { 1: 'x:g_koko_soko_asoko', 2: 'x:g_koko_soko_asoko' },
+  4: { 1: 'g:g_ni_time', 2: 'g:g_ni_time', 3: 'g:g_adj_past' },
+  5: { 1: 'g:g_ni_destination', 2: 'g:g_de_tool', 3: 'g:g_to_with' },
+  6: { 1: 'g:g_wo_object', 2: 'g:g_de_place', 3: 'g:g_masenka_invite', 4: 'g:g_mashou_let' },
+  7: { 1: 'g:g_de_tool', 2: 'g:g_ageru_present', 3: 'g:g_morau_present', 4: 'g:g_mou_done' },
+  8: { 1: 'g:g_adv_naadj', 2: 'g:g_adv_iadj', 3: 'g:g_adv_naadj', 4: 'g:g_adv_iadj' },
+  9: { 1: 'g:g_ga_suki', 2: 'g:g_ga_suki', 3: 'g:g_dakara_because' },
+  10: { 1: 'g:g_ga_exist', 2: 'g:g_ga_exist', 3: 'g:g_ga_exist', 4: 'g:g_ga_exist' },
+  11: { 1: 'g:g_ni_freq', 2: 'g:g_ni_freq' },
+  12: { 1: 'g:g_adj_past', 2: 'g:g_adj_past', 3: 'g:g_yori_than', 4: 'g:g_ichiban' },
+  13: { 1: 'g:g_tai_want', 2: 'g:g_tai_want', 3: 'g:g_ni_purpose' },
+  14: { 1: 'g:g_tekudasai_please', 2: 'g:g_mashou_let', 3: 'g:g_teiru_ing' },
+  15: { 1: 'g:g_temoii_may', 2: 'g:g_teiru_ing' },
+  16: { 1: 'g:g_tekara_after', 2: 'g:g_tekara_after', 3: 'g:g_adv_iadj', 4: 'g:g_adv_iadj' },
+  17: { 1: 'g:g_naidekudasai', 2: 'g:g_nakerebanaranai', 3: 'g:g_nakerebanaranai' },
+  18: { 1: 'g:g_koto_dekiru', 2: 'g:g_koto_dekiru', 3: 'g:g_maeni' },
+  19: { 1: 'g:g_takotogaaru', 2: 'g:g_tari', 3: 'g:g_narimasu' },
+  20: { 1: 'x:g_futsuu_kei', 2: 'x:g_futsuu_kei', 3: 'x:g_futsuu_kei', 4: 'x:g_futsuu_kei' },
+  21: { 1: 'g:g_tsumori', 2: 'g:g_tsumori', 3: 'g:g_tsumori' },
+  22: { 1: 'x:g_meishi_shuushoku', 2: 'x:g_meishi_shuushoku', 3: 'x:g_meishi_shuushoku', 4: 'x:g_meishi_shuushoku' },
+  23: { 1: 'g:g_toki_when', 2: 'g:g_toki_when' },
+  24: { 1: 'g:g_tearimasu', 2: 'g:g_tearimasu', 3: 'g:g_tearimasu', 4: 'g:g_tearimasu' },
+  25: { 1: 'x:g_tara', 2: 'x:g_temo' },
+};
+
 const grammarIds = new Set(grammar.map((g) => g.id));
 
 // --- mondai per bab ---------------------------------------------------------
@@ -127,12 +186,24 @@ for (let n = 1; n <= 25; n++) {
   const badG = gids.filter((id) => !grammarIds.has(id));
   if (badG.length) errors.push(`bab ${n}: grammar id tidak ada -> ${badG.join(', ')}`);
 
+  // Pasang kunci penjelasan ke tiap 文型 DI SINI, bukan di script terpisah.
+  // Dulu langkah ini terpisah (link-bunpou-notes.mjs), dan menjalankan ulang
+  // build-curriculum menghapus semua `note` tanpa peringatan — halaman baca
+  // jadi kehilangan penjelasan. Sekarang satu alur, tidak bisa hilang.
+  const noteMap = BUNPOU_NOTE_MAP[n] || {};
+  const bunpou = p.bunpou.map((b) => {
+    const key = noteMap[b.no];
+    if (!key) { errors.push(`bab ${n} 文型 ${b.no}: belum dipetakan ke penjelasan`); return b; }
+    return { ...b, note: key };
+  });
+
   chapters.push({
     chapter: n,
     id: `c${String(n).padStart(2, '0')}`,
     title: TITLES[n],
     title_id: TITLES_ID[n],
-    bunpou: p.bunpou,          // 文型 apa adanya dari buku
+    title_en: TITLES_EN[n],
+    bunpou,                    // 文型 apa adanya dari buku + kunci penjelasan
     grammarIds: gids,          // padanan id di grammar.json (bisa kosong)
     kotoba: words,             // 語彙 dari buku terjemahan
     reibun: p.reibun,          // 例文 apa adanya dari buku

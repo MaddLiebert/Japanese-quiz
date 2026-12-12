@@ -11,7 +11,7 @@ import chapterMeanings from "../../data/curriculumMeanings.json";
 
 // map grammar.json sekali saja, dipakai semua tab untuk mencari pola target
 const GRAMMAR_BY_ID = new Map(grammarData.map((g) => [g.id, g]));
-import { JapaneseText, MultiHighlight } from "./JapaneseText";
+import { JapaneseText, MultiHighlight, KotobaFurigana } from "./JapaneseText";
 
 // Halaman materi satu bab MNN — tab 文型 / 例文 / 会話 (+ Video kalau ada).
 //
@@ -23,10 +23,10 @@ import { JapaneseText, MultiHighlight } from "./JapaneseText";
 // Menampilkan tombol mati lebih buruk daripada tidak menampilkan tombol sama sekali.
 
 const TABS = [
-  { key: "bunpou", label: "文型", sub: "Pola" },
-  { key: "reibun", label: "例文", sub: "Contoh" },
-  { key: "kaiwa", label: "会話", sub: "Percakapan" },
-  { key: "kotoba", label: "語彙", sub: "Kosakata" },
+  { key: "bunpou", label: "文型", sub: "Pola", sub_en: "Patterns" },
+  { key: "reibun", label: "例文", sub: "Contoh", sub_en: "Examples" },
+  { key: "kaiwa", label: "会話", sub: "Percakapan", sub_en: "Conversation" },
+  { key: "kotoba", label: "語彙", sub: "Kosakata", sub_en: "Vocabulary" },
 ];
 
 export default function ChapterReader() {
@@ -92,7 +92,7 @@ export default function ChapterReader() {
               {chapter.title}
             </h1>
             <p className="text-sm text-sumi/60 font-medium mt-1">
-              {chapter.title_id}
+              {language === "id" ? chapter.title_id : chapter.title_en}
             </p>
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function ChapterReader() {
             >
               <div className="font-serif font-black text-base sm:text-lg leading-none">{t.label}</div>
               <div className="text-[8px] font-bold uppercase tracking-[0.2em] mt-1 opacity-70">
-                {t.sub}
+                {language === "id" ? t.sub : t.sub_en}
               </div>
             </button>
           );
@@ -373,10 +373,11 @@ function KaiwaTab({ chapter, language }) {
 
 // ── 語彙 ────────────────────────────────────────────────────────────────────
 function KotobaTab({ chapter, language }) {
+  const isId = language === "id";
   return (
     <div>
       <SectionLabel>
-        {language === "id"
+        {isId
           ? `${chapter.kotoba.length} kata bab ini`
           : `${chapter.kotoba.length} words`}
       </SectionLabel>
@@ -389,13 +390,13 @@ function KotobaTab({ chapter, language }) {
           >
             <div className="flex items-baseline gap-2 flex-wrap">
               <span className="font-serif text-base sm:text-lg font-bold text-sumi break-words">
-                <JapaneseText text={w.k || w.w} />
+                <KotobaFurigana k={w.k} w={w.w} />
               </span>
               {w.k && (
                 <span className="text-[11px] text-sumi/50 break-words">{w.w}</span>
               )}
             </div>
-            <p className="text-[11px] text-sumi/70 mt-0.5">{w.m}</p>
+            <p className="text-[11px] text-sumi/70 mt-0.5">{isId ? w.m : w.en}</p>
           </div>
         ))}
       </div>

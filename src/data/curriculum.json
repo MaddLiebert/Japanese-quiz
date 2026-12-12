@@ -7,6 +7,7 @@
    "id": "c01",
    "title": "Watashi wa ~ desu",
    "title_id": "Perkenalan Diri",
+   "title_en": "Introducing Yourself",
    "bunpou": [
     {
      "no": 1,
@@ -377,6 +378,7 @@
    "id": "c02",
    "title": "Kore wa ~ desu",
    "title_id": "Ini / Itu (kore, sore, are)",
+   "title_en": "This / That (kore, sore, are)",
    "bunpou": [
     {
      "no": 1,
@@ -654,6 +656,7 @@
    "id": "c03",
    "title": "Koko wa ~ desu",
    "title_id": "Di Sini / Di Sana",
+   "title_en": "Here / There",
    "bunpou": [
     {
      "no": 1,
@@ -1029,6 +1032,7 @@
    "id": "c04",
    "title": "Nanji desu ka",
    "title_id": "Jam & Waktu",
+   "title_en": "Telling Time",
    "bunpou": [
     {
      "no": 1,
@@ -1479,6 +1483,7 @@
    "id": "c05",
    "title": "~ e ikimasu",
    "title_id": "Pergi ke Suatu Tempat",
+   "title_en": "Going to a Place",
    "bunpou": [
     {
      "no": 1,
@@ -1946,6 +1951,7 @@
    "id": "c06",
    "title": "~ o shimasu",
    "title_id": "Melakukan Sesuatu",
+   "title_en": "Doing Something",
    "bunpou": [
     {
      "no": 1,
@@ -2382,6 +2388,7 @@
    "id": "c07",
    "title": "Dougu de ~ shimasu",
    "title_id": "Alat & Memberi-Menerima",
+   "title_en": "Tools & Giving-Receiving",
    "bunpou": [
     {
      "no": 1,
@@ -2789,6 +2796,7 @@
    "id": "c08",
    "title": "Kirei desu / Takai desu",
    "title_id": "Kata Sifat",
+   "title_en": "Adjectives",
    "bunpou": [
     {
      "no": 1,
@@ -3261,6 +3269,7 @@
    "id": "c09",
    "title": "~ ga suki desu",
    "title_id": "Kesukaan & Kemampuan",
+   "title_en": "Likes & Ability",
    "bunpou": [
     {
      "no": 1,
@@ -3686,6 +3695,7 @@
    "id": "c10",
    "title": "~ ga arimasu / imasu",
    "title_id": "Keberadaan Benda & Orang",
+   "title_en": "Existence of Things & People",
    "bunpou": [
     {
      "no": 1,
@@ -4079,6 +4089,7 @@
    "id": "c11",
    "title": "Hitotsu kudasai",
    "title_id": "Kata Bantu Bilangan",
+   "title_en": "Counters",
    "bunpou": [
     {
      "no": 1,
@@ -4562,6 +4573,7 @@
    "id": "c12",
    "title": "~ yori ~ no hou ga ~ desu",
    "title_id": "Perbandingan",
+   "title_en": "Comparison",
    "bunpou": [
     {
      "no": 1,
@@ -4966,6 +4978,7 @@
    "id": "c13",
    "title": "~ ga hoshii desu / ~ tai desu",
    "title_id": "Keinginan & Niat",
+   "title_en": "Desire & Intention",
    "bunpou": [
     {
      "no": 1,
@@ -5325,6 +5338,7 @@
    "id": "c14",
    "title": "~ te kudasai",
    "title_id": "Meminta Bantuan (te kudasai)",
+   "title_en": "Making Requests (te kudasai)",
    "bunpou": [
     {
      "no": 1,
@@ -5687,6 +5701,7 @@
    "id": "c15",
    "title": "~ te mo ii desu",
    "title_id": "Izin & Larangan",
+   "title_en": "Permission & Prohibition",
    "bunpou": [
     {
      "no": 1,
@@ -5953,6 +5968,7 @@
    "id": "c16",
    "title": "~ te, ~ te, ~ masu",
    "title_id": "Menyambung Kegiatan",
+   "title_en": "Linking Actions",
    "bunpou": [
     {
      "no": 1,
@@ -6377,6 +6393,7 @@
    "id": "c17",
    "title": "~ nai de kudasai",
    "title_id": "Larangan & Kewajiban",
+   "title_en": "Prohibition & Obligation",
    "bunpou": [
     {
      "no": 1,
@@ -6644,6 +6661,7 @@
    "id": "c18",
    "title": "~ koto ga dekimasu",
    "title_id": "Kemampuan & Hobi",
+   "title_en": "Ability & Hobbies",
    "bunpou": [
     {
      "no": 1,
@@ -6929,6 +6947,7 @@
    "id": "c19",
    "title": "~ ta koto ga arimasu",
    "title_id": "Pengalaman & Perubahan",
+   "title_en": "Experience & Change",
    "bunpou": [
     {
      "no": 1,
@@ -7227,6 +7246,7 @@
    "id": "c20",
    "title": "Futsuu-kei (Plain Form)",
    "title_id": "Bentuk Kasual (Plain Form)",
+   "title_en": "Casual Form (Plain Form)",
    "bunpou": [
     {
      "no": 1,
@@ -7522,6 +7542,7 @@
    "id": "c21",
    "title": "~ to omoimasu",
    "title_id": "Pendapat & Dugaan",
+   "title_en": "Opinions & Conjecture",
    "bunpou": [
     {
      "no": 1,
@@ -7866,8 +7887,9 @@
   {
    "chapter": 22,
    "id": "c22",
-   "title": "Kata benda + klausa (relative)",
+   "title": "Noun + clause (relative)",
    "title_id": "Menerangkan Kata Benda",
+   "title_en": "Modifying Nouns",
    "bunpou": [
     {
      "no": 1,
@@ -8113,6 +8135,7 @@
    "id": "c23",
    "title": "~ toki / ~ to",
    "title_id": "Waktu & Sebab-Akibat",
+   "title_en": "Time & Cause-Effect",
    "bunpou": [
     {
      "no": 1,
@@ -8409,6 +8432,7 @@
    "id": "c24",
    "title": "~ te agemasu / te moraimasu",
    "title_id": "Memberi & Menerima Jasa",
+   "title_en": "Giving & Receiving Favours",
    "bunpou": [
     {
      "no": 1,
@@ -8638,6 +8662,7 @@
    "id": "c25",
    "title": "~ tara / ~ te mo",
    "title_id": "Pengandaian (tara / te mo)",
+   "title_en": "Conditionals (tara / te mo)",
    "bunpou": [
     {
      "no": 1,
