@@ -1,0 +1,8770 @@
+{
+ "_readme": "Kurikulum Minna no Nihongo I. Satu sumber untuk Learn, Practice, dan Mondai. bunpou/reibun/conversation dibaca langsung dari buku utama; kotoba dari buku terjemahan. Dijaga oleh src/features/kurikulum/curriculum.test.js",
+ "source": "Minna no Nihongo I (3A Corporation) — dibaca manual, lihat docs/mnn-*.md",
+ "chapters": [
+  {
+   "chapter": 1,
+   "id": "c01",
+   "title": "Watashi wa ~ desu",
+   "title_id": "Perkenalan Diri",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "わたしは マイク・ミラーです。"
+    },
+    {
+     "no": 2,
+     "text": "サントスさんは 学生じゃ ありません。（では）"
+    },
+    {
+     "no": 3,
+     "text": "ミラーさんは 会社員ですか。"
+    },
+    {
+     "no": 4,
+     "text": "サントスさんも 会社員です。"
+    }
+   ],
+   "grammarIds": [
+    "g_wa_topic",
+    "g_mo_also",
+    "g_no_possession"
+   ],
+   "kotoba": [
+    {
+     "w": "わたし",
+     "k": null,
+     "m": "saya",
+     "en": "I"
+    },
+    {
+     "w": "わたしたち",
+     "k": null,
+     "m": "kami",
+     "en": "we"
+    },
+    {
+     "w": "あなた",
+     "k": null,
+     "m": "kamu",
+     "en": "you"
+    },
+    {
+     "w": "あのひと",
+     "k": "あの人",
+     "m": "orang itu, dia",
+     "en": "that person, he, she"
+    },
+    {
+     "w": "あのかた",
+     "k": "あの方",
+     "m": "orang itu (sopan)",
+     "en": "that person (polite)"
+    },
+    {
+     "w": "みなさん",
+     "k": "皆さん",
+     "m": "semua orang",
+     "en": "ladies and gentlemen, all of you"
+    },
+    {
+     "w": "〜さん",
+     "k": null,
+     "m": "akhiran sapaan hormat",
+     "en": "Mr., Ms."
+    },
+    {
+     "w": "〜ちゃん",
+     "k": null,
+     "m": "akhiran untuk anak-anak",
+     "en": "suffix for a child's name"
+    },
+    {
+     "w": "〜くん",
+     "k": "〜君",
+     "m": "akhiran untuk anak laki-laki",
+     "en": "suffix for a boy's name"
+    },
+    {
+     "w": "〜じん",
+     "k": "〜人",
+     "m": "akhiran kewarganegaraan",
+     "en": "suffix meaning 'a national of'"
+    },
+    {
+     "w": "せんせい",
+     "k": "先生",
+     "m": "guru (bukan untuk diri sendiri)",
+     "en": "teacher, instructor"
+    },
+    {
+     "w": "きょうし",
+     "k": "教師",
+     "m": "guru (profesi)",
+     "en": "teacher, instructor"
+    },
+    {
+     "w": "がくせい",
+     "k": "学生",
+     "m": "pelajar, mahasiswa",
+     "en": "student"
+    },
+    {
+     "w": "かいしゃいん",
+     "k": "会社員",
+     "m": "pegawai perusahaan",
+     "en": "company employee"
+    },
+    {
+     "w": "しゃいん",
+     "k": "社員",
+     "m": "pegawai (nama perusahaan)",
+     "en": "employee of ~ Company"
+    },
+    {
+     "w": "ぎんこういん",
+     "k": "銀行員",
+     "m": "pegawai bank",
+     "en": "bank employee"
+    },
+    {
+     "w": "いしゃ",
+     "k": "医者",
+     "m": "dokter",
+     "en": "medical doctor"
+    },
+    {
+     "w": "けんきゅうしゃ",
+     "k": "研究者",
+     "m": "peneliti",
+     "en": "researcher, scholar"
+    },
+    {
+     "w": "エンジニア",
+     "k": null,
+     "m": "insinyur",
+     "en": "engineer"
+    },
+    {
+     "w": "だいがく",
+     "k": "大学",
+     "m": "universitas",
+     "en": "university"
+    },
+    {
+     "w": "びょういん",
+     "k": "病院",
+     "m": "rumah sakit",
+     "en": "hospital"
+    },
+    {
+     "w": "でんき",
+     "k": "電気",
+     "m": "listrik, lampu",
+     "en": "electricity, light"
+    },
+    {
+     "w": "だれ",
+     "k": null,
+     "m": "siapa",
+     "en": "who"
+    },
+    {
+     "w": "どなた",
+     "k": null,
+     "m": "siapa (sopan)",
+     "en": "who (polite)"
+    },
+    {
+     "w": "〜さい",
+     "k": "〜歳",
+     "m": "〜 tahun (umur)",
+     "en": "~ years old"
+    },
+    {
+     "w": "なんさい",
+     "k": "何歳",
+     "m": "berapa umur",
+     "en": "how old"
+    },
+    {
+     "w": "おいくつ",
+     "k": null,
+     "m": "berapa umur (sopan)",
+     "en": "how old (polite)"
+    },
+    {
+     "w": "はい",
+     "k": null,
+     "m": "ya",
+     "en": "yes"
+    },
+    {
+     "w": "いいえ",
+     "k": null,
+     "m": "tidak",
+     "en": "no"
+    },
+    {
+     "w": "しつれいですが",
+     "k": "失礼ですが",
+     "m": "permisi, maaf mengganggu",
+     "en": "Excuse me, but"
+    },
+    {
+     "w": "おなまえは",
+     "k": "お名前は",
+     "m": "siapa nama Anda?",
+     "en": "May I have your name?"
+    },
+    {
+     "w": "はじめまして",
+     "k": null,
+     "m": "senang berkenalan",
+     "en": "How do you do?"
+    },
+    {
+     "w": "どうぞよろしく",
+     "k": null,
+     "m": "mohon bantuannya",
+     "en": "Pleased to meet you."
+    },
+    {
+     "w": "こちらは〜さんです",
+     "k": null,
+     "m": "ini Bapak/Ibu 〜",
+     "en": "This is Mr./Ms. ~."
+    },
+    {
+     "w": "〜からきました",
+     "k": "〜から来ました",
+     "m": "saya datang dari 〜",
+     "en": "I came from ~."
+    },
+    {
+     "w": "アメリカ",
+     "k": null,
+     "m": "Amerika Serikat",
+     "en": "U.S.A."
+    },
+    {
+     "w": "イギリス",
+     "k": null,
+     "m": "Inggris",
+     "en": "U.K."
+    },
+    {
+     "w": "インド",
+     "k": null,
+     "m": "India",
+     "en": "India"
+    },
+    {
+     "w": "インドネシア",
+     "k": null,
+     "m": "Indonesia",
+     "en": "Indonesia"
+    },
+    {
+     "w": "かんこく",
+     "k": "韓国",
+     "m": "Korea Selatan",
+     "en": "South Korea"
+    },
+    {
+     "w": "タイ",
+     "k": null,
+     "m": "Thailand",
+     "en": "Thailand"
+    },
+    {
+     "w": "ちゅうごく",
+     "k": "中国",
+     "m": "Tiongkok",
+     "en": "China"
+    },
+    {
+     "w": "ドイツ",
+     "k": null,
+     "m": "Jerman",
+     "en": "Germany"
+    },
+    {
+     "w": "にほん",
+     "k": "日本",
+     "m": "Jepang",
+     "en": "Japan"
+    },
+    {
+     "w": "フランス",
+     "k": null,
+     "m": "Prancis",
+     "en": "France"
+    },
+    {
+     "w": "ブラジル",
+     "k": null,
+     "m": "Brasil",
+     "en": "Brazil"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "［あなたは］ マイク・ミラーさんですか。"
+    },
+    {
+     "no": 2,
+     "text": "ミラーさんは 学生ですか。"
+    },
+    {
+     "no": 3,
+     "text": "ワンさんは 銀行員ですか。"
+    },
+    {
+     "no": 4,
+     "text": "あの 方は どなたですか。"
+    },
+    {
+     "no": 5,
+     "text": "グプタさんは 会社員ですか。"
+    },
+    {
+     "no": 6,
+     "text": "テレーザちゃんは 何歳ですか。"
+    }
+   ],
+   "conversation": {
+    "title": "初めまして",
+    "cd": null,
+    "lines": [
+     {
+      "speaker": "佐藤",
+      "text": "おはよう ございます。"
+     },
+     {
+      "speaker": "山田",
+      "text": "おはよう ございます。佐藤さん、こちらは マイク・ミラーさんです。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "初めまして。マイク・ミラーです。アメリカから 来ました。どうぞ よろしく。"
+     },
+     {
+      "speaker": "佐藤",
+      "text": "佐藤けい子です。どうぞ よろしく。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m01",
+    "m02",
+    "m03",
+    "m04"
+   ]
+  },
+  {
+   "chapter": 2,
+   "id": "c02",
+   "title": "Kore wa ~ desu",
+   "title_id": "Ini / Itu (kore, sore, are)",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "これは 辞書です。"
+    },
+    {
+     "no": 2,
+     "text": "それは わたしの 傘です。"
+    },
+    {
+     "no": 3,
+     "text": "この 本は わたしのです。"
+    }
+   ],
+   "grammarIds": [
+    "g_no_possession"
+   ],
+   "kotoba": [
+    {
+     "w": "これ",
+     "k": null,
+     "m": "ini",
+     "en": "this (thing here)"
+    },
+    {
+     "w": "それ",
+     "k": null,
+     "m": "itu (dekat lawan bicara)",
+     "en": "that (thing near you)"
+    },
+    {
+     "w": "あれ",
+     "k": null,
+     "m": "itu (jauh)",
+     "en": "that (thing over there)"
+    },
+    {
+     "w": "この〜",
+     "k": null,
+     "m": "〜 ini",
+     "en": "this ~"
+    },
+    {
+     "w": "その〜",
+     "k": null,
+     "m": "〜 itu (dekat lawan bicara)",
+     "en": "that ~ near you"
+    },
+    {
+     "w": "あの〜",
+     "k": null,
+     "m": "〜 itu (jauh)",
+     "en": "that ~ over there"
+    },
+    {
+     "w": "ほん",
+     "k": "本",
+     "m": "buku",
+     "en": "book"
+    },
+    {
+     "w": "じしょ",
+     "k": "辞書",
+     "m": "kamus",
+     "en": "dictionary"
+    },
+    {
+     "w": "ざっし",
+     "k": "雑誌",
+     "m": "majalah",
+     "en": "magazine"
+    },
+    {
+     "w": "しんぶん",
+     "k": "新聞",
+     "m": "koran",
+     "en": "newspaper"
+    },
+    {
+     "w": "ノート",
+     "k": null,
+     "m": "buku catatan",
+     "en": "notebook"
+    },
+    {
+     "w": "てちょう",
+     "k": "手帳",
+     "m": "buku agenda",
+     "en": "pocket notebook"
+    },
+    {
+     "w": "めいし",
+     "k": "名刺",
+     "m": "kartu nama",
+     "en": "business card"
+    },
+    {
+     "w": "カード",
+     "k": null,
+     "m": "kartu",
+     "en": "card"
+    },
+    {
+     "w": "テレホンカード",
+     "k": null,
+     "m": "kartu telepon",
+     "en": "telephone card"
+    },
+    {
+     "w": "えんぴつ",
+     "k": "鉛筆",
+     "m": "pensil",
+     "en": "pencil"
+    },
+    {
+     "w": "ボールペン",
+     "k": null,
+     "m": "pulpen",
+     "en": "ballpoint pen"
+    },
+    {
+     "w": "シャープペンシル",
+     "k": null,
+     "m": "pensil mekanik",
+     "en": "mechanical pencil"
+    },
+    {
+     "w": "かぎ",
+     "k": null,
+     "m": "kunci",
+     "en": "key"
+    },
+    {
+     "w": "とけい",
+     "k": "時計",
+     "m": "jam",
+     "en": "watch, clock"
+    },
+    {
+     "w": "かさ",
+     "k": "傘",
+     "m": "payung",
+     "en": "umbrella"
+    },
+    {
+     "w": "かばん",
+     "k": null,
+     "m": "tas",
+     "en": "bag, briefcase"
+    },
+    {
+     "w": "テープ",
+     "k": null,
+     "m": "kaset pita",
+     "en": "[cassette] tape"
+    },
+    {
+     "w": "テープレコーダー",
+     "k": null,
+     "m": "perekam kaset",
+     "en": "tape recorder"
+    },
+    {
+     "w": "テレビ",
+     "k": null,
+     "m": "televisi",
+     "en": "television"
+    },
+    {
+     "w": "ラジオ",
+     "k": null,
+     "m": "radio",
+     "en": "radio"
+    },
+    {
+     "w": "カメラ",
+     "k": null,
+     "m": "kamera",
+     "en": "camera"
+    },
+    {
+     "w": "コンピューター",
+     "k": null,
+     "m": "komputer",
+     "en": "computer"
+    },
+    {
+     "w": "じどうしゃ",
+     "k": "自動車",
+     "m": "mobil",
+     "en": "automobile, car"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "これは ボールペンですか。……はい、そうです。"
+    },
+    {
+     "no": 2,
+     "text": "それは ノートですか。……いいえ、［これは］手帳です。"
+    },
+    {
+     "no": 3,
+     "text": "それは 何ですか。……名刺です。"
+    },
+    {
+     "no": 4,
+     "text": "これは 「9」ですか、「7」ですか。……「9」です。"
+    },
+    {
+     "no": 5,
+     "text": "それは 何の 雑誌ですか。……コンピューターの 雑誌です。"
+    },
+    {
+     "no": 6,
+     "text": "あれは だれの かばんですか。……佐藤さんの かばんです。"
+    },
+    {
+     "no": 7,
+     "text": "これは ミラーさんのですか。……いいえ、わたしのじゃ ありません。"
+    },
+    {
+     "no": 8,
+     "text": "この かぎは だれのですか。……わたしのです。"
+    }
+   ],
+   "conversation": {
+    "title": "これから お世話に なります",
+    "cd": 5,
+    "lines": [
+     {
+      "speaker": "山田一郎",
+      "text": "はい。どなたですか。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "408の サントスです。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "こんにちは。サントスです。これから お世話に なります。どうぞ よろしく お願いします。"
+     },
+     {
+      "speaker": "山田一郎",
+      "text": "こちらこそ よろしく お願いします。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "あのう、これ、コーヒーです。どうぞ。"
+     },
+     {
+      "speaker": "山田一郎",
+      "text": "どうも ありがとう ございます。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m05",
+    "m06",
+    "m07",
+    "m08"
+   ]
+  },
+  {
+   "chapter": 3,
+   "id": "c03",
+   "title": "Koko wa ~ desu",
+   "title_id": "Di Sini / Di Sana",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "ここは 食堂です。"
+    },
+    {
+     "no": 2,
+     "text": "エレベーターは あそこです。"
+    }
+   ],
+   "grammarIds": [],
+   "kotoba": [
+    {
+     "w": "ここ",
+     "k": null,
+     "m": "di sini",
+     "en": "here, this place"
+    },
+    {
+     "w": "そこ",
+     "k": null,
+     "m": "di situ",
+     "en": "there, that place near you"
+    },
+    {
+     "w": "あそこ",
+     "k": null,
+     "m": "di sana",
+     "en": "that place over there"
+    },
+    {
+     "w": "どこ",
+     "k": null,
+     "m": "di mana",
+     "en": "where, what place"
+    },
+    {
+     "w": "こちら",
+     "k": null,
+     "m": "sini (sopan)",
+     "en": "this way (polite)"
+    },
+    {
+     "w": "そちら",
+     "k": null,
+     "m": "situ (sopan)",
+     "en": "that way near you (polite)"
+    },
+    {
+     "w": "あちら",
+     "k": null,
+     "m": "sana (sopan)",
+     "en": "that way over there (polite)"
+    },
+    {
+     "w": "どちら",
+     "k": null,
+     "m": "mana (sopan)",
+     "en": "which way (polite)"
+    },
+    {
+     "w": "きょうしつ",
+     "k": "教室",
+     "m": "ruang kelas",
+     "en": "classroom"
+    },
+    {
+     "w": "しょくどう",
+     "k": "食堂",
+     "m": "kantin",
+     "en": "dining hall, canteen"
+    },
+    {
+     "w": "じむしょ",
+     "k": "事務所",
+     "m": "kantor",
+     "en": "office"
+    },
+    {
+     "w": "かいぎしつ",
+     "k": "会議室",
+     "m": "ruang rapat",
+     "en": "conference room"
+    },
+    {
+     "w": "うけつけ",
+     "k": "受付",
+     "m": "meja resepsionis",
+     "en": "reception desk"
+    },
+    {
+     "w": "ロビー",
+     "k": null,
+     "m": "lobi",
+     "en": "lobby"
+    },
+    {
+     "w": "へや",
+     "k": "部屋",
+     "m": "kamar",
+     "en": "room"
+    },
+    {
+     "w": "トイレ",
+     "k": "お手洗い",
+     "m": "toilet",
+     "en": "toilet, rest room"
+    },
+    {
+     "w": "かいだん",
+     "k": "階段",
+     "m": "tangga",
+     "en": "staircase"
+    },
+    {
+     "w": "エレベーター",
+     "k": null,
+     "m": "lift",
+     "en": "elevator"
+    },
+    {
+     "w": "エスカレーター",
+     "k": null,
+     "m": "eskalator",
+     "en": "escalator"
+    },
+    {
+     "w": "くに",
+     "k": "国",
+     "m": "negara",
+     "en": "country"
+    },
+    {
+     "w": "かいしゃ",
+     "k": "会社",
+     "m": "perusahaan",
+     "en": "company"
+    },
+    {
+     "w": "うち",
+     "k": null,
+     "m": "rumah",
+     "en": "house, home"
+    },
+    {
+     "w": "でんわ",
+     "k": "電話",
+     "m": "telepon",
+     "en": "telephone"
+    },
+    {
+     "w": "くつ",
+     "k": "靴",
+     "m": "sepatu",
+     "en": "shoes"
+    },
+    {
+     "w": "ネクタイ",
+     "k": null,
+     "m": "dasi",
+     "en": "necktie"
+    },
+    {
+     "w": "ワイン",
+     "k": null,
+     "m": "anggur (minuman)",
+     "en": "wine"
+    },
+    {
+     "w": "たばこ",
+     "k": null,
+     "m": "rokok",
+     "en": "tobacco, cigarette"
+    },
+    {
+     "w": "うりば",
+     "k": "売り場",
+     "m": "bagian/loket penjualan",
+     "en": "department, counter"
+    },
+    {
+     "w": "ちか",
+     "k": "地下",
+     "m": "bawah tanah",
+     "en": "basement"
+    },
+    {
+     "w": "〜かい",
+     "k": "〜階",
+     "m": "lantai 〜",
+     "en": "-th floor"
+    },
+    {
+     "w": "なんがい",
+     "k": "何階",
+     "m": "lantai berapa",
+     "en": "what floor"
+    },
+    {
+     "w": "〜えん",
+     "k": "〜円",
+     "m": "〜 yen",
+     "en": "- yen"
+    },
+    {
+     "w": "いくら",
+     "k": null,
+     "m": "berapa harganya",
+     "en": "how much"
+    },
+    {
+     "w": "ひゃく",
+     "k": "百",
+     "m": "seratus",
+     "en": "hundred"
+    },
+    {
+     "w": "せん",
+     "k": "千",
+     "m": "seribu",
+     "en": "thousand"
+    },
+    {
+     "w": "まん",
+     "k": "万",
+     "m": "sepuluh ribu",
+     "en": "ten thousand"
+    },
+    {
+     "w": "すみません",
+     "k": null,
+     "m": "permisi / maaf",
+     "en": "Excuse me."
+    },
+    {
+     "w": "〜でございます",
+     "k": null,
+     "m": "adalah (sangat sopan)",
+     "en": "polite equivalent of です"
+    },
+    {
+     "w": "みせてください",
+     "k": "見せてください",
+     "m": "tolong tunjukkan",
+     "en": "Please show me."
+    },
+    {
+     "w": "じゃ",
+     "k": null,
+     "m": "kalau begitu",
+     "en": "well, then"
+    },
+    {
+     "w": "ください",
+     "k": null,
+     "m": "tolong beri",
+     "en": "Give me, please."
+    },
+    {
+     "w": "しんおおさか",
+     "k": "新大阪",
+     "m": "Shin-Osaka (stasiun)",
+     "en": "station in Osaka"
+    },
+    {
+     "w": "イタリア",
+     "k": null,
+     "m": "Italia",
+     "en": "Italy"
+    },
+    {
+     "w": "スイス",
+     "k": null,
+     "m": "Swiss",
+     "en": "Switzerland"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "ここは 新大阪ですか。……はい、そうです。"
+    },
+    {
+     "no": 2,
+     "text": "トイレは どこですか。……あそこです。"
+    },
+    {
+     "no": 3,
+     "text": "山田さんは どこですか。……会議室です。"
+    },
+    {
+     "no": 4,
+     "text": "事務所は どちらですか。……あちらです。"
+    },
+    {
+     "no": 5,
+     "text": "［お］国は どちらですか。……アメリカです。"
+    },
+    {
+     "no": 6,
+     "text": "それは どこの 靴ですか。……イタリアの 靴です。"
+    },
+    {
+     "no": 7,
+     "text": "この 時計は いくらですか。……18,600円です。"
+    }
+   ],
+   "conversation": {
+    "title": "これを ください",
+    "cd": 9,
+    "lines": [
+     {
+      "speaker": "店員A",
+      "text": "いらっしゃいませ。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "すみません。ワイン売り場は どこですか。"
+     },
+     {
+      "speaker": "店員A",
+      "text": "地下1階です。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "どうも。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "すみません。その ワインを 見せて ください。"
+     },
+     {
+      "speaker": "店員B",
+      "text": "はい、どうぞ。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "これは どこの ワインですか。"
+     },
+     {
+      "speaker": "店員B",
+      "text": "日本の です。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "いくらですか。"
+     },
+     {
+      "speaker": "店員B",
+      "text": "2,500円です。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "じゃ、これを ください。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m09",
+    "m10",
+    "m11"
+   ]
+  },
+  {
+   "chapter": 4,
+   "id": "c04",
+   "title": "Nanji desu ka",
+   "title_id": "Jam & Waktu",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "今 4時5分です。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは 毎朝 6時に 起きます。"
+    },
+    {
+     "no": 3,
+     "text": "わたしは きのう 勉強しました。"
+    }
+   ],
+   "grammarIds": [
+    "g_ni_time",
+    "g_kara_from",
+    "g_made_until"
+   ],
+   "kotoba": [
+    {
+     "w": "おきます",
+     "k": "起きます",
+     "m": "bangun tidur",
+     "en": "get up, wake up"
+    },
+    {
+     "w": "ねます",
+     "k": "寝ます",
+     "m": "tidur",
+     "en": "sleep, go to bed"
+    },
+    {
+     "w": "はたらきます",
+     "k": "働きます",
+     "m": "bekerja",
+     "en": "work"
+    },
+    {
+     "w": "やすみます",
+     "k": "休みます",
+     "m": "beristirahat, libur",
+     "en": "take a rest, take a holiday"
+    },
+    {
+     "w": "べんきょうします",
+     "k": "勉強します",
+     "m": "belajar",
+     "en": "study"
+    },
+    {
+     "w": "おわります",
+     "k": "終わります",
+     "m": "selesai",
+     "en": "finish"
+    },
+    {
+     "w": "デパート",
+     "k": null,
+     "m": "toko serba ada",
+     "en": "department store"
+    },
+    {
+     "w": "ぎんこう",
+     "k": "銀行",
+     "m": "bank",
+     "en": "bank"
+    },
+    {
+     "w": "ゆうびんきょく",
+     "k": "郵便局",
+     "m": "kantor pos",
+     "en": "post office"
+    },
+    {
+     "w": "としょかん",
+     "k": "図書館",
+     "m": "perpustakaan",
+     "en": "library"
+    },
+    {
+     "w": "びじゅつかん",
+     "k": "美術館",
+     "m": "museum seni",
+     "en": "art museum"
+    },
+    {
+     "w": "いま",
+     "k": "今",
+     "m": "sekarang",
+     "en": "now"
+    },
+    {
+     "w": "〜じ",
+     "k": "〜時",
+     "m": "jam 〜",
+     "en": "~ o'clock"
+    },
+    {
+     "w": "〜ふん",
+     "k": "〜分",
+     "m": "menit 〜",
+     "en": "~ minute"
+    },
+    {
+     "w": "はん",
+     "k": "半",
+     "m": "setengah",
+     "en": "half"
+    },
+    {
+     "w": "なんじ",
+     "k": "何時",
+     "m": "jam berapa",
+     "en": "what time"
+    },
+    {
+     "w": "なんぷん",
+     "k": "何分",
+     "m": "menit berapa",
+     "en": "what minute"
+    },
+    {
+     "w": "ごぜん",
+     "k": "午前",
+     "m": "pagi (AM)",
+     "en": "a.m., morning"
+    },
+    {
+     "w": "ごご",
+     "k": "午後",
+     "m": "sore (PM)",
+     "en": "p.m., afternoon"
+    },
+    {
+     "w": "あさ",
+     "k": "朝",
+     "m": "pagi",
+     "en": "morning"
+    },
+    {
+     "w": "ひる",
+     "k": "昼",
+     "m": "siang",
+     "en": "daytime, noon"
+    },
+    {
+     "w": "ばん",
+     "k": "晩",
+     "m": "malam",
+     "en": "night, evening"
+    },
+    {
+     "w": "よる",
+     "k": "夜",
+     "m": "malam",
+     "en": "night"
+    },
+    {
+     "w": "おととい",
+     "k": null,
+     "m": "kemarin lusa",
+     "en": "the day before yesterday"
+    },
+    {
+     "w": "きのう",
+     "k": null,
+     "m": "kemarin",
+     "en": "yesterday"
+    },
+    {
+     "w": "きょう",
+     "k": null,
+     "m": "hari ini",
+     "en": "today"
+    },
+    {
+     "w": "あした",
+     "k": null,
+     "m": "besok",
+     "en": "tomorrow"
+    },
+    {
+     "w": "あさって",
+     "k": null,
+     "m": "besok lusa",
+     "en": "the day after tomorrow"
+    },
+    {
+     "w": "けさ",
+     "k": null,
+     "m": "pagi ini",
+     "en": "this morning"
+    },
+    {
+     "w": "こんばん",
+     "k": "今晩",
+     "m": "malam ini",
+     "en": "this evening, tonight"
+    },
+    {
+     "w": "やすみ",
+     "k": "休み",
+     "m": "libur, hari libur",
+     "en": "rest, a holiday"
+    },
+    {
+     "w": "ひるやすみ",
+     "k": "昼休み",
+     "m": "istirahat siang",
+     "en": "lunchtime"
+    },
+    {
+     "w": "まいあさ",
+     "k": "毎朝",
+     "m": "setiap pagi",
+     "en": "every morning"
+    },
+    {
+     "w": "まいばん",
+     "k": "毎晩",
+     "m": "setiap malam",
+     "en": "every night"
+    },
+    {
+     "w": "まいにち",
+     "k": "毎日",
+     "m": "setiap hari",
+     "en": "every day"
+    },
+    {
+     "w": "げつようび",
+     "k": "月曜日",
+     "m": "Senin",
+     "en": "Monday"
+    },
+    {
+     "w": "かようび",
+     "k": "火曜日",
+     "m": "Selasa",
+     "en": "Tuesday"
+    },
+    {
+     "w": "すいようび",
+     "k": "水曜日",
+     "m": "Rabu",
+     "en": "Wednesday"
+    },
+    {
+     "w": "もくようび",
+     "k": "木曜日",
+     "m": "Kamis",
+     "en": "Thursday"
+    },
+    {
+     "w": "きんようび",
+     "k": "金曜日",
+     "m": "Jumat",
+     "en": "Friday"
+    },
+    {
+     "w": "どようび",
+     "k": "土曜日",
+     "m": "Sabtu",
+     "en": "Saturday"
+    },
+    {
+     "w": "にちようび",
+     "k": "日曜日",
+     "m": "Minggu",
+     "en": "Sunday"
+    },
+    {
+     "w": "なんようび",
+     "k": "何曜日",
+     "m": "hari apa",
+     "en": "what day of the week"
+    },
+    {
+     "w": "ばんごう",
+     "k": "番号",
+     "m": "nomor",
+     "en": "number"
+    },
+    {
+     "w": "なんばん",
+     "k": "何番",
+     "m": "nomor berapa",
+     "en": "what number"
+    },
+    {
+     "w": "〜から",
+     "k": null,
+     "m": "dari 〜",
+     "en": "from ~"
+    },
+    {
+     "w": "〜まで",
+     "k": null,
+     "m": "sampai 〜",
+     "en": "until ~"
+    },
+    {
+     "w": "〜と〜",
+     "k": null,
+     "m": "dan (menghubung kata benda)",
+     "en": "and (connect nouns)"
+    },
+    {
+     "w": "そちら",
+     "k": null,
+     "m": "tempat Anda",
+     "en": "your place"
+    },
+    {
+     "w": "たいへんですね",
+     "k": "大変ですね",
+     "m": "berat juga ya",
+     "en": "That's tough, isn't it?"
+    },
+    {
+     "w": "えーと",
+     "k": null,
+     "m": "anu, hm",
+     "en": "well, let me see"
+    },
+    {
+     "w": "ニューヨーク",
+     "k": null,
+     "m": "New York",
+     "en": "New York"
+    },
+    {
+     "w": "ベキン",
+     "k": "北京",
+     "m": "Beijing",
+     "en": "Beijing"
+    },
+    {
+     "w": "ロンドン",
+     "k": null,
+     "m": "London",
+     "en": "London"
+    },
+    {
+     "w": "バンコク",
+     "k": null,
+     "m": "Bangkok",
+     "en": "Bangkok"
+    },
+    {
+     "w": "ロサンゼルス",
+     "k": null,
+     "m": "Los Angeles",
+     "en": "Los Angeles"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "今 何時ですか。……2時10分です。／ニューヨークは 今 何時ですか。……午前 0時10分です。"
+    },
+    {
+     "no": 2,
+     "text": "休みは 何曜日ですか。……土曜日と 日曜日です。"
+    },
+    {
+     "no": 3,
+     "text": "アップル銀行は 何時から 何時までですか。……9時から 3時までです。"
+    },
+    {
+     "no": 4,
+     "text": "毎晩 何時に 寝ますか。……11時に 寝ます。"
+    },
+    {
+     "no": 5,
+     "text": "毎日 何時から 何時まで 勉強しますか。……朝 9時から 午後 3時まで 勉強します。"
+    },
+    {
+     "no": 6,
+     "text": "土曜日 働きますか。……いいえ、働きません。"
+    },
+    {
+     "no": 7,
+     "text": "きのう 勉強しましたか。……いいえ、勉強しませんでした。"
+    }
+   ],
+   "conversation": {
+    "title": "そちらは 何時までですか",
+    "cd": 12,
+    "lines": [
+     {
+      "speaker": "ミラー",
+      "text": "すみません、「あすか」の 電話番号は 何番ですか。"
+     },
+     {
+      "speaker": "佐藤",
+      "text": "「あすか」ですか。5275の 2725です。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "どうも ありがとう ございます。"
+     },
+     {
+      "speaker": "店の人",
+      "text": "はい、「あすか」です。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "すみません。そちらは 何時までですか。"
+     },
+     {
+      "speaker": "店の人",
+      "text": "10時までです。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "休みは 何曜日ですか。"
+     },
+     {
+      "speaker": "店の人",
+      "text": "日曜日です。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "そうですか。どうも。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m12",
+    "m13",
+    "m14",
+    "m15",
+    "m16"
+   ]
+  },
+  {
+   "chapter": 5,
+   "id": "c05",
+   "title": "~ e ikimasu",
+   "title_id": "Pergi ke Suatu Tempat",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "わたしは 京都へ 行きます。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは タクシーで うちへ 帰ります。"
+    },
+    {
+     "no": 3,
+     "text": "わたしは 家族と 日本へ 来ました。"
+    }
+   ],
+   "grammarIds": [
+    "g_ni_destination",
+    "g_de_tool",
+    "g_to_with"
+   ],
+   "kotoba": [
+    {
+     "w": "いきます",
+     "k": "行きます",
+     "m": "pergi",
+     "en": "go"
+    },
+    {
+     "w": "きます",
+     "k": "来ます",
+     "m": "datang",
+     "en": "come"
+    },
+    {
+     "w": "かえります",
+     "k": "帰ります",
+     "m": "pulang",
+     "en": "go home, return"
+    },
+    {
+     "w": "がっこう",
+     "k": "学校",
+     "m": "sekolah",
+     "en": "school"
+    },
+    {
+     "w": "スーパー",
+     "k": null,
+     "m": "supermarket",
+     "en": "supermarket"
+    },
+    {
+     "w": "えき",
+     "k": "駅",
+     "m": "stasiun",
+     "en": "station"
+    },
+    {
+     "w": "ひこうき",
+     "k": "飛行機",
+     "m": "pesawat terbang",
+     "en": "airplane"
+    },
+    {
+     "w": "ふね",
+     "k": "船",
+     "m": "kapal",
+     "en": "ship"
+    },
+    {
+     "w": "でんしゃ",
+     "k": "電車",
+     "m": "kereta listrik",
+     "en": "electric train"
+    },
+    {
+     "w": "ちかてつ",
+     "k": "地下鉄",
+     "m": "kereta bawah tanah",
+     "en": "subway"
+    },
+    {
+     "w": "しんかんせん",
+     "k": "新幹線",
+     "m": "shinkansen",
+     "en": "the bullet train"
+    },
+    {
+     "w": "バス",
+     "k": null,
+     "m": "bus",
+     "en": "bus"
+    },
+    {
+     "w": "タクシー",
+     "k": null,
+     "m": "taksi",
+     "en": "taxi"
+    },
+    {
+     "w": "じてんしゃ",
+     "k": "自転車",
+     "m": "sepeda",
+     "en": "bicycle"
+    },
+    {
+     "w": "あるいて",
+     "k": "歩いて",
+     "m": "dengan jalan kaki",
+     "en": "on foot"
+    },
+    {
+     "w": "ひと",
+     "k": "人",
+     "m": "orang",
+     "en": "person, people"
+    },
+    {
+     "w": "ともだち",
+     "k": "友達",
+     "m": "teman",
+     "en": "friend"
+    },
+    {
+     "w": "かれ",
+     "k": "彼",
+     "m": "dia (laki-laki), pacar",
+     "en": "he, boyfriend"
+    },
+    {
+     "w": "かのじょ",
+     "k": "彼女",
+     "m": "dia (perempuan), pacar",
+     "en": "she, girlfriend"
+    },
+    {
+     "w": "かぞく",
+     "k": "家族",
+     "m": "keluarga",
+     "en": "family"
+    },
+    {
+     "w": "ひとりで",
+     "k": "一人で",
+     "m": "sendirian",
+     "en": "alone"
+    },
+    {
+     "w": "せんしゅう",
+     "k": "先週",
+     "m": "minggu lalu",
+     "en": "last week"
+    },
+    {
+     "w": "こんしゅう",
+     "k": "今週",
+     "m": "minggu ini",
+     "en": "this week"
+    },
+    {
+     "w": "らいしゅう",
+     "k": "来週",
+     "m": "minggu depan",
+     "en": "next week"
+    },
+    {
+     "w": "せんげつ",
+     "k": "先月",
+     "m": "bulan lalu",
+     "en": "last month"
+    },
+    {
+     "w": "こんげつ",
+     "k": "今月",
+     "m": "bulan ini",
+     "en": "this month"
+    },
+    {
+     "w": "らいげつ",
+     "k": "来月",
+     "m": "bulan depan",
+     "en": "next month"
+    },
+    {
+     "w": "きょねん",
+     "k": "去年",
+     "m": "tahun lalu",
+     "en": "last year"
+    },
+    {
+     "w": "ことし",
+     "k": "今年",
+     "m": "tahun ini",
+     "en": "this year"
+    },
+    {
+     "w": "らいねん",
+     "k": "来年",
+     "m": "tahun depan",
+     "en": "next year"
+    },
+    {
+     "w": "〜がつ",
+     "k": "〜月",
+     "m": "bulan 〜",
+     "en": "~th month of the year"
+    },
+    {
+     "w": "なんがつ",
+     "k": "何月",
+     "m": "bulan apa",
+     "en": "what month"
+    },
+    {
+     "w": "ついたち",
+     "k": "1日",
+     "m": "tanggal 1",
+     "en": "first day of the month"
+    },
+    {
+     "w": "ふつか",
+     "k": "2日",
+     "m": "tanggal 2",
+     "en": "second, two days"
+    },
+    {
+     "w": "みっか",
+     "k": "3日",
+     "m": "tanggal 3",
+     "en": "third, three days"
+    },
+    {
+     "w": "よっか",
+     "k": "4日",
+     "m": "tanggal 4",
+     "en": "fourth, four days"
+    },
+    {
+     "w": "いつか",
+     "k": "5日",
+     "m": "tanggal 5",
+     "en": "fifth, five days"
+    },
+    {
+     "w": "むいか",
+     "k": "6日",
+     "m": "tanggal 6",
+     "en": "sixth, six days"
+    },
+    {
+     "w": "なのか",
+     "k": "7日",
+     "m": "tanggal 7",
+     "en": "seventh, seven days"
+    },
+    {
+     "w": "ようか",
+     "k": "8日",
+     "m": "tanggal 8",
+     "en": "eighth, eight days"
+    },
+    {
+     "w": "ここのか",
+     "k": "9日",
+     "m": "tanggal 9",
+     "en": "ninth, nine days"
+    },
+    {
+     "w": "とおか",
+     "k": "10日",
+     "m": "tanggal 10",
+     "en": "tenth, ten days"
+    },
+    {
+     "w": "じゅうよっか",
+     "k": "14日",
+     "m": "tanggal 14",
+     "en": "fourteenth"
+    },
+    {
+     "w": "はつか",
+     "k": "20日",
+     "m": "tanggal 20",
+     "en": "twentieth"
+    },
+    {
+     "w": "にじゅうよっか",
+     "k": "24日",
+     "m": "tanggal 24",
+     "en": "twenty fourth"
+    },
+    {
+     "w": "〜にち",
+     "k": "〜日",
+     "m": "tanggal 〜",
+     "en": "~th day of the month"
+    },
+    {
+     "w": "なんにち",
+     "k": "何日",
+     "m": "tanggal berapa",
+     "en": "which day of the month"
+    },
+    {
+     "w": "いつ",
+     "k": null,
+     "m": "kapan",
+     "en": "when"
+    },
+    {
+     "w": "たんじょうび",
+     "k": "誕生日",
+     "m": "ulang tahun",
+     "en": "birthday"
+    },
+    {
+     "w": "ふつう",
+     "k": "普通",
+     "m": "kereta lokal",
+     "en": "local train"
+    },
+    {
+     "w": "きゅうこう",
+     "k": "急行",
+     "m": "kereta cepat",
+     "en": "rapid"
+    },
+    {
+     "w": "とっきゅう",
+     "k": "特急",
+     "m": "kereta ekspres",
+     "en": "express"
+    },
+    {
+     "w": "つぎの",
+     "k": "次の",
+     "m": "berikutnya",
+     "en": "next"
+    },
+    {
+     "w": "どういたしまして",
+     "k": null,
+     "m": "tidak apa-apa (jawaban terima kasih)",
+     "en": "You're welcome."
+    },
+    {
+     "w": "〜ばんせん",
+     "k": "〜番線",
+     "m": "peron 〜",
+     "en": "platform ~"
+    },
+    {
+     "w": "はかた",
+     "k": "博多",
+     "m": "Hakata",
+     "en": "town in Kyushu"
+    },
+    {
+     "w": "ふしみ",
+     "k": "伏見",
+     "m": "Fushimi",
+     "en": "town in Kyoto"
+    },
+    {
+     "w": "こうしえん",
+     "k": "甲子園",
+     "m": "Koshien",
+     "en": "town near Osaka"
+    },
+    {
+     "w": "おおさかじょう",
+     "k": "大阪城",
+     "m": "Istana Osaka",
+     "en": "Osaka Castle"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "あした どこへ 行きますか。……奈良へ 行きます。"
+    },
+    {
+     "no": 2,
+     "text": "日曜日 どこへ 行きましたか。……どこ［へ］も 行きませんでした。"
+    },
+    {
+     "no": 3,
+     "text": "何で 東京へ 行きますか。……新幹線で 行きます。"
+    },
+    {
+     "no": 4,
+     "text": "だれと 東京へ 行きますか。……山田さんと 行きます。"
+    },
+    {
+     "no": 5,
+     "text": "いつ 日本へ 来ましたか。……3月25日に 来ました。"
+    },
+    {
+     "no": 6,
+     "text": "誕生日は いつですか。……6月13日です。"
+    }
+   ],
+   "conversation": {
+    "title": "この 電車は 甲子園へ 行きますか",
+    "cd": 17,
+    "lines": [
+     {
+      "speaker": "サントス",
+      "text": "すみません。甲子園まで いくらですか。"
+     },
+     {
+      "speaker": "女の人",
+      "text": "350円です。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "350円ですね。ありがとう ございました。"
+     },
+     {
+      "speaker": "女の人",
+      "text": "どう いたしまして。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "すみません。甲子園は 何番線ですか。"
+     },
+     {
+      "speaker": "駅員",
+      "text": "5番線です。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "どうも。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "あのう、この 電車は 甲子園へ 行きますか。"
+     },
+     {
+      "speaker": "男の人",
+      "text": "いいえ。次の「普通」ですよ。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "そうですか。どうも。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m17",
+    "m18",
+    "m19",
+    "m20"
+   ]
+  },
+  {
+   "chapter": 6,
+   "id": "c06",
+   "title": "~ o shimasu",
+   "title_id": "Melakukan Sesuatu",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "わたしは 本を 読みます。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは 駅で 新聞を 買います。"
+    },
+    {
+     "no": 3,
+     "text": "いっしょに 神戸へ 行きませんか。"
+    },
+    {
+     "no": 4,
+     "text": "ちょっと 休みましょう。"
+    }
+   ],
+   "grammarIds": [
+    "g_wo_object",
+    "g_de_place",
+    "g_masenka_invite",
+    "g_mashou_let"
+   ],
+   "kotoba": [
+    {
+     "w": "たべます",
+     "k": "食べます",
+     "m": "makan",
+     "en": "eat"
+    },
+    {
+     "w": "のみます",
+     "k": "飲みます",
+     "m": "minum",
+     "en": "drink"
+    },
+    {
+     "w": "すいます",
+     "k": "吸います",
+     "m": "mengisap (rokok)",
+     "en": "smoke"
+    },
+    {
+     "w": "みます",
+     "k": "見ます",
+     "m": "melihat, menonton",
+     "en": "see, look at, watch"
+    },
+    {
+     "w": "ききます",
+     "k": "聞きます",
+     "m": "mendengar, bertanya",
+     "en": "hear, listen"
+    },
+    {
+     "w": "よみます",
+     "k": "読みます",
+     "m": "membaca",
+     "en": "read"
+    },
+    {
+     "w": "かきます",
+     "k": "書きます",
+     "m": "menulis, menggambar",
+     "en": "write, draw, paint"
+    },
+    {
+     "w": "かいます",
+     "k": "買います",
+     "m": "membeli",
+     "en": "buy"
+    },
+    {
+     "w": "とります",
+     "k": "撮ります",
+     "m": "mengambil (foto)",
+     "en": "take a photograph"
+    },
+    {
+     "w": "します",
+     "k": null,
+     "m": "melakukan",
+     "en": "do"
+    },
+    {
+     "w": "あいます",
+     "k": "会います",
+     "m": "bertemu",
+     "en": "meet"
+    },
+    {
+     "w": "ごはん",
+     "k": null,
+     "m": "nasi, makanan",
+     "en": "a meal, cooked rice"
+    },
+    {
+     "w": "あさごはん",
+     "k": "朝ごはん",
+     "m": "sarapan",
+     "en": "breakfast"
+    },
+    {
+     "w": "ひるごはん",
+     "k": "昼ごはん",
+     "m": "makan siang",
+     "en": "lunch"
+    },
+    {
+     "w": "ばんごはん",
+     "k": "晩ごはん",
+     "m": "makan malam",
+     "en": "supper"
+    },
+    {
+     "w": "パン",
+     "k": null,
+     "m": "roti",
+     "en": "bread"
+    },
+    {
+     "w": "たまご",
+     "k": "卵",
+     "m": "telur",
+     "en": "egg"
+    },
+    {
+     "w": "にく",
+     "k": "肉",
+     "m": "daging",
+     "en": "meat"
+    },
+    {
+     "w": "さかな",
+     "k": "魚",
+     "m": "ikan",
+     "en": "fish"
+    },
+    {
+     "w": "やさい",
+     "k": "野菜",
+     "m": "sayur",
+     "en": "vegetable"
+    },
+    {
+     "w": "くだもの",
+     "k": "果物",
+     "m": "buah",
+     "en": "fruit"
+    },
+    {
+     "w": "みず",
+     "k": "水",
+     "m": "air",
+     "en": "water"
+    },
+    {
+     "w": "おちゃ",
+     "k": "お茶",
+     "m": "teh hijau",
+     "en": "tea, green tea"
+    },
+    {
+     "w": "こうちゃ",
+     "k": "紅茶",
+     "m": "teh hitam",
+     "en": "black tea"
+    },
+    {
+     "w": "ぎゅうにゅう",
+     "k": "牛乳",
+     "m": "susu",
+     "en": "milk"
+    },
+    {
+     "w": "ジュース",
+     "k": null,
+     "m": "jus",
+     "en": "juice"
+    },
+    {
+     "w": "ビール",
+     "k": null,
+     "m": "bir",
+     "en": "beer"
+    },
+    {
+     "w": "おさけ",
+     "k": "お酒",
+     "m": "alkohol, sake",
+     "en": "alcohol, Japanese rice wine"
+    },
+    {
+     "w": "ビデオ",
+     "k": null,
+     "m": "video",
+     "en": "video tape"
+    },
+    {
+     "w": "えいが",
+     "k": "映画",
+     "m": "film",
+     "en": "movie"
+    },
+    {
+     "w": "てがみ",
+     "k": "手紙",
+     "m": "surat",
+     "en": "letter"
+    },
+    {
+     "w": "レポート",
+     "k": null,
+     "m": "laporan",
+     "en": "report"
+    },
+    {
+     "w": "しゃしん",
+     "k": "写真",
+     "m": "foto",
+     "en": "photograph"
+    },
+    {
+     "w": "みせ",
+     "k": "店",
+     "m": "toko",
+     "en": "store, shop"
+    },
+    {
+     "w": "レストラン",
+     "k": null,
+     "m": "restoran",
+     "en": "restaurant"
+    },
+    {
+     "w": "にわ",
+     "k": "庭",
+     "m": "taman",
+     "en": "garden"
+    },
+    {
+     "w": "しゅくだい",
+     "k": "宿題",
+     "m": "pekerjaan rumah",
+     "en": "homework"
+    },
+    {
+     "w": "テニス",
+     "k": null,
+     "m": "tenis",
+     "en": "tennis"
+    },
+    {
+     "w": "サッカー",
+     "k": null,
+     "m": "sepak bola",
+     "en": "soccer, football"
+    },
+    {
+     "w": "おはなみ",
+     "k": "お花見",
+     "m": "melihat bunga sakura",
+     "en": "cherry-blossom viewing"
+    },
+    {
+     "w": "なに",
+     "k": "何",
+     "m": "apa",
+     "en": "what"
+    },
+    {
+     "w": "いっしょに",
+     "k": null,
+     "m": "bersama-sama",
+     "en": "together"
+    },
+    {
+     "w": "ちょっと",
+     "k": null,
+     "m": "sebentar, sedikit",
+     "en": "a little while, a little bit"
+    },
+    {
+     "w": "いつも",
+     "k": null,
+     "m": "selalu",
+     "en": "always, usually"
+    },
+    {
+     "w": "ときどき",
+     "k": "時々",
+     "m": "kadang-kadang",
+     "en": "sometimes"
+    },
+    {
+     "w": "それから",
+     "k": null,
+     "m": "setelah itu",
+     "en": "after that, and then"
+    },
+    {
+     "w": "ええ",
+     "k": null,
+     "m": "ya",
+     "en": "yes"
+    },
+    {
+     "w": "いいですね",
+     "k": null,
+     "m": "bagus ya",
+     "en": "That's good."
+    },
+    {
+     "w": "わかりました",
+     "k": null,
+     "m": "mengerti",
+     "en": "I see."
+    },
+    {
+     "w": "なんですか",
+     "k": "何ですか",
+     "m": "ada apa? / apa?",
+     "en": "Yes?"
+    },
+    {
+     "w": "じゃまた",
+     "k": null,
+     "m": "sampai jumpa lagi",
+     "en": "See you."
+    },
+    {
+     "w": "メキシコ",
+     "k": null,
+     "m": "Meksiko",
+     "en": "Mexico"
+    },
+    {
+     "w": "おおさかじょうこうえん",
+     "k": "大阪城公園",
+     "m": "Taman Istana Osaka",
+     "en": "Osaka Castle park"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "お酒を 飲みますか。……いいえ、飲みません。"
+    },
+    {
+     "no": 2,
+     "text": "毎朝 何を 食べますか。……パンと 卵を 食べます。"
+    },
+    {
+     "no": 3,
+     "text": "けさ 何を 食べましたか。……何も 食べませんでした。"
+    },
+    {
+     "no": 4,
+     "text": "土曜日 何を しましたか。……日本語を 勉強しました。それから 友達と 映画を 見ました。"
+    },
+    {
+     "no": 5,
+     "text": "どこで その かばんを 買いましたか。……メキシコで 買いました。"
+    },
+    {
+     "no": 6,
+     "text": "あした テニスを しませんか。……ええ、いいですね。"
+    },
+    {
+     "no": 7,
+     "text": "あした 10時に 駅で 会いましょう。……わかりました。"
+    }
+   ],
+   "conversation": {
+    "title": "いっしょに 行きませんか",
+    "cd": 21,
+    "lines": [
+     {
+      "speaker": "佐藤",
+      "text": "ミラーさん。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "何ですか。"
+     },
+     {
+      "speaker": "佐藤",
+      "text": "あした 友達と お花見を します。ミラーさんも いっしょに 行きませんか。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "いいですね。どこへ 行きますか。"
+     },
+     {
+      "speaker": "佐藤",
+      "text": "大阪城です。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "何時に 行きますか。"
+     },
+     {
+      "speaker": "佐藤",
+      "text": "10時に 大阪駅で 会いましょう。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "わかりました。"
+     },
+     {
+      "speaker": "佐藤",
+      "text": "じゃ、また あした。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m21",
+    "m22",
+    "m23"
+   ]
+  },
+  {
+   "chapter": 7,
+   "id": "c07",
+   "title": "Dougu de ~ shimasu",
+   "title_id": "Alat & Memberi-Menerima",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "わたしは パソコンで 映画を 見ます。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは 木村さんに 花を あげます。"
+    },
+    {
+     "no": 3,
+     "text": "わたしは カリナさんに チョコレートを もらいました。（から）"
+    },
+    {
+     "no": 4,
+     "text": "わたしは もう メールを 送りました。"
+    }
+   ],
+   "grammarIds": [
+    "g_de_tool",
+    "g_ageru_present",
+    "g_morau_present",
+    "g_mou_done"
+   ],
+   "kotoba": [
+    {
+     "w": "きります",
+     "k": "切ります",
+     "m": "memotong",
+     "en": "cut, slice"
+    },
+    {
+     "w": "おくります",
+     "k": "送ります",
+     "m": "mengirim",
+     "en": "send"
+    },
+    {
+     "w": "あげます",
+     "k": null,
+     "m": "memberi",
+     "en": "give"
+    },
+    {
+     "w": "もらいます",
+     "k": null,
+     "m": "menerima",
+     "en": "receive"
+    },
+    {
+     "w": "かします",
+     "k": "貸します",
+     "m": "meminjamkan",
+     "en": "lend"
+    },
+    {
+     "w": "かります",
+     "k": "借ります",
+     "m": "meminjam",
+     "en": "borrow"
+    },
+    {
+     "w": "おしえます",
+     "k": "教えます",
+     "m": "mengajari",
+     "en": "teach"
+    },
+    {
+     "w": "ならいます",
+     "k": "習います",
+     "m": "belajar (dari guru)",
+     "en": "learn"
+    },
+    {
+     "w": "かけます",
+     "k": null,
+     "m": "menelepon",
+     "en": "make a telephone call"
+    },
+    {
+     "w": "て",
+     "k": "手",
+     "m": "tangan, lengan",
+     "en": "hand, arm"
+    },
+    {
+     "w": "はし",
+     "k": null,
+     "m": "sumpit",
+     "en": "chopsticks"
+    },
+    {
+     "w": "スプーン",
+     "k": null,
+     "m": "sendok",
+     "en": "spoon"
+    },
+    {
+     "w": "ナイフ",
+     "k": null,
+     "m": "pisau",
+     "en": "knife"
+    },
+    {
+     "w": "フォーク",
+     "k": null,
+     "m": "garpu",
+     "en": "fork"
+    },
+    {
+     "w": "はさみ",
+     "k": null,
+     "m": "gunting",
+     "en": "scissors"
+    },
+    {
+     "w": "ファクス",
+     "k": null,
+     "m": "faks",
+     "en": "fax"
+    },
+    {
+     "w": "ワープロ",
+     "k": null,
+     "m": "mesin ketik elektronik",
+     "en": "word processor"
+    },
+    {
+     "w": "パソコン",
+     "k": null,
+     "m": "komputer pribadi",
+     "en": "personal computer"
+    },
+    {
+     "w": "パンチ",
+     "k": null,
+     "m": "pelubang kertas",
+     "en": "punch"
+    },
+    {
+     "w": "ホッチキス",
+     "k": null,
+     "m": "stapler",
+     "en": "stapler"
+    },
+    {
+     "w": "セロテープ",
+     "k": null,
+     "m": "selotip",
+     "en": "clear adhesive tape"
+    },
+    {
+     "w": "けしゴム",
+     "k": "消しゴム",
+     "m": "penghapus",
+     "en": "eraser"
+    },
+    {
+     "w": "かみ",
+     "k": "紙",
+     "m": "kertas",
+     "en": "paper"
+    },
+    {
+     "w": "はな",
+     "k": "花",
+     "m": "bunga",
+     "en": "flower, blossom"
+    },
+    {
+     "w": "シャツ",
+     "k": null,
+     "m": "kemeja",
+     "en": "shirt"
+    },
+    {
+     "w": "プレゼント",
+     "k": null,
+     "m": "hadiah",
+     "en": "present, gift"
+    },
+    {
+     "w": "にもつ",
+     "k": "荷物",
+     "m": "barang bawaan, paket",
+     "en": "baggage, parcel"
+    },
+    {
+     "w": "おかね",
+     "k": "お金",
+     "m": "uang",
+     "en": "money"
+    },
+    {
+     "w": "きっぷ",
+     "k": "切符",
+     "m": "tiket",
+     "en": "ticket"
+    },
+    {
+     "w": "クリスマス",
+     "k": null,
+     "m": "Natal",
+     "en": "Christmas"
+    },
+    {
+     "w": "ちち",
+     "k": "父",
+     "m": "ayah (sendiri)",
+     "en": "my father"
+    },
+    {
+     "w": "はは",
+     "k": "母",
+     "m": "ibu (sendiri)",
+     "en": "my mother"
+    },
+    {
+     "w": "おとうさん",
+     "k": "お父さん",
+     "m": "ayah (orang lain)",
+     "en": "someone else's father"
+    },
+    {
+     "w": "おかあさん",
+     "k": "お母さん",
+     "m": "ibu (orang lain)",
+     "en": "someone else's mother"
+    },
+    {
+     "w": "もう",
+     "k": null,
+     "m": "sudah",
+     "en": "already"
+    },
+    {
+     "w": "まだ",
+     "k": null,
+     "m": "belum",
+     "en": "not yet"
+    },
+    {
+     "w": "これから",
+     "k": null,
+     "m": "mulai sekarang",
+     "en": "from now on, soon"
+    },
+    {
+     "w": "すてきですね",
+     "k": null,
+     "m": "bagus sekali ya",
+     "en": "What a nice thing!"
+    },
+    {
+     "w": "ごめんください",
+     "k": null,
+     "m": "permisi (saat bertamu)",
+     "en": "Excuse me / May I come in?"
+    },
+    {
+     "w": "いらっしゃい",
+     "k": null,
+     "m": "selamat datang",
+     "en": "Welcome."
+    },
+    {
+     "w": "おあがりください",
+     "k": "お上がりください",
+     "m": "silakan masuk",
+     "en": "Do come in."
+    },
+    {
+     "w": "しつれいします",
+     "k": "失礼します",
+     "m": "permisi",
+     "en": "Thank you / May I?"
+    },
+    {
+     "w": "いかがですか",
+     "k": null,
+     "m": "bagaimana kalau 〜?",
+     "en": "Won't you have ~?"
+    },
+    {
+     "w": "いただきます",
+     "k": null,
+     "m": "selamat makan (sebelum makan)",
+     "en": "Thank you / I accept."
+    },
+    {
+     "w": "りょこう",
+     "k": "旅行",
+     "m": "perjalanan, wisata",
+     "en": "trip, tour"
+    },
+    {
+     "w": "おみやげ",
+     "k": "お土産",
+     "m": "oleh-oleh",
+     "en": "souvenir, present"
+    },
+    {
+     "w": "ヨーロッパ",
+     "k": null,
+     "m": "Eropa",
+     "en": "Europe"
+    },
+    {
+     "w": "スペイン",
+     "k": null,
+     "m": "Spanyol",
+     "en": "Spain"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "テレビで 日本語を 勉強しましたか。……いいえ、ラジオで 勉強しました。"
+    },
+    {
+     "no": 2,
+     "text": "日本語で レポートを 書きますか。……いいえ、英語で 書きます。"
+    },
+    {
+     "no": 3,
+     "text": "\"Goodbye\" は 日本語で 何ですか。……「さようなら」です。"
+    },
+    {
+     "no": 4,
+     "text": "だれに 年賀状を 書きますか。……先生と 友達に 書きます。"
+    },
+    {
+     "no": 5,
+     "text": "それは 何ですか。……手帳です。山田さんに もらいました。"
+    },
+    {
+     "no": 6,
+     "text": "もう 新幹線の 切符を 買いましたか。……はい、もう 買いました。"
+    },
+    {
+     "no": 7,
+     "text": "もう 昼ごはんを 食べましたか。……いいえ、まだです。これから 食べます。"
+    }
+   ],
+   "conversation": {
+    "title": "いらっしゃい",
+    "cd": 24,
+    "lines": [
+     {
+      "speaker": "山田一郎",
+      "text": "はい。"
+     },
+     {
+      "speaker": "ジョゼ・サントス",
+      "text": "サントスです。"
+     },
+     {
+      "speaker": "山田一郎",
+      "text": "いらっしゃい。どうぞ お上がり ください。"
+     },
+     {
+      "speaker": "ジョゼ・サントス",
+      "text": "失礼します。"
+     },
+     {
+      "speaker": "山田友子",
+      "text": "コーヒーは いかがですか。"
+     },
+     {
+      "speaker": "マリア・サントス",
+      "text": "ありがとう ございます。"
+     },
+     {
+      "speaker": "山田友子",
+      "text": "どうぞ。"
+     },
+     {
+      "speaker": "マリア・サントス",
+      "text": "いただきます。この スプーン、すてきですね。"
+     },
+     {
+      "speaker": "山田友子",
+      "text": "ええ。会社の 人に もらいました。メキシコの お土産です。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m24",
+    "m25",
+    "m26",
+    "m27"
+   ]
+  },
+  {
+   "chapter": 8,
+   "id": "c08",
+   "title": "Kirei desu / Takai desu",
+   "title_id": "Kata Sifat",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "桜は きれいです。"
+    },
+    {
+     "no": 2,
+     "text": "富士山は 高いです。"
+    },
+    {
+     "no": 3,
+     "text": "桜は きれいな 花です。"
+    },
+    {
+     "no": 4,
+     "text": "富士山は 高い 山です。"
+    }
+   ],
+   "grammarIds": [
+    "g_adj_past",
+    "g_adv_iadj",
+    "g_adv_naadj"
+   ],
+   "kotoba": [
+    {
+     "w": "ハンサムな",
+     "k": null,
+     "m": "tampan",
+     "en": "handsome"
+    },
+    {
+     "w": "きれいな",
+     "k": null,
+     "m": "cantik, bersih",
+     "en": "beautiful, clean"
+    },
+    {
+     "w": "しずかな",
+     "k": "静かな",
+     "m": "tenang",
+     "en": "quiet"
+    },
+    {
+     "w": "にぎやかな",
+     "k": null,
+     "m": "ramai",
+     "en": "lively"
+    },
+    {
+     "w": "ゆうめいな",
+     "k": "有名な",
+     "m": "terkenal",
+     "en": "famous"
+    },
+    {
+     "w": "しんせつな",
+     "k": "親切な",
+     "m": "baik hati",
+     "en": "kind"
+    },
+    {
+     "w": "げんきな",
+     "k": "元気な",
+     "m": "sehat, bersemangat",
+     "en": "healthy, cheerful"
+    },
+    {
+     "w": "ひまな",
+     "k": "暇な",
+     "m": "senggang",
+     "en": "free (time)"
+    },
+    {
+     "w": "べんりな",
+     "k": "便利な",
+     "m": "praktis",
+     "en": "convenient"
+    },
+    {
+     "w": "すてきな",
+     "k": null,
+     "m": "indah, bagus",
+     "en": "fine, nice, wonderful"
+    },
+    {
+     "w": "おおきい",
+     "k": "大きい",
+     "m": "besar",
+     "en": "big, large"
+    },
+    {
+     "w": "ちいさい",
+     "k": "小さい",
+     "m": "kecil",
+     "en": "small, little"
+    },
+    {
+     "w": "あたらしい",
+     "k": "新しい",
+     "m": "baru",
+     "en": "new"
+    },
+    {
+     "w": "ふるい",
+     "k": "古い",
+     "m": "lama (bukan umur)",
+     "en": "old (not of age)"
+    },
+    {
+     "w": "いい",
+     "k": null,
+     "m": "baik",
+     "en": "good"
+    },
+    {
+     "w": "わるい",
+     "k": "悪い",
+     "m": "buruk, jelek",
+     "en": "bad"
+    },
+    {
+     "w": "あつい",
+     "k": "暑い",
+     "m": "panas (cuaca)",
+     "en": "hot"
+    },
+    {
+     "w": "さむい",
+     "k": "寒い",
+     "m": "dingin (cuaca)",
+     "en": "cold (temperature)"
+    },
+    {
+     "w": "つめたい",
+     "k": "冷たい",
+     "m": "dingin (sentuhan)",
+     "en": "cold (touch)"
+    },
+    {
+     "w": "むずかしい",
+     "k": "難しい",
+     "m": "sulit",
+     "en": "difficult"
+    },
+    {
+     "w": "やさしい",
+     "k": "易しい",
+     "m": "mudah",
+     "en": "easy"
+    },
+    {
+     "w": "たかい",
+     "k": "高い",
+     "m": "mahal, tinggi",
+     "en": "expensive, tall, high"
+    },
+    {
+     "w": "やすい",
+     "k": "安い",
+     "m": "murah",
+     "en": "inexpensive"
+    },
+    {
+     "w": "ひくい",
+     "k": "低い",
+     "m": "rendah",
+     "en": "low"
+    },
+    {
+     "w": "おもしろい",
+     "k": null,
+     "m": "menarik",
+     "en": "interesting"
+    },
+    {
+     "w": "おいしい",
+     "k": null,
+     "m": "enak",
+     "en": "delicious, tasty"
+    },
+    {
+     "w": "いそがしい",
+     "k": "忙しい",
+     "m": "sibuk",
+     "en": "busy"
+    },
+    {
+     "w": "たのしい",
+     "k": "楽しい",
+     "m": "menyenangkan",
+     "en": "enjoyable"
+    },
+    {
+     "w": "しろい",
+     "k": "白い",
+     "m": "putih",
+     "en": "white"
+    },
+    {
+     "w": "くろい",
+     "k": "黒い",
+     "m": "hitam",
+     "en": "black"
+    },
+    {
+     "w": "あかい",
+     "k": "赤い",
+     "m": "merah",
+     "en": "red"
+    },
+    {
+     "w": "あおい",
+     "k": "青い",
+     "m": "biru",
+     "en": "blue"
+    },
+    {
+     "w": "さくら",
+     "k": "桜",
+     "m": "bunga sakura",
+     "en": "cherry blossom"
+    },
+    {
+     "w": "やま",
+     "k": "山",
+     "m": "gunung",
+     "en": "mountain"
+    },
+    {
+     "w": "まち",
+     "k": "町",
+     "m": "kota",
+     "en": "town, city"
+    },
+    {
+     "w": "たべもの",
+     "k": "食べ物",
+     "m": "makanan",
+     "en": "food"
+    },
+    {
+     "w": "くるま",
+     "k": "車",
+     "m": "mobil, kendaraan",
+     "en": "car, vehicle"
+    },
+    {
+     "w": "ところ",
+     "k": "所",
+     "m": "tempat",
+     "en": "place"
+    },
+    {
+     "w": "りょう",
+     "k": "寮",
+     "m": "asrama",
+     "en": "dormitory"
+    },
+    {
+     "w": "べんきょう",
+     "k": "勉強",
+     "m": "belajar, pelajaran",
+     "en": "study"
+    },
+    {
+     "w": "せいかつ",
+     "k": "生活",
+     "m": "kehidupan",
+     "en": "life"
+    },
+    {
+     "w": "おしごと",
+     "k": "お仕事",
+     "m": "pekerjaan",
+     "en": "work, business"
+    },
+    {
+     "w": "どう",
+     "k": null,
+     "m": "bagaimana",
+     "en": "how"
+    },
+    {
+     "w": "どんな〜",
+     "k": null,
+     "m": "〜 yang bagaimana",
+     "en": "what kind of ~"
+    },
+    {
+     "w": "どれ",
+     "k": null,
+     "m": "yang mana (dari 3+)",
+     "en": "which one"
+    },
+    {
+     "w": "とても",
+     "k": null,
+     "m": "sangat",
+     "en": "very"
+    },
+    {
+     "w": "あまり",
+     "k": null,
+     "m": "tidak begitu (dengan negatif)",
+     "en": "not so (with negatives)"
+    },
+    {
+     "w": "そして",
+     "k": null,
+     "m": "dan (menghubung kalimat)",
+     "en": "and (connect sentences)"
+    },
+    {
+     "w": "〜が、〜",
+     "k": null,
+     "m": "〜, tetapi 〜",
+     "en": "~, but ~"
+    },
+    {
+     "w": "おげんきですか",
+     "k": "お元気ですか",
+     "m": "apa kabar?",
+     "en": "How are you?"
+    },
+    {
+     "w": "そうですね",
+     "k": null,
+     "m": "begitu ya (mengulur waktu)",
+     "en": "Well, let me see."
+    },
+    {
+     "w": "もういっぱいいかがですか",
+     "k": "もう一杯いかがですか",
+     "m": "mau tambah satu gelas lagi?",
+     "en": "Won't you have another cup?"
+    },
+    {
+     "w": "けっこうです",
+     "k": null,
+     "m": "tidak usah, terima kasih",
+     "en": "No, thank you."
+    },
+    {
+     "w": "そろそろしつれいします",
+     "k": "そろそろ失礼します",
+     "m": "saya permisi pulang",
+     "en": "It's almost time to leave."
+    },
+    {
+     "w": "またいらっしゃってください",
+     "k": null,
+     "m": "silakan datang lagi",
+     "en": "Please come again."
+    },
+    {
+     "w": "ふじさん",
+     "k": "富士山",
+     "m": "Gunung Fuji",
+     "en": "Mt. Fuji"
+    },
+    {
+     "w": "びわこ",
+     "k": "琵琶湖",
+     "m": "Danau Biwa",
+     "en": "Lake Biwa"
+    },
+    {
+     "w": "シャンハイ",
+     "k": "上海",
+     "m": "Shanghai",
+     "en": "Shanghai"
+    },
+    {
+     "w": "きんかくじ",
+     "k": "金閣寺",
+     "m": "Kuil Kinkakuji",
+     "en": "Kinkakuji Temple"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "大阪は にぎやかですか。……はい、にぎやかです。"
+    },
+    {
+     "no": 2,
+     "text": "さくら大学は 有名ですか。……いいえ、有名じゃ ありません。"
+    },
+    {
+     "no": 3,
+     "text": "ペキンは 今 寒いですか。……はい、とても 寒いです。／シャンハイも 寒いですか。……いいえ、あまり 寒くないです。"
+    },
+    {
+     "no": 4,
+     "text": "大学の 寮は どうですか。……古いですが、便利です。"
+    },
+    {
+     "no": 5,
+     "text": "きのう 松本さんの うちへ 行きました。……どんな うちですか。きれいな うちです。そして、大きい うちです。"
+    },
+    {
+     "no": 6,
+     "text": "きのう おもしろい 映画を 見ました。……何を 見ましたか。「七人の 侍」です。"
+    }
+   ],
+   "conversation": {
+    "title": "そろそろ 失礼します",
+    "cd": 28,
+    "lines": [
+     {
+      "speaker": "山田一郎",
+      "text": "マリアさん、日本の 生活は どうですか。"
+     },
+     {
+      "speaker": "マリア・サントス",
+      "text": "毎日 とても 楽しいです。"
+     },
+     {
+      "speaker": "山田一郎",
+      "text": "そうですか。サントスさん、お仕事は どうですか。"
+     },
+     {
+      "speaker": "ジョゼ・サントス",
+      "text": "そうですね。忙しいですが、おもしろいです。"
+     },
+     {
+      "speaker": "山田友子",
+      "text": "コーヒー、もう 一杯 いかがですか。"
+     },
+     {
+      "speaker": "マリア・サントス",
+      "text": "いいえ、けっこうです。"
+     },
+     {
+      "speaker": "ジョゼ・サントス",
+      "text": "あ、もう 6時ですね。そろそろ 失礼します。"
+     },
+     {
+      "speaker": "山田一郎",
+      "text": "そうですか。"
+     },
+     {
+      "speaker": "マリア・サントス",
+      "text": "きょうは どうも ありがとう ございました。"
+     },
+     {
+      "speaker": "山田友子",
+      "text": "いいえ。また いらっしゃって ください。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m28",
+    "m29",
+    "m30",
+    "m31"
+   ]
+  },
+  {
+   "chapter": 9,
+   "id": "c09",
+   "title": "~ ga suki desu",
+   "title_id": "Kesukaan & Kemampuan",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "わたしは イタリア料理が 好きです。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは 日本語が 少し わかります。"
+    },
+    {
+     "no": 3,
+     "text": "きょうは 子どもの 誕生日ですから、早く 帰ります。"
+    }
+   ],
+   "grammarIds": [
+    "g_ga_suki",
+    "g_dakara_because"
+   ],
+   "kotoba": [
+    {
+     "w": "わかります",
+     "k": null,
+     "m": "mengerti",
+     "en": "understand"
+    },
+    {
+     "w": "あります",
+     "k": null,
+     "m": "punya",
+     "en": "have"
+    },
+    {
+     "w": "すきな",
+     "k": "好きな",
+     "m": "suka",
+     "en": "like"
+    },
+    {
+     "w": "きらいな",
+     "k": "嫌いな",
+     "m": "tidak suka",
+     "en": "dislike"
+    },
+    {
+     "w": "じょうずな",
+     "k": "上手な",
+     "m": "pandai",
+     "en": "good at"
+    },
+    {
+     "w": "へたな",
+     "k": "下手な",
+     "m": "tidak pandai",
+     "en": "poor at"
+    },
+    {
+     "w": "りょうり",
+     "k": "料理",
+     "m": "masakan",
+     "en": "dish, cooking"
+    },
+    {
+     "w": "のみもの",
+     "k": "飲み物",
+     "m": "minuman",
+     "en": "drinks"
+    },
+    {
+     "w": "スポーツ",
+     "k": null,
+     "m": "olahraga",
+     "en": "sport"
+    },
+    {
+     "w": "やきゅう",
+     "k": "野球",
+     "m": "bisbol",
+     "en": "baseball"
+    },
+    {
+     "w": "ダンス",
+     "k": null,
+     "m": "dansa",
+     "en": "dance"
+    },
+    {
+     "w": "おんがく",
+     "k": "音楽",
+     "m": "musik",
+     "en": "music"
+    },
+    {
+     "w": "うた",
+     "k": "歌",
+     "m": "lagu",
+     "en": "song"
+    },
+    {
+     "w": "クラシック",
+     "k": null,
+     "m": "musik klasik",
+     "en": "classical music"
+    },
+    {
+     "w": "ジャズ",
+     "k": null,
+     "m": "jazz",
+     "en": "jazz"
+    },
+    {
+     "w": "コンサート",
+     "k": null,
+     "m": "konser",
+     "en": "concert"
+    },
+    {
+     "w": "カラオケ",
+     "k": null,
+     "m": "karaoke",
+     "en": "karaoke"
+    },
+    {
+     "w": "かぶき",
+     "k": "歌舞伎",
+     "m": "kabuki",
+     "en": "Kabuki"
+    },
+    {
+     "w": "え",
+     "k": "絵",
+     "m": "gambar, lukisan",
+     "en": "picture, drawing"
+    },
+    {
+     "w": "じ",
+     "k": "字",
+     "m": "huruf, karakter",
+     "en": "letter, character"
+    },
+    {
+     "w": "かんじ",
+     "k": "漢字",
+     "m": "huruf kanji",
+     "en": "Chinese characters"
+    },
+    {
+     "w": "ひらがな",
+     "k": null,
+     "m": "huruf hiragana",
+     "en": "Hiragana"
+    },
+    {
+     "w": "かたかな",
+     "k": null,
+     "m": "huruf katakana",
+     "en": "Katakana"
+    },
+    {
+     "w": "ローマじ",
+     "k": "ローマ字",
+     "m": "huruf Latin",
+     "en": "Roman alphabet"
+    },
+    {
+     "w": "こまかいおかね",
+     "k": "細かいお金",
+     "m": "uang receh",
+     "en": "small change"
+    },
+    {
+     "w": "チケット",
+     "k": null,
+     "m": "tiket",
+     "en": "ticket"
+    },
+    {
+     "w": "じかん",
+     "k": "時間",
+     "m": "waktu",
+     "en": "time"
+    },
+    {
+     "w": "ようじ",
+     "k": "用事",
+     "m": "urusan",
+     "en": "something to do, errand"
+    },
+    {
+     "w": "やくそく",
+     "k": "約束",
+     "m": "janji",
+     "en": "appointment, promise"
+    },
+    {
+     "w": "ごしゅじん",
+     "k": "ご主人",
+     "m": "suami (orang lain)",
+     "en": "someone else's husband"
+    },
+    {
+     "w": "おっと",
+     "k": "夫",
+     "m": "suami (sendiri)",
+     "en": "my husband"
+    },
+    {
+     "w": "おくさん",
+     "k": "奥さん",
+     "m": "istri (orang lain)",
+     "en": "someone else's wife"
+    },
+    {
+     "w": "つま",
+     "k": "妻",
+     "m": "istri (sendiri)",
+     "en": "my wife"
+    },
+    {
+     "w": "こども",
+     "k": "子ども",
+     "m": "anak",
+     "en": "child"
+    },
+    {
+     "w": "よく",
+     "k": null,
+     "m": "sering, baik",
+     "en": "well, much"
+    },
+    {
+     "w": "だいたい",
+     "k": null,
+     "m": "kira-kira, sebagian besar",
+     "en": "mostly, roughly"
+    },
+    {
+     "w": "たくさん",
+     "k": null,
+     "m": "banyak",
+     "en": "many, much"
+    },
+    {
+     "w": "すこし",
+     "k": "少し",
+     "m": "sedikit",
+     "en": "a little, a few"
+    },
+    {
+     "w": "ぜんぜん",
+     "k": "全然",
+     "m": "sama sekali tidak",
+     "en": "not at all"
+    },
+    {
+     "w": "はやく",
+     "k": "早く",
+     "m": "cepat, lebih awal",
+     "en": "early, quickly"
+    },
+    {
+     "w": "〜から",
+     "k": null,
+     "m": "karena 〜",
+     "en": "because ~"
+    },
+    {
+     "w": "どうして",
+     "k": null,
+     "m": "mengapa",
+     "en": "why"
+    },
+    {
+     "w": "ざんねんです",
+     "k": "残念です",
+     "m": "sayang sekali",
+     "en": "That's a pity."
+    },
+    {
+     "w": "すみません",
+     "k": null,
+     "m": "maaf",
+     "en": "I am sorry."
+    },
+    {
+     "w": "もしもし",
+     "k": null,
+     "m": "halo (telepon)",
+     "en": "hello (on the phone)"
+    },
+    {
+     "w": "ああ",
+     "k": null,
+     "m": "oh",
+     "en": "oh"
+    },
+    {
+     "w": "いっしょにいかがですか",
+     "k": null,
+     "m": "mau ikut bersama?",
+     "en": "Won't you join me?"
+    },
+    {
+     "w": "ちょっと",
+     "k": null,
+     "m": "agak sulit (menolak halus)",
+     "en": "a bit difficult (euphemism)"
+    },
+    {
+     "w": "だめですか",
+     "k": null,
+     "m": "tidak bisa ya?",
+     "en": "So you cannot come?"
+    },
+    {
+     "w": "またこんどおねがいします",
+     "k": "また今度お願いします",
+     "m": "lain kali saja",
+     "en": "Please ask me again some other time."
+    },
+    {
+     "w": "おざわせいいち",
+     "k": "小沢征爾",
+     "m": "Seiji Ozawa (konduktor)",
+     "en": "famous Japanese conductor"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "お酒が 好きですか。……いいえ、好きじゃ ありません。"
+    },
+    {
+     "no": 2,
+     "text": "どんな スポーツが 好きですか。……サッカーが 好きです。"
+    },
+    {
+     "no": 3,
+     "text": "カリナさんは 絵が 上手ですか。……はい、［カリナさんは］とても 上手です。"
+    },
+    {
+     "no": 4,
+     "text": "田中さんは インドネシア語が わかりますか。……いいえ、全然 わかりません。"
+    },
+    {
+     "no": 5,
+     "text": "細かい お金が ありますか。……いいえ、ありません。"
+    },
+    {
+     "no": 6,
+     "text": "毎朝 新聞を 読みますか。……いいえ、時間が ありませんから、読みません。"
+    },
+    {
+     "no": 7,
+     "text": "どうして きのう 早く 帰りましたか。……用事が ありましたから。"
+    }
+   ],
+   "conversation": {
+    "title": "残念ですが",
+    "cd": 32,
+    "lines": [
+     {
+      "speaker": "木村",
+      "text": "はい。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "木村さんですか。ミラーです。"
+     },
+     {
+      "speaker": "木村",
+      "text": "ああ、ミラーさん、こんばんは。お元気ですか。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "ええ、元気です。あのう、木村さん、クラシックの コンサート、いっしょに いかがですか。"
+     },
+     {
+      "speaker": "木村",
+      "text": "いいですね。いつですか。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "来週の 金曜日の 晩です。"
+     },
+     {
+      "speaker": "木村",
+      "text": "金曜日ですか。金曜日の 晩は ちょっと……。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "だめですか。"
+     },
+     {
+      "speaker": "木村",
+      "text": "ええ、残念ですが、友達と 約束が ありますから、……。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "そうですか。"
+     },
+     {
+      "speaker": "木村",
+      "text": "ええ。また 今度 お願いします。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m32",
+    "m33",
+    "m34"
+   ]
+  },
+  {
+   "chapter": 10,
+   "id": "c10",
+   "title": "~ ga arimasu / imasu",
+   "title_id": "Keberadaan Benda & Orang",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "あそこに コンビニが あります。"
+    },
+    {
+     "no": 2,
+     "text": "ロビーに 佐藤さんが います。"
+    },
+    {
+     "no": 3,
+     "text": "東京ディズニーランドは 千葉県に あります。"
+    },
+    {
+     "no": 4,
+     "text": "家族は ニューヨークに います。"
+    }
+   ],
+   "grammarIds": [
+    "g_ga_exist",
+    "g_ya_list"
+   ],
+   "kotoba": [
+    {
+     "w": "います",
+     "k": null,
+     "m": "ada (makhluk hidup)",
+     "en": "exist (animate)"
+    },
+    {
+     "w": "あります",
+     "k": null,
+     "m": "ada (benda mati)",
+     "en": "exist (inanimate)"
+    },
+    {
+     "w": "いろいろな",
+     "k": null,
+     "m": "bermacam-macam",
+     "en": "various"
+    },
+    {
+     "w": "おとこのひと",
+     "k": "男の人",
+     "m": "laki-laki",
+     "en": "man"
+    },
+    {
+     "w": "おんなのひと",
+     "k": "女の人",
+     "m": "perempuan",
+     "en": "woman"
+    },
+    {
+     "w": "おとこのこ",
+     "k": "男の子",
+     "m": "anak laki-laki",
+     "en": "boy"
+    },
+    {
+     "w": "おんなのこ",
+     "k": "女の子",
+     "m": "anak perempuan",
+     "en": "girl"
+    },
+    {
+     "w": "いぬ",
+     "k": "犬",
+     "m": "anjing",
+     "en": "dog"
+    },
+    {
+     "w": "ねこ",
+     "k": "猫",
+     "m": "kucing",
+     "en": "cat"
+    },
+    {
+     "w": "き",
+     "k": "木",
+     "m": "pohon, kayu",
+     "en": "tree, wood"
+    },
+    {
+     "w": "もの",
+     "k": "物",
+     "m": "benda",
+     "en": "thing"
+    },
+    {
+     "w": "フィルム",
+     "k": null,
+     "m": "film (foto)",
+     "en": "film"
+    },
+    {
+     "w": "でんち",
+     "k": "電池",
+     "m": "baterai",
+     "en": "battery"
+    },
+    {
+     "w": "はこ",
+     "k": "箱",
+     "m": "kotak",
+     "en": "box"
+    },
+    {
+     "w": "スイッチ",
+     "k": null,
+     "m": "sakelar",
+     "en": "switch"
+    },
+    {
+     "w": "れいぞうこ",
+     "k": "冷蔵庫",
+     "m": "kulkas",
+     "en": "refrigerator"
+    },
+    {
+     "w": "テーブル",
+     "k": null,
+     "m": "meja",
+     "en": "table"
+    },
+    {
+     "w": "ベッド",
+     "k": null,
+     "m": "tempat tidur",
+     "en": "bed"
+    },
+    {
+     "w": "たな",
+     "k": "棚",
+     "m": "rak",
+     "en": "shelf"
+    },
+    {
+     "w": "ドア",
+     "k": null,
+     "m": "pintu",
+     "en": "door"
+    },
+    {
+     "w": "まど",
+     "k": "窓",
+     "m": "jendela",
+     "en": "window"
+    },
+    {
+     "w": "ポスト",
+     "k": null,
+     "m": "kotak pos",
+     "en": "mailbox, postbox"
+    },
+    {
+     "w": "ビル",
+     "k": null,
+     "m": "gedung",
+     "en": "building"
+    },
+    {
+     "w": "こうえん",
+     "k": "公園",
+     "m": "taman",
+     "en": "park"
+    },
+    {
+     "w": "きっさてん",
+     "k": "喫茶店",
+     "m": "kedai kopi",
+     "en": "coffee shop"
+    },
+    {
+     "w": "ほんや",
+     "k": "本屋",
+     "m": "toko buku",
+     "en": "bookstore"
+    },
+    {
+     "w": "〜や",
+     "k": "〜屋",
+     "m": "toko 〜",
+     "en": "~ store"
+    },
+    {
+     "w": "のりば",
+     "k": "乗り場",
+     "m": "tempat naik (taksi/kereta)",
+     "en": "a fixed place to catch taxis"
+    },
+    {
+     "w": "けん",
+     "k": "県",
+     "m": "prefektur",
+     "en": "prefecture"
+    },
+    {
+     "w": "うえ",
+     "k": "上",
+     "m": "atas",
+     "en": "on, above, over"
+    },
+    {
+     "w": "した",
+     "k": "下",
+     "m": "bawah",
+     "en": "under, below"
+    },
+    {
+     "w": "まえ",
+     "k": "前",
+     "m": "depan",
+     "en": "front, before"
+    },
+    {
+     "w": "うしろ",
+     "k": null,
+     "m": "belakang",
+     "en": "back, behind"
+    },
+    {
+     "w": "みぎ",
+     "k": "右",
+     "m": "kanan",
+     "en": "right side"
+    },
+    {
+     "w": "ひだり",
+     "k": "左",
+     "m": "kiri",
+     "en": "left side"
+    },
+    {
+     "w": "なか",
+     "k": "中",
+     "m": "dalam",
+     "en": "in, inside"
+    },
+    {
+     "w": "そと",
+     "k": "外",
+     "m": "luar",
+     "en": "outside"
+    },
+    {
+     "w": "となり",
+     "k": "隣",
+     "m": "sebelah",
+     "en": "next, next door"
+    },
+    {
+     "w": "ちかく",
+     "k": "近く",
+     "m": "dekat",
+     "en": "near, vicinity"
+    },
+    {
+     "w": "あいだ",
+     "k": "間",
+     "m": "antara",
+     "en": "between, among"
+    },
+    {
+     "w": "〜や〜など",
+     "k": null,
+     "m": "〜, 〜, dan lain-lain",
+     "en": "~, ~, and so on"
+    },
+    {
+     "w": "いちばん〜",
+     "k": null,
+     "m": "paling 〜",
+     "en": "the most ~"
+    },
+    {
+     "w": "〜だんめ",
+     "k": "〜段目",
+     "m": "rak ke-〜",
+     "en": "the -th shelf"
+    },
+    {
+     "w": "どうもすみません",
+     "k": null,
+     "m": "terima kasih banyak",
+     "en": "Thank you."
+    },
+    {
+     "w": "チリソース",
+     "k": null,
+     "m": "saus cabai",
+     "en": "chili sauce"
+    },
+    {
+     "w": "おく",
+     "k": "奥",
+     "m": "bagian dalam",
+     "en": "the back"
+    },
+    {
+     "w": "スパイスコーナー",
+     "k": null,
+     "m": "sudut rempah-rempah",
+     "en": "spice corner"
+    },
+    {
+     "w": "とうきょうディズニーランド",
+     "k": null,
+     "m": "Tokyo Disneyland",
+     "en": "Tokyo Disneyland"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "この ビルに ATMが ありますか。……はい、2階に あります。"
+    },
+    {
+     "no": 2,
+     "text": "あそこに 男の 人が いますね。あの 人は だれですか。……IMCの 松本さんです。"
+    },
+    {
+     "no": 3,
+     "text": "庭に だれが いますか。……だれも いません。猫が います。"
+    },
+    {
+     "no": 4,
+     "text": "箱の 中に 何が ありますか。……古い 手紙や 写真［など］が あります。"
+    },
+    {
+     "no": 5,
+     "text": "郵便局は どこに ありますか。……駅の 近くです。銀行の 前に あります。"
+    },
+    {
+     "no": 6,
+     "text": "ミラーさんは どこに いますか。……会議室に います。"
+    }
+   ],
+   "conversation": {
+    "title": "ナンプラー、ありますか",
+    "cd": 35,
+    "lines": [
+     {
+      "speaker": "ミラー",
+      "text": "すみません。アジアストアは どこですか。"
+     },
+     {
+      "speaker": "女の人",
+      "text": "アジアストアですか。あそこに 白い ビルが ありますね。あの ビルの 中です。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "そうですか。どうも すみません。"
+     },
+     {
+      "speaker": "女の人",
+      "text": "いいえ。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "あのう、ナンプラー、ありますか。"
+     },
+     {
+      "speaker": "店員",
+      "text": "はい。あちらに タイ料理の コーナーが あります。ナンプラーは いちばん 下です。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "わかりました。どうも。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m35",
+    "m36",
+    "m37",
+    "m38"
+   ]
+  },
+  {
+   "chapter": 11,
+   "id": "c11",
+   "title": "Hitotsu kudasai",
+   "title_id": "Kata Bantu Bilangan",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "会議室に テーブルが 7つ あります。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは 日本に 1年 います。"
+    }
+   ],
+   "grammarIds": [
+    "g_ni_freq",
+    "g_dake_only"
+   ],
+   "kotoba": [
+    {
+     "w": "います",
+     "k": null,
+     "m": "punya (anak)",
+     "en": "have (a child)"
+    },
+    {
+     "w": "かかります",
+     "k": null,
+     "m": "memakan (waktu/biaya)",
+     "en": "take (time or money)"
+    },
+    {
+     "w": "やすみます",
+     "k": "休みます",
+     "m": "ambil cuti",
+     "en": "take a day off"
+    },
+    {
+     "w": "ひとつ",
+     "k": "1つ",
+     "m": "satu buah",
+     "en": "one (counting things)"
+    },
+    {
+     "w": "ふたつ",
+     "k": "2つ",
+     "m": "dua buah",
+     "en": "two"
+    },
+    {
+     "w": "みっつ",
+     "k": "3つ",
+     "m": "tiga buah",
+     "en": "three"
+    },
+    {
+     "w": "よっつ",
+     "k": "4つ",
+     "m": "empat buah",
+     "en": "four"
+    },
+    {
+     "w": "いつつ",
+     "k": "5つ",
+     "m": "lima buah",
+     "en": "five"
+    },
+    {
+     "w": "むっつ",
+     "k": "6つ",
+     "m": "enam buah",
+     "en": "six"
+    },
+    {
+     "w": "ななつ",
+     "k": "7つ",
+     "m": "tujuh buah",
+     "en": "seven"
+    },
+    {
+     "w": "やっつ",
+     "k": "8つ",
+     "m": "delapan buah",
+     "en": "eight"
+    },
+    {
+     "w": "ここのつ",
+     "k": "9つ",
+     "m": "sembilan buah",
+     "en": "nine"
+    },
+    {
+     "w": "とお",
+     "k": "10",
+     "m": "sepuluh buah",
+     "en": "ten"
+    },
+    {
+     "w": "いくつ",
+     "k": null,
+     "m": "berapa buah",
+     "en": "how many"
+    },
+    {
+     "w": "ひとり",
+     "k": "1人",
+     "m": "satu orang",
+     "en": "one person"
+    },
+    {
+     "w": "ふたり",
+     "k": "2人",
+     "m": "dua orang",
+     "en": "two persons"
+    },
+    {
+     "w": "〜にん",
+     "k": "〜人",
+     "m": "〜 orang",
+     "en": "~ people"
+    },
+    {
+     "w": "〜だい",
+     "k": "〜台",
+     "m": "〜 unit (mesin/kendaraan)",
+     "en": "counter for machines, cars"
+    },
+    {
+     "w": "〜まい",
+     "k": "〜枚",
+     "m": "〜 lembar",
+     "en": "counter for paper, stamps"
+    },
+    {
+     "w": "〜かい",
+     "k": "〜回",
+     "m": "〜 kali",
+     "en": "~ times"
+    },
+    {
+     "w": "りんご",
+     "k": null,
+     "m": "apel",
+     "en": "apple"
+    },
+    {
+     "w": "みかん",
+     "k": null,
+     "m": "jeruk mandarin",
+     "en": "mandarin orange"
+    },
+    {
+     "w": "サンドイッチ",
+     "k": null,
+     "m": "sandwich",
+     "en": "sandwich"
+    },
+    {
+     "w": "カレー",
+     "k": null,
+     "m": "kari",
+     "en": "curry and rice"
+    },
+    {
+     "w": "アイスクリーム",
+     "k": null,
+     "m": "es krim",
+     "en": "ice cream"
+    },
+    {
+     "w": "きって",
+     "k": "切手",
+     "m": "perangko",
+     "en": "postage stamp"
+    },
+    {
+     "w": "はがき",
+     "k": null,
+     "m": "kartu pos",
+     "en": "post card"
+    },
+    {
+     "w": "ふうとう",
+     "k": "封筒",
+     "m": "amplop",
+     "en": "envelope"
+    },
+    {
+     "w": "そくたつ",
+     "k": "速達",
+     "m": "pos kilat",
+     "en": "special delivery"
+    },
+    {
+     "w": "かきとめ",
+     "k": "書留",
+     "m": "pos tercatat",
+     "en": "registered mail"
+    },
+    {
+     "w": "エアメール",
+     "k": "航空便",
+     "m": "pos udara",
+     "en": "airmail"
+    },
+    {
+     "w": "ふなびん",
+     "k": "船便",
+     "m": "pos laut",
+     "en": "sea mail"
+    },
+    {
+     "w": "りょうしん",
+     "k": "両親",
+     "m": "orang tua",
+     "en": "parents"
+    },
+    {
+     "w": "きょうだい",
+     "k": "兄弟",
+     "m": "saudara kandung",
+     "en": "brothers and sisters"
+    },
+    {
+     "w": "あに",
+     "k": "兄",
+     "m": "kakak laki-laki (sendiri)",
+     "en": "my elder brother"
+    },
+    {
+     "w": "おにいさん",
+     "k": "お兄さん",
+     "m": "kakak laki-laki (orang lain)",
+     "en": "someone else's elder brother"
+    },
+    {
+     "w": "あね",
+     "k": "姉",
+     "m": "kakak perempuan (sendiri)",
+     "en": "my elder sister"
+    },
+    {
+     "w": "おねえさん",
+     "k": "お姉さん",
+     "m": "kakak perempuan (orang lain)",
+     "en": "someone else's elder sister"
+    },
+    {
+     "w": "おとうと",
+     "k": "弟",
+     "m": "adik laki-laki (sendiri)",
+     "en": "my younger brother"
+    },
+    {
+     "w": "おとうとさん",
+     "k": "弟さん",
+     "m": "adik laki-laki (orang lain)",
+     "en": "someone else's younger brother"
+    },
+    {
+     "w": "いもうと",
+     "k": "妹",
+     "m": "adik perempuan (sendiri)",
+     "en": "my younger sister"
+    },
+    {
+     "w": "いもうとさん",
+     "k": "妹さん",
+     "m": "adik perempuan (orang lain)",
+     "en": "someone else's younger sister"
+    },
+    {
+     "w": "がいこく",
+     "k": "外国",
+     "m": "negara asing",
+     "en": "foreign country"
+    },
+    {
+     "w": "〜じかん",
+     "k": "〜時間",
+     "m": "〜 jam (durasi)",
+     "en": "~ hours"
+    },
+    {
+     "w": "〜しゅうかん",
+     "k": "〜週間",
+     "m": "〜 minggu (durasi)",
+     "en": "~ weeks"
+    },
+    {
+     "w": "〜かげつ",
+     "k": "〜か月",
+     "m": "〜 bulan (durasi)",
+     "en": "~ months"
+    },
+    {
+     "w": "〜ねん",
+     "k": "〜年",
+     "m": "〜 tahun (durasi)",
+     "en": "~ years"
+    },
+    {
+     "w": "〜ぐらい",
+     "k": null,
+     "m": "sekitar 〜",
+     "en": "about ~"
+    },
+    {
+     "w": "どのくらい",
+     "k": null,
+     "m": "berapa lama",
+     "en": "how long"
+    },
+    {
+     "w": "ぜんぶで",
+     "k": "全部で",
+     "m": "seluruhnya",
+     "en": "in total"
+    },
+    {
+     "w": "みんな",
+     "k": null,
+     "m": "semua",
+     "en": "all, everything"
+    },
+    {
+     "w": "〜だけ",
+     "k": null,
+     "m": "hanya 〜",
+     "en": "only ~"
+    },
+    {
+     "w": "いらっしゃいませ",
+     "k": null,
+     "m": "selamat datang",
+     "en": "Welcome / May I help you?"
+    },
+    {
+     "w": "いいおてんきですね",
+     "k": "いいお天気ですね",
+     "m": "cuacanya bagus ya",
+     "en": "Nice weather, isn't it?"
+    },
+    {
+     "w": "おでかけですか",
+     "k": "お出かけですか",
+     "m": "mau keluar?",
+     "en": "Are you going out?"
+    },
+    {
+     "w": "ちょっと〜まで",
+     "k": null,
+     "m": "sebentar ke 〜",
+     "en": "I'm just going to ~."
+    },
+    {
+     "w": "いっていらっしゃい",
+     "k": "行っていらっしゃい",
+     "m": "hati-hati di jalan",
+     "en": "So long."
+    },
+    {
+     "w": "いってまいります",
+     "k": "行ってまいります",
+     "m": "saya berangkat dulu",
+     "en": "So long (I'm going)."
+    },
+    {
+     "w": "それから",
+     "k": null,
+     "m": "dan, selain itu",
+     "en": "and, furthermore"
+    },
+    {
+     "w": "オーストラリア",
+     "k": null,
+     "m": "Australia",
+     "en": "Australia"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "りんごを いくつ 買いましたか。……4つ 買いました。"
+    },
+    {
+     "no": 2,
+     "text": "80円の 切手を 5枚と はがきを 2枚 ください。……はい。全部で 500円です。"
+    },
+    {
+     "no": 3,
+     "text": "富士大学に 外国人の 先生が いますか。……はい、3人 います。みんな アメリカ人です。"
+    },
+    {
+     "no": 4,
+     "text": "兄弟は 何人ですか。……4人です。姉が 2人と 兄が 1人 います。"
+    },
+    {
+     "no": 5,
+     "text": "1週間に 何回 テニスを しますか。……2回ぐらい します。"
+    },
+    {
+     "no": 6,
+     "text": "田中さんは どのくらい スペイン語を 勉強しましたか。……3か月 勉強しました。／3か月だけですか。上手ですね。"
+    },
+    {
+     "no": 7,
+     "text": "大阪から 東京まで 新幹線で どのくらい かかりますか。……2時間半 かかります。"
+    }
+   ],
+   "conversation": {
+    "title": "これ、お願いします",
+    "cd": 39,
+    "lines": [
+     {
+      "speaker": "管理人",
+      "text": "いい天気ですね。お出かけですか。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "ええ、ちょっと 郵便局まで。"
+     },
+     {
+      "speaker": "管理人",
+      "text": "そうですか。行ってらっしゃい。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "行ってきます。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "これ、オーストラリアまで お願いします。"
+     },
+     {
+      "speaker": "郵便局員",
+      "text": "はい。船便ですか、航空便ですか。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "航空便は いくらですか。"
+     },
+     {
+      "speaker": "郵便局員",
+      "text": "7,600円です。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "船便は？"
+     },
+     {
+      "speaker": "郵便局員",
+      "text": "3,450円です。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "どのくらい かかりますか。"
+     },
+     {
+      "speaker": "郵便局員",
+      "text": "航空便で 7日、船便で 2か月ぐらいです。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "じゃ、船便で お願いします。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m39",
+    "m40",
+    "m41",
+    "m42"
+   ]
+  },
+  {
+   "chapter": 12,
+   "id": "c12",
+   "title": "~ yori ~ no hou ga ~ desu",
+   "title_id": "Perbandingan",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "きのうは 雨でした。"
+    },
+    {
+     "no": 2,
+     "text": "きのうは 寒かったです。"
+    },
+    {
+     "no": 3,
+     "text": "北海道は 九州より 大きいです。"
+    },
+    {
+     "no": 4,
+     "text": "わたしは 1年で 夏が いちばん 好きです。"
+    }
+   ],
+   "grammarIds": [
+    "g_adj_past",
+    "g_adj_pastneg",
+    "g_na_past",
+    "g_na_pastneg",
+    "g_yori_than",
+    "g_houga",
+    "g_ichiban",
+    "g_dochira"
+   ],
+   "kotoba": [
+    {
+     "w": "かんたんな",
+     "k": "簡単な",
+     "m": "mudah, sederhana",
+     "en": "easy, simple"
+    },
+    {
+     "w": "ちかい",
+     "k": "近い",
+     "m": "dekat",
+     "en": "near"
+    },
+    {
+     "w": "とおい",
+     "k": "遠い",
+     "m": "jauh",
+     "en": "far"
+    },
+    {
+     "w": "はやい",
+     "k": "速い",
+     "m": "cepat",
+     "en": "fast, early"
+    },
+    {
+     "w": "おそい",
+     "k": "遅い",
+     "m": "lambat, terlambat",
+     "en": "slow, late"
+    },
+    {
+     "w": "おおい",
+     "k": "多い",
+     "m": "banyak",
+     "en": "many, much"
+    },
+    {
+     "w": "すくない",
+     "k": "少ない",
+     "m": "sedikit",
+     "en": "few, a little"
+    },
+    {
+     "w": "あたたかい",
+     "k": "暖かい",
+     "m": "hangat",
+     "en": "warm"
+    },
+    {
+     "w": "すずしい",
+     "k": "涼しい",
+     "m": "sejuk",
+     "en": "cool"
+    },
+    {
+     "w": "あまい",
+     "k": "甘い",
+     "m": "manis",
+     "en": "sweet"
+    },
+    {
+     "w": "からい",
+     "k": "辛い",
+     "m": "pedas",
+     "en": "hot (taste), spicy"
+    },
+    {
+     "w": "おもい",
+     "k": "重い",
+     "m": "berat",
+     "en": "heavy"
+    },
+    {
+     "w": "かるい",
+     "k": "軽い",
+     "m": "ringan",
+     "en": "light"
+    },
+    {
+     "w": "きせつ",
+     "k": "季節",
+     "m": "musim",
+     "en": "season"
+    },
+    {
+     "w": "はる",
+     "k": "春",
+     "m": "musim semi",
+     "en": "spring"
+    },
+    {
+     "w": "なつ",
+     "k": "夏",
+     "m": "musim panas",
+     "en": "summer"
+    },
+    {
+     "w": "あき",
+     "k": "秋",
+     "m": "musim gugur",
+     "en": "autumn, fall"
+    },
+    {
+     "w": "ふゆ",
+     "k": "冬",
+     "m": "musim dingin",
+     "en": "winter"
+    },
+    {
+     "w": "てんき",
+     "k": "天気",
+     "m": "cuaca",
+     "en": "weather"
+    },
+    {
+     "w": "あめ",
+     "k": "雨",
+     "m": "hujan",
+     "en": "rain, rainy"
+    },
+    {
+     "w": "ゆき",
+     "k": "雪",
+     "m": "salju",
+     "en": "snow, snowy"
+    },
+    {
+     "w": "くもり",
+     "k": "曇り",
+     "m": "mendung",
+     "en": "cloudy"
+    },
+    {
+     "w": "ホテル",
+     "k": null,
+     "m": "hotel",
+     "en": "hotel"
+    },
+    {
+     "w": "くうこう",
+     "k": "空港",
+     "m": "bandara",
+     "en": "airport"
+    },
+    {
+     "w": "うみ",
+     "k": "海",
+     "m": "laut",
+     "en": "sea, ocean"
+    },
+    {
+     "w": "せかい",
+     "k": "世界",
+     "m": "dunia",
+     "en": "world"
+    },
+    {
+     "w": "パーティー",
+     "k": null,
+     "m": "pesta",
+     "en": "party"
+    },
+    {
+     "w": "おまつり",
+     "k": "お祭り",
+     "m": "festival",
+     "en": "festival"
+    },
+    {
+     "w": "しけん",
+     "k": "試験",
+     "m": "ujian",
+     "en": "examination"
+    },
+    {
+     "w": "すきやき",
+     "k": "すき焼き",
+     "m": "sukiyaki",
+     "en": "sukiyaki"
+    },
+    {
+     "w": "さしみ",
+     "k": "刺身",
+     "m": "sashimi",
+     "en": "sashimi"
+    },
+    {
+     "w": "おすし",
+     "k": null,
+     "m": "sushi",
+     "en": "sushi"
+    },
+    {
+     "w": "てんぷら",
+     "k": null,
+     "m": "tempura",
+     "en": "tempura"
+    },
+    {
+     "w": "いけばな",
+     "k": "生け花",
+     "m": "merangkai bunga",
+     "en": "flower arrangement"
+    },
+    {
+     "w": "もみじ",
+     "k": "紅葉",
+     "m": "daun maple merah",
+     "en": "maple, red autumn leaves"
+    },
+    {
+     "w": "どちら",
+     "k": null,
+     "m": "yang mana (dari 2)",
+     "en": "which one (between two)"
+    },
+    {
+     "w": "どちらも",
+     "k": null,
+     "m": "keduanya",
+     "en": "both"
+    },
+    {
+     "w": "ずっと",
+     "k": null,
+     "m": "jauh lebih",
+     "en": "by far"
+    },
+    {
+     "w": "はじめて",
+     "k": "初めて",
+     "m": "pertama kali",
+     "en": "for the first time"
+    },
+    {
+     "w": "ただいま",
+     "k": null,
+     "m": "saya pulang",
+     "en": "I'm home."
+    },
+    {
+     "w": "おかえりなさい",
+     "k": "お帰りなさい",
+     "m": "selamat datang kembali",
+     "en": "Welcome home."
+    },
+    {
+     "w": "すごいですね",
+     "k": null,
+     "m": "hebat ya",
+     "en": "That's amazing."
+    },
+    {
+     "w": "でも",
+     "k": null,
+     "m": "tetapi",
+     "en": "but"
+    },
+    {
+     "w": "つかれました",
+     "k": "疲れました",
+     "m": "saya lelah",
+     "en": "I'm tired."
+    },
+    {
+     "w": "ぎおんまつり",
+     "k": "祇園祭",
+     "m": "Festival Gion",
+     "en": "the Gion Festival"
+    },
+    {
+     "w": "ホンコン",
+     "k": "香港",
+     "m": "Hong Kong",
+     "en": "Hong Kong"
+    },
+    {
+     "w": "シンガポール",
+     "k": null,
+     "m": "Singapura",
+     "en": "Singapore"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "京都は 静かでしたか。……いいえ、静かじゃ ありませんでした。"
+    },
+    {
+     "no": 2,
+     "text": "旅行は 楽しかったですか。……はい、楽しかったです。／天気は よかったですか。……いいえ、あまり よくなかったです。"
+    },
+    {
+     "no": 3,
+     "text": "きのうの パーティーは どうでしたか。……とても にぎやかでした。いろいろな 人に 会いました。"
+    },
+    {
+     "no": 4,
+     "text": "ニューヨークは 大阪より 寒いですか。……ええ、ずっと 寒いです。"
+    },
+    {
+     "no": 5,
+     "text": "空港まで バスと 電車と どちらが 速いですか。……電車の ほうが 速いです。"
+    },
+    {
+     "no": 6,
+     "text": "海と 山と どちらが 好きですか。……どちらも 好きです。"
+    },
+    {
+     "no": 7,
+     "text": "日本料理［の 中］で 何が いちばん 好きですか。……てんぷらが いちばん 好きです。"
+    }
+   ],
+   "conversation": {
+    "title": "祇園祭は どうでしたか",
+    "cd": 43,
+    "lines": [
+     {
+      "speaker": "ミラー",
+      "text": "ただいま。"
+     },
+     {
+      "speaker": "管理人",
+      "text": "お帰りなさい。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "これ、京都の お土産です。"
+     },
+     {
+      "speaker": "管理人",
+      "text": "どうも すみません。祇園祭は どうでしたか。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "おもしろかったです。とても にぎやかでした。"
+     },
+     {
+      "speaker": "管理人",
+      "text": "祇園祭は 京都の 祭りで いちばん 有名ですからね。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "そうですか。写真を たくさん 撮りました。これです。"
+     },
+     {
+      "speaker": "管理人",
+      "text": "わあ、すごい 人ですね。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "ええ。ちょっと 疲れました。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m43",
+    "m44",
+    "m45"
+   ]
+  },
+  {
+   "chapter": 13,
+   "id": "c13",
+   "title": "~ ga hoshii desu / ~ tai desu",
+   "title_id": "Keinginan & Niat",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "わたしは 車が 欲しいです。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは すしを 食べたいです。（が）"
+    },
+    {
+     "no": 3,
+     "text": "わたしは フランスへ 料理を 習いに 行きます。"
+    }
+   ],
+   "grammarIds": [
+    "g_tai_want",
+    "g_ni_purpose"
+   ],
+   "kotoba": [
+    {
+     "w": "あそびます",
+     "k": "遊びます",
+     "m": "bermain, bersenang-senang",
+     "en": "enjoy oneself, play"
+    },
+    {
+     "w": "およぎます",
+     "k": "泳ぎます",
+     "m": "berenang",
+     "en": "swim"
+    },
+    {
+     "w": "むかえます",
+     "k": "迎えます",
+     "m": "menjemput",
+     "en": "go to meet, welcome"
+    },
+    {
+     "w": "つかれます",
+     "k": "疲れます",
+     "m": "lelah",
+     "en": "get tired"
+    },
+    {
+     "w": "だします",
+     "k": "出します",
+     "m": "mengirim (surat)",
+     "en": "send a letter"
+    },
+    {
+     "w": "はいります",
+     "k": "入ります",
+     "m": "masuk (kedai)",
+     "en": "enter"
+    },
+    {
+     "w": "でます",
+     "k": "出ます",
+     "m": "keluar (dari kedai)",
+     "en": "go out"
+    },
+    {
+     "w": "けっこんします",
+     "k": "結婚します",
+     "m": "menikah",
+     "en": "marry, get married"
+    },
+    {
+     "w": "かいものします",
+     "k": "買い物します",
+     "m": "berbelanja",
+     "en": "do shopping"
+    },
+    {
+     "w": "しょくじします",
+     "k": "食事します",
+     "m": "makan",
+     "en": "have a meal, dine"
+    },
+    {
+     "w": "さんぽします",
+     "k": "散歩します",
+     "m": "jalan-jalan santai",
+     "en": "take a walk"
+    },
+    {
+     "w": "たいへんな",
+     "k": "大変な",
+     "m": "berat, susah",
+     "en": "hard, tough, severe"
+    },
+    {
+     "w": "ほしい",
+     "k": "欲しい",
+     "m": "ingin (benda)",
+     "en": "want (something)"
+    },
+    {
+     "w": "さびしい",
+     "k": "寂しい",
+     "m": "kesepian",
+     "en": "lonely"
+    },
+    {
+     "w": "ひろい",
+     "k": "広い",
+     "m": "luas",
+     "en": "wide, spacious"
+    },
+    {
+     "w": "せまい",
+     "k": "狭い",
+     "m": "sempit",
+     "en": "narrow, small"
+    },
+    {
+     "w": "しやくしょ",
+     "k": "市役所",
+     "m": "kantor walikota",
+     "en": "municipal office, city hall"
+    },
+    {
+     "w": "プール",
+     "k": null,
+     "m": "kolam renang",
+     "en": "swimming pool"
+    },
+    {
+     "w": "かわ",
+     "k": "川",
+     "m": "sungai",
+     "en": "river"
+    },
+    {
+     "w": "けいざい",
+     "k": "経済",
+     "m": "ekonomi",
+     "en": "economy"
+    },
+    {
+     "w": "びじゅつ",
+     "k": "美術",
+     "m": "seni rupa",
+     "en": "fine arts"
+    },
+    {
+     "w": "つり",
+     "k": "釣り",
+     "m": "memancing",
+     "en": "fishing"
+    },
+    {
+     "w": "スキー",
+     "k": null,
+     "m": "ski",
+     "en": "skiing"
+    },
+    {
+     "w": "かいぎ",
+     "k": "会議",
+     "m": "rapat",
+     "en": "meeting, conference"
+    },
+    {
+     "w": "とうろく",
+     "k": "登録",
+     "m": "pendaftaran",
+     "en": "registration"
+    },
+    {
+     "w": "しゅうまつ",
+     "k": "週末",
+     "m": "akhir pekan",
+     "en": "weekend"
+    },
+    {
+     "w": "〜ごろ",
+     "k": null,
+     "m": "sekitar (waktu)",
+     "en": "about (time)"
+    },
+    {
+     "w": "なにか",
+     "k": "何か",
+     "m": "sesuatu",
+     "en": "something"
+    },
+    {
+     "w": "どこか",
+     "k": null,
+     "m": "suatu tempat",
+     "en": "somewhere"
+    },
+    {
+     "w": "おなかがすきました",
+     "k": null,
+     "m": "saya lapar",
+     "en": "I'm hungry."
+    },
+    {
+     "w": "おなかがいっぱいです",
+     "k": null,
+     "m": "saya kenyang",
+     "en": "I'm full."
+    },
+    {
+     "w": "のどがかわきました",
+     "k": null,
+     "m": "saya haus",
+     "en": "I'm thirsty."
+    },
+    {
+     "w": "そうですね",
+     "k": null,
+     "m": "saya setuju",
+     "en": "I agree with you."
+    },
+    {
+     "w": "そうしましょう",
+     "k": null,
+     "m": "mari kita lakukan itu",
+     "en": "Let's do that."
+    },
+    {
+     "w": "ごちゅうもんは",
+     "k": "ご注文は",
+     "m": "pesanannya apa?",
+     "en": "May I take your order?"
+    },
+    {
+     "w": "ていしょく",
+     "k": "定食",
+     "m": "set makanan",
+     "en": "set meal"
+    },
+    {
+     "w": "ぎゅうどん",
+     "k": "牛どん",
+     "m": "nasi dengan daging sapi",
+     "en": "bowl of rice topped with beef"
+    },
+    {
+     "w": "しょうしょうおまちください",
+     "k": "少々お待ちください",
+     "m": "mohon tunggu sebentar",
+     "en": "Please wait a moment."
+    },
+    {
+     "w": "べつべつに",
+     "k": "別々に",
+     "m": "terpisah (bayar sendiri)",
+     "en": "separately"
+    },
+    {
+     "w": "ロシア",
+     "k": null,
+     "m": "Rusia",
+     "en": "Russia"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "今 何が いちばん 欲しいですか。……新しい ケータイが 欲しいです。"
+    },
+    {
+     "no": 2,
+     "text": "夏休みは どこへ 行きたいですか。……沖縄へ 行きたいです。"
+    },
+    {
+     "no": 3,
+     "text": "きょうは 疲れましたから、何も したくないです。……そうですね。きょうの 会議は 大変でしたね。"
+    },
+    {
+     "no": 4,
+     "text": "週末は 何を しますか。……子どもと 神戸へ 船を 見に 行きます。"
+    },
+    {
+     "no": 5,
+     "text": "日本へ 何の 勉強に 来ましたか。……美術の 勉強に 来ました。"
+    },
+    {
+     "no": 6,
+     "text": "冬休みは どこか 行きましたか。……ええ。北海道へ スキーに 行きました。"
+    }
+   ],
+   "conversation": {
+    "title": "別々に お願いします",
+    "cd": 46,
+    "lines": [
+     {
+      "speaker": "山田",
+      "text": "もう 12時ですよ。昼ごはんを 食べに 行きませんか。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "ええ。"
+     },
+     {
+      "speaker": "山田",
+      "text": "どこへ 行きますか。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "そうですね。今日は 日本料理が 食べたいですね。"
+     },
+     {
+      "speaker": "山田",
+      "text": "じゃ、「つるや」へ 行きましょう。"
+     },
+     {
+      "speaker": "店の人",
+      "text": "ご注文は？"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "わたしは てんぷら定食。"
+     },
+     {
+      "speaker": "山田",
+      "text": "わたしは 牛どん。"
+     },
+     {
+      "speaker": "店の人",
+      "text": "てんぷら定食と 牛どんですね。少々 お待ち ください。"
+     },
+     {
+      "speaker": "店の人",
+      "text": "1,680円で ございます。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "すみません。別々に お願いします。"
+     },
+     {
+      "speaker": "店の人",
+      "text": "はい。てんぷら定食は 980円、牛どんは 700円です。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m46",
+    "m47",
+    "m48"
+   ]
+  },
+  {
+   "chapter": 14,
+   "id": "c14",
+   "title": "~ te kudasai",
+   "title_id": "Meminta Bantuan (te kudasai)",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "ちょっと 待って ください。"
+    },
+    {
+     "no": 2,
+     "text": "荷物を 持ちましょうか。"
+    },
+    {
+     "no": 3,
+     "text": "ミラーさんは 今 電話を かけて います。"
+    }
+   ],
+   "grammarIds": [
+    "g_tekudasai_please",
+    "g_teiru_ing"
+   ],
+   "kotoba": [
+    {
+     "w": "つけます",
+     "k": null,
+     "m": "menyalakan",
+     "en": "turn on"
+    },
+    {
+     "w": "けします",
+     "k": "消します",
+     "m": "mematikan",
+     "en": "turn off"
+    },
+    {
+     "w": "あけます",
+     "k": "開けます",
+     "m": "membuka",
+     "en": "open"
+    },
+    {
+     "w": "しめます",
+     "k": "閉めます",
+     "m": "menutup",
+     "en": "close, shut"
+    },
+    {
+     "w": "いそぎます",
+     "k": "急ぎます",
+     "m": "bergegas",
+     "en": "hurry"
+    },
+    {
+     "w": "まちます",
+     "k": "待ちます",
+     "m": "menunggu",
+     "en": "wait"
+    },
+    {
+     "w": "とめます",
+     "k": "止めます",
+     "m": "menghentikan, memarkir",
+     "en": "stop, park"
+    },
+    {
+     "w": "まがります",
+     "k": "曲がります",
+     "m": "berbelok",
+     "en": "turn"
+    },
+    {
+     "w": "もちます",
+     "k": "持ちます",
+     "m": "membawa, memegang",
+     "en": "hold"
+    },
+    {
+     "w": "とります",
+     "k": "取ります",
+     "m": "mengambil",
+     "en": "take, pass"
+    },
+    {
+     "w": "てつだいます",
+     "k": "手伝います",
+     "m": "membantu",
+     "en": "help"
+    },
+    {
+     "w": "よびます",
+     "k": "呼びます",
+     "m": "memanggil",
+     "en": "call"
+    },
+    {
+     "w": "はなします",
+     "k": "話します",
+     "m": "berbicara",
+     "en": "speak, talk"
+    },
+    {
+     "w": "みせます",
+     "k": "見せます",
+     "m": "menunjukkan",
+     "en": "show"
+    },
+    {
+     "w": "おしえます",
+     "k": "教えます",
+     "m": "memberitahu (alamat)",
+     "en": "tell (an address)"
+    },
+    {
+     "w": "はじめます",
+     "k": "始めます",
+     "m": "memulai",
+     "en": "start, begin"
+    },
+    {
+     "w": "ふります",
+     "k": "降ります",
+     "m": "turun (hujan)",
+     "en": "rain"
+    },
+    {
+     "w": "コピーします",
+     "k": null,
+     "m": "memfotokopi",
+     "en": "copy"
+    },
+    {
+     "w": "エアコン",
+     "k": null,
+     "m": "AC",
+     "en": "air conditioner"
+    },
+    {
+     "w": "パスポート",
+     "k": null,
+     "m": "paspor",
+     "en": "passport"
+    },
+    {
+     "w": "なまえ",
+     "k": "名前",
+     "m": "nama",
+     "en": "name"
+    },
+    {
+     "w": "じゅうしょ",
+     "k": "住所",
+     "m": "alamat",
+     "en": "address"
+    },
+    {
+     "w": "ちず",
+     "k": "地図",
+     "m": "peta",
+     "en": "map"
+    },
+    {
+     "w": "しお",
+     "k": "塩",
+     "m": "garam",
+     "en": "salt"
+    },
+    {
+     "w": "さとう",
+     "k": "砂糖",
+     "m": "gula",
+     "en": "sugar"
+    },
+    {
+     "w": "よみかた",
+     "k": "読み方",
+     "m": "cara membaca",
+     "en": "how to read"
+    },
+    {
+     "w": "〜かた",
+     "k": "〜方",
+     "m": "cara 〜",
+     "en": "how to ~"
+    },
+    {
+     "w": "ゆっくり",
+     "k": null,
+     "m": "pelan-pelan",
+     "en": "slowly, leisurely"
+    },
+    {
+     "w": "すぐ",
+     "k": null,
+     "m": "segera",
+     "en": "immediately"
+    },
+    {
+     "w": "また",
+     "k": null,
+     "m": "lagi",
+     "en": "again"
+    },
+    {
+     "w": "あとで",
+     "k": null,
+     "m": "nanti",
+     "en": "later"
+    },
+    {
+     "w": "もうすこし",
+     "k": "もう少し",
+     "m": "sedikit lagi",
+     "en": "a little more"
+    },
+    {
+     "w": "もう〜",
+     "k": null,
+     "m": "〜 lagi",
+     "en": "~ more, another ~"
+    },
+    {
+     "w": "いいですよ",
+     "k": null,
+     "m": "boleh, silakan",
+     "en": "Sure / Certainly."
+    },
+    {
+     "w": "さあ",
+     "k": null,
+     "m": "ayo (mendorong)",
+     "en": "right (encouraging)"
+    },
+    {
+     "w": "あれ",
+     "k": null,
+     "m": "lho? (heran)",
+     "en": "Oh! (surprise)"
+    },
+    {
+     "w": "しんごうをみぎへまがってください",
+     "k": "信号を右へ曲がってください",
+     "m": "belok kanan di lampu merah",
+     "en": "Turn right at the signal."
+    },
+    {
+     "w": "まっすぐ",
+     "k": null,
+     "m": "lurus",
+     "en": "straight"
+    },
+    {
+     "w": "これでおねがいします",
+     "k": "これでお願いします",
+     "m": "saya bayar dengan ini",
+     "en": "I'd like to pay with this."
+    },
+    {
+     "w": "おつり",
+     "k": "お釣り",
+     "m": "uang kembalian",
+     "en": "change"
+    },
+    {
+     "w": "うめだ",
+     "k": "梅田",
+     "m": "Umeda (Osaka)",
+     "en": "town in Osaka"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "ボールペンで 名前を 書いて ください。……はい、わかりました。"
+    },
+    {
+     "no": 2,
+     "text": "すみませんが、この 漢字の 読み方を 教えて ください。……「じゅうしょ」ですよ。"
+    },
+    {
+     "no": 3,
+     "text": "暑いですね。窓を 開けましょうか。……すみません。お願いします。"
+    },
+    {
+     "no": 4,
+     "text": "駅まで 迎えに 行きましょうか。……タクシーで 行きますから、けっこうです。"
+    },
+    {
+     "no": 5,
+     "text": "佐藤さんは どこですか。……今 会議室で 松本さんと 話して います。／じゃ、また あとで 来ます。"
+    },
+    {
+     "no": 6,
+     "text": "雨が 降って いますか。……いいえ、降って いません。"
+    }
+   ],
+   "conversation": {
+    "title": "みどり町まで お願いします",
+    "cd": 49,
+    "lines": [
+     {
+      "speaker": "カリナ",
+      "text": "みどり町まで お願いします。"
+     },
+     {
+      "speaker": "運転手",
+      "text": "はい。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "すみません。あの 信号を 右へ 曲がって ください。"
+     },
+     {
+      "speaker": "運転手",
+      "text": "右ですね。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "ええ。"
+     },
+     {
+      "speaker": "運転手",
+      "text": "まっすぐですか。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "ええ、まっすぐ 行って ください。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "あの 花屋の 前で 止めて ください。"
+     },
+     {
+      "speaker": "運転手",
+      "text": "はい。1,800円です。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "これで お願いします。"
+     },
+     {
+      "speaker": "運転手",
+      "text": "3,200円の お釣りです。ありがとう ございました。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m49",
+    "m50",
+    "m51",
+    "m52"
+   ]
+  },
+  {
+   "chapter": 15,
+   "id": "c15",
+   "title": "~ te mo ii desu",
+   "title_id": "Izin & Larangan",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "写真を 撮っても いいですか。"
+    },
+    {
+     "no": 2,
+     "text": "サントスさんは 電子辞書を 持って います。"
+    }
+   ],
+   "grammarIds": [
+    "g_temoii_may",
+    "g_tewaike_mustnot"
+   ],
+   "kotoba": [
+    {
+     "w": "たちます",
+     "k": "立ちます",
+     "m": "berdiri",
+     "en": "stand up"
+    },
+    {
+     "w": "すわります",
+     "k": "座ります",
+     "m": "duduk",
+     "en": "sit down"
+    },
+    {
+     "w": "つかいます",
+     "k": "使います",
+     "m": "menggunakan",
+     "en": "use"
+    },
+    {
+     "w": "おきます",
+     "k": "置きます",
+     "m": "meletakkan",
+     "en": "put"
+    },
+    {
+     "w": "つくります",
+     "k": "作ります",
+     "m": "membuat",
+     "en": "make, produce"
+    },
+    {
+     "w": "うります",
+     "k": "売ります",
+     "m": "menjual",
+     "en": "sell"
+    },
+    {
+     "w": "しります",
+     "k": "知ります",
+     "m": "mengetahui",
+     "en": "get to know"
+    },
+    {
+     "w": "すみます",
+     "k": "住みます",
+     "m": "tinggal",
+     "en": "be going to live"
+    },
+    {
+     "w": "けんきゅうします",
+     "k": "研究します",
+     "m": "meneliti",
+     "en": "do research"
+    },
+    {
+     "w": "しっています",
+     "k": "知っています",
+     "m": "tahu",
+     "en": "know"
+    },
+    {
+     "w": "すんでいます",
+     "k": "住んでいます",
+     "m": "sedang tinggal",
+     "en": "live"
+    },
+    {
+     "w": "しりょう",
+     "k": "資料",
+     "m": "bahan, data",
+     "en": "materials, data"
+    },
+    {
+     "w": "カタログ",
+     "k": null,
+     "m": "katalog",
+     "en": "catalog"
+    },
+    {
+     "w": "じこくひょう",
+     "k": "時刻表",
+     "m": "jadwal (kereta)",
+     "en": "timetable"
+    },
+    {
+     "w": "ふく",
+     "k": "服",
+     "m": "pakaian",
+     "en": "clothes"
+    },
+    {
+     "w": "せいひん",
+     "k": "製品",
+     "m": "produk",
+     "en": "products"
+    },
+    {
+     "w": "ソフト",
+     "k": null,
+     "m": "perangkat lunak",
+     "en": "software"
+    },
+    {
+     "w": "せんもん",
+     "k": "専門",
+     "m": "bidang keahlian",
+     "en": "specialty, field of study"
+    },
+    {
+     "w": "はいしゃ",
+     "k": "歯医者",
+     "m": "dokter gigi",
+     "en": "dentist"
+    },
+    {
+     "w": "とこや",
+     "k": "床屋",
+     "m": "tukang cukur",
+     "en": "barber"
+    },
+    {
+     "w": "プレイガイド",
+     "k": null,
+     "m": "agen tiket",
+     "en": "ticket agency"
+    },
+    {
+     "w": "どくしん",
+     "k": "独身",
+     "m": "lajang",
+     "en": "single, unmarried"
+    },
+    {
+     "w": "とくに",
+     "k": "特に",
+     "m": "terutama",
+     "en": "especially"
+    },
+    {
+     "w": "おもいだします",
+     "k": "思い出します",
+     "m": "mengingat",
+     "en": "remember, recollect"
+    },
+    {
+     "w": "ごかぞく",
+     "k": "ご家族",
+     "m": "keluarga Anda",
+     "en": "your family"
+    },
+    {
+     "w": "いらっしゃいます",
+     "k": null,
+     "m": "ada/berada (sopan)",
+     "en": "be (honorific)"
+    },
+    {
+     "w": "こうこう",
+     "k": "高校",
+     "m": "SMA",
+     "en": "senior high school"
+    },
+    {
+     "w": "にっぽんばし",
+     "k": "日本橋",
+     "m": "Nipponbashi (Osaka)",
+     "en": "shopping district in Osaka"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "この カタログを もらっても いいですか。……ええ、いいですよ。どうぞ。"
+    },
+    {
+     "no": 2,
+     "text": "この 辞書を 借りても いいですか。……すみません、ちょっと……。今 使って います。"
+    },
+    {
+     "no": 3,
+     "text": "ここで 遊んでは いけません。……はい。"
+    },
+    {
+     "no": 4,
+     "text": "市役所の 電話番号を 知って いますか。……いいえ、知りません。"
+    },
+    {
+     "no": 5,
+     "text": "マリアさんは どこに 住んで いますか。……大阪に 住んで います。"
+    },
+    {
+     "no": 6,
+     "text": "ワンさんは 結婚して いますか。……いいえ、独身です。"
+    },
+    {
+     "no": 7,
+     "text": "お仕事は 何ですか。……教師です。高校で 教えて います。"
+    }
+   ],
+   "conversation": {
+    "title": "ご家族は？",
+    "cd": 53,
+    "lines": [
+     {
+      "speaker": "木村",
+      "text": "いい映画でしたね。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "ええ。わたしは 家族を 思い出しました。"
+     },
+     {
+      "speaker": "木村",
+      "text": "そうですか。ミラーさんの ご家族は？"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "両親と 姉が 1人 います。"
+     },
+     {
+      "speaker": "木村",
+      "text": "どちらに いらっしゃいますか。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "両親は ニューヨークの 近くに 住んで います。姉は ロンドンで 働いて います。木村さんの ご家族は？"
+     },
+     {
+      "speaker": "木村",
+      "text": "3人です。父は 銀行員です。母は 高校で 英語を 教えて います。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m53",
+    "m54",
+    "m55"
+   ]
+  },
+  {
+   "chapter": 16,
+   "id": "c16",
+   "title": "~ te, ~ te, ~ masu",
+   "title_id": "Menyambung Kegiatan",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "朝 ジョギングを して、シャワーを 浴びて、会社へ 行きます。"
+    },
+    {
+     "no": 2,
+     "text": "コンサートが 終わってから、レストランで 食事しました。"
+    },
+    {
+     "no": 3,
+     "text": "大阪は 食べ物が おいしいです。"
+    },
+    {
+     "no": 4,
+     "text": "この 部屋は 広くて、明るいです。"
+    }
+   ],
+   "grammarIds": [
+    "g_tekara_after"
+   ],
+   "kotoba": [
+    {
+     "w": "のります",
+     "k": "乗ります",
+     "m": "naik (kereta)",
+     "en": "ride, get on"
+    },
+    {
+     "w": "おります",
+     "k": "降ります",
+     "m": "turun (kereta)",
+     "en": "get off"
+    },
+    {
+     "w": "のりかえます",
+     "k": "乗り換えます",
+     "m": "berganti kereta",
+     "en": "change trains"
+    },
+    {
+     "w": "あびます",
+     "k": "浴びます",
+     "m": "mandi (shower)",
+     "en": "take a shower"
+    },
+    {
+     "w": "いれます",
+     "k": "入れます",
+     "m": "memasukkan",
+     "en": "put in, insert"
+    },
+    {
+     "w": "だします",
+     "k": "出します",
+     "m": "mengeluarkan, menarik",
+     "en": "take out, withdraw"
+    },
+    {
+     "w": "はいります",
+     "k": "入ります",
+     "m": "masuk (universitas)",
+     "en": "enter"
+    },
+    {
+     "w": "でます",
+     "k": "出ます",
+     "m": "lulus dari",
+     "en": "graduate from"
+    },
+    {
+     "w": "やめます",
+     "k": null,
+     "m": "berhenti (kerja)",
+     "en": "quit, retire from"
+    },
+    {
+     "w": "おします",
+     "k": "押します",
+     "m": "menekan, mendorong",
+     "en": "push, press"
+    },
+    {
+     "w": "わかい",
+     "k": "若い",
+     "m": "muda",
+     "en": "young"
+    },
+    {
+     "w": "ながい",
+     "k": "長い",
+     "m": "panjang",
+     "en": "long"
+    },
+    {
+     "w": "みじかい",
+     "k": "短い",
+     "m": "pendek",
+     "en": "short"
+    },
+    {
+     "w": "あかるい",
+     "k": "明るい",
+     "m": "terang",
+     "en": "bright, light"
+    },
+    {
+     "w": "くらい",
+     "k": "暗い",
+     "m": "gelap",
+     "en": "dark"
+    },
+    {
+     "w": "せがたかい",
+     "k": "背が高い",
+     "m": "tinggi (badan)",
+     "en": "tall (person)"
+    },
+    {
+     "w": "あたまがいい",
+     "k": "頭がいい",
+     "m": "pintar",
+     "en": "clever, smart"
+    },
+    {
+     "w": "からだ",
+     "k": "体",
+     "m": "badan",
+     "en": "body"
+    },
+    {
+     "w": "あたま",
+     "k": "頭",
+     "m": "kepala",
+     "en": "head"
+    },
+    {
+     "w": "かみ",
+     "k": "髪",
+     "m": "rambut",
+     "en": "hair"
+    },
+    {
+     "w": "かお",
+     "k": "顔",
+     "m": "wajah",
+     "en": "face"
+    },
+    {
+     "w": "め",
+     "k": "目",
+     "m": "mata",
+     "en": "eye"
+    },
+    {
+     "w": "みみ",
+     "k": "耳",
+     "m": "telinga",
+     "en": "ear"
+    },
+    {
+     "w": "くち",
+     "k": "口",
+     "m": "mulut",
+     "en": "mouth"
+    },
+    {
+     "w": "は",
+     "k": "歯",
+     "m": "gigi",
+     "en": "tooth"
+    },
+    {
+     "w": "おなか",
+     "k": null,
+     "m": "perut",
+     "en": "stomach"
+    },
+    {
+     "w": "あし",
+     "k": "足",
+     "m": "kaki",
+     "en": "leg, foot"
+    },
+    {
+     "w": "サービス",
+     "k": null,
+     "m": "layanan",
+     "en": "service"
+    },
+    {
+     "w": "ジョギング",
+     "k": null,
+     "m": "joging",
+     "en": "jogging"
+    },
+    {
+     "w": "シャワー",
+     "k": null,
+     "m": "shower",
+     "en": "shower"
+    },
+    {
+     "w": "みどり",
+     "k": "緑",
+     "m": "hijau",
+     "en": "green, greenery"
+    },
+    {
+     "w": "おてら",
+     "k": "お寺",
+     "m": "kuil Buddha",
+     "en": "Buddhist temple"
+    },
+    {
+     "w": "じんじゃ",
+     "k": "神社",
+     "m": "kuil Shinto",
+     "en": "Shinto shrine"
+    },
+    {
+     "w": "りゅうがくせい",
+     "k": "留学生",
+     "m": "mahasiswa asing",
+     "en": "foreign student"
+    },
+    {
+     "w": "〜ばん",
+     "k": "〜番",
+     "m": "nomor 〜",
+     "en": "number ~"
+    },
+    {
+     "w": "どうやって",
+     "k": null,
+     "m": "bagaimana caranya",
+     "en": "in what way, how"
+    },
+    {
+     "w": "どの〜",
+     "k": null,
+     "m": "〜 yang mana",
+     "en": "which ~"
+    },
+    {
+     "w": "まだまだです",
+     "k": null,
+     "m": "belum seberapa (rendah hati)",
+     "en": "I still have a long way to go."
+    },
+    {
+     "w": "おひきだしですか",
+     "k": "お引き出しですか",
+     "m": "mau menarik uang?",
+     "en": "Are you making a withdrawal?"
+    },
+    {
+     "w": "まず",
+     "k": null,
+     "m": "pertama-tama",
+     "en": "first of all"
+    },
+    {
+     "w": "キャッシュカード",
+     "k": null,
+     "m": "kartu ATM",
+     "en": "cash dispensing card"
+    },
+    {
+     "w": "あんしょうばんごう",
+     "k": "暗証番号",
+     "m": "PIN",
+     "en": "personal identification number"
+    },
+    {
+     "w": "つぎに",
+     "k": "次に",
+     "m": "selanjutnya",
+     "en": "next"
+    },
+    {
+     "w": "きんがく",
+     "k": "金額",
+     "m": "jumlah uang",
+     "en": "amount of money"
+    },
+    {
+     "w": "かくにん",
+     "k": "確認",
+     "m": "konfirmasi",
+     "en": "confirmation"
+    },
+    {
+     "w": "ボタン",
+     "k": null,
+     "m": "tombol",
+     "en": "button"
+    },
+    {
+     "w": "JR",
+     "k": null,
+     "m": "Japan Railway",
+     "en": "Japan Railway"
+    },
+    {
+     "w": "アジア",
+     "k": null,
+     "m": "Asia",
+     "en": "Asia"
+    },
+    {
+     "w": "バンドン",
+     "k": null,
+     "m": "Bandung",
+     "en": "Bandung"
+    },
+    {
+     "w": "ベトナム",
+     "k": null,
+     "m": "Vietnam",
+     "en": "Vietnam"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "きのう 何を しましたか。……図書館へ 行って、本を 借りて、それから 友達に 会いました。"
+    },
+    {
+     "no": 2,
+     "text": "大学まで どうやって 行きますか。……京都駅から 16番の バスに 乗って、大学前で 降ります。"
+    },
+    {
+     "no": 3,
+     "text": "今から 大阪城を 見学しますか。……いいえ。昼ごはんを 食べてから、見学します。"
+    },
+    {
+     "no": 4,
+     "text": "マリアさんは どの 人ですか。……あの 髪が 長い 人です。"
+    },
+    {
+     "no": 5,
+     "text": "太郎ちゃんの 自転車は どれですか。……あの 青くて、新しい 自転車です。"
+    },
+    {
+     "no": 6,
+     "text": "奈良は どんな 町ですか。……静かで、きれいな 町です。"
+    },
+    {
+     "no": 7,
+     "text": "あの 人は だれですか。……カリナさんです。インドネシア人で、富士大学の 留学生です。"
+    }
+   ],
+   "conversation": {
+    "title": "使い方を 教えて ください",
+    "cd": 56,
+    "lines": [
+     {
+      "speaker": "マリア",
+      "text": "すみませんが、ちょっと 使い方を 教えて ください。"
+     },
+     {
+      "speaker": "銀行員",
+      "text": "お引き出しですか。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "そうです。"
+     },
+     {
+      "speaker": "銀行員",
+      "text": "じゃ、まず ここを 押して ください。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "はい。"
+     },
+     {
+      "speaker": "銀行員",
+      "text": "次に キャッシュカードを ここに 入れて、暗証番号を 押して ください。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "はい。押しました。"
+     },
+     {
+      "speaker": "銀行員",
+      "text": "じゃ、金額を 押して ください。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "5万円ですが、5……。"
+     },
+     {
+      "speaker": "銀行員",
+      "text": "この「万」「円」を 押します。それから この「確認」ボタンを 押して ください。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "はい。どうも ありがとう ございました。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m56",
+    "m57",
+    "m58",
+    "m59"
+   ]
+  },
+  {
+   "chapter": 17,
+   "id": "c17",
+   "title": "~ nai de kudasai",
+   "title_id": "Larangan & Kewajiban",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "写真を 撮らないで ください。"
+    },
+    {
+     "no": 2,
+     "text": "パスポートを 見せなければ なりません。（見せないと いけません）"
+    },
+    {
+     "no": 3,
+     "text": "日曜日は 早く 起きなくても いいです。"
+    }
+   ],
+   "grammarIds": [
+    "g_naidekudasai",
+    "g_nakerebanaranai"
+   ],
+   "kotoba": [
+    {
+     "w": "おぼえます",
+     "k": "覚えます",
+     "m": "menghafal",
+     "en": "memorize"
+    },
+    {
+     "w": "わすれます",
+     "k": "忘れます",
+     "m": "lupa",
+     "en": "forget"
+    },
+    {
+     "w": "なくします",
+     "k": null,
+     "m": "kehilangan",
+     "en": "lose"
+    },
+    {
+     "w": "だします",
+     "k": "出します",
+     "m": "menyerahkan (laporan)",
+     "en": "hand in"
+    },
+    {
+     "w": "はらいます",
+     "k": "払います",
+     "m": "membayar",
+     "en": "pay"
+    },
+    {
+     "w": "かえします",
+     "k": "返します",
+     "m": "mengembalikan",
+     "en": "give back, return"
+    },
+    {
+     "w": "でかけます",
+     "k": "出かけます",
+     "m": "keluar (pergi)",
+     "en": "go out"
+    },
+    {
+     "w": "ぬぎます",
+     "k": "脱ぎます",
+     "m": "melepas (pakaian)",
+     "en": "take off"
+    },
+    {
+     "w": "もっていきます",
+     "k": "持って行きます",
+     "m": "membawa pergi",
+     "en": "take something"
+    },
+    {
+     "w": "もってきます",
+     "k": "持って来ます",
+     "m": "membawa datang",
+     "en": "bring something"
+    },
+    {
+     "w": "しんぱいします",
+     "k": "心配します",
+     "m": "khawatir",
+     "en": "worry"
+    },
+    {
+     "w": "ざんぎょうします",
+     "k": "残業します",
+     "m": "lembur",
+     "en": "work overtime"
+    },
+    {
+     "w": "しゅっちょうします",
+     "k": "出張します",
+     "m": "perjalanan dinas",
+     "en": "go on a business trip"
+    },
+    {
+     "w": "のみます",
+     "k": "飲みます",
+     "m": "meminum (obat)",
+     "en": "take medicine"
+    },
+    {
+     "w": "はいります",
+     "k": "入ります",
+     "m": "masuk (pemandian)",
+     "en": "take a bath"
+    },
+    {
+     "w": "たいせつな",
+     "k": "大切な",
+     "m": "penting, berharga",
+     "en": "important, precious"
+    },
+    {
+     "w": "だいじょうぶな",
+     "k": "大丈夫な",
+     "m": "tidak apa-apa",
+     "en": "all right"
+    },
+    {
+     "w": "あぶない",
+     "k": "危ない",
+     "m": "berbahaya",
+     "en": "dangerous"
+    },
+    {
+     "w": "もんだい",
+     "k": "問題",
+     "m": "soal, masalah",
+     "en": "question, problem, trouble"
+    },
+    {
+     "w": "こたえ",
+     "k": "答え",
+     "m": "jawaban",
+     "en": "answer"
+    },
+    {
+     "w": "きんえん",
+     "k": "禁煙",
+     "m": "dilarang merokok",
+     "en": "no smoking"
+    },
+    {
+     "w": "ほけんしょう",
+     "k": "保険証",
+     "m": "kartu asuransi",
+     "en": "insurance card"
+    },
+    {
+     "w": "かぜ",
+     "k": null,
+     "m": "flu, masuk angin",
+     "en": "cold, flu"
+    },
+    {
+     "w": "ねつ",
+     "k": "熱",
+     "m": "demam",
+     "en": "fever"
+    },
+    {
+     "w": "びょうき",
+     "k": "病気",
+     "m": "penyakit",
+     "en": "illness, disease"
+    },
+    {
+     "w": "くすり",
+     "k": "薬",
+     "m": "obat",
+     "en": "medicine"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "そこに 車を 止めないで ください。……すみません。"
+    },
+    {
+     "no": 2,
+     "text": "もう 12時ですよ。一人で 大丈夫ですか。……ええ、心配しないで ください。タクシーで 帰りますから。"
+    },
+    {
+     "no": 3,
+     "text": "今晩 飲みに 行きませんか。……すみません。あしたから ホンコンへ 出張しなければ なりません。ですから、早く 帰ります。"
+    },
+    {
+     "no": 4,
+     "text": "子どもも お金を 払わなければ なりませんか。……いいえ、払わなくても いいです。"
+    },
+    {
+     "no": 5,
+     "text": "レポートは いつまでに 出さなければ なりませんか。……金曜日までに 出して ください。"
+    }
+   ],
+   "conversation": {
+    "title": "どう しましたか",
+    "cd": 60,
+    "lines": [
+     {
+      "speaker": "医者",
+      "text": "どう しましたか。"
+     },
+     {
+      "speaker": "松本",
+      "text": "きのうから のどが 痛くて、熱も 少し あります。"
+     },
+     {
+      "speaker": "医者",
+      "text": "そうですか。ちょっと 口を 開けて ください。"
+     },
+     {
+      "speaker": "医者",
+      "text": "かぜですね。2、3日 ゆっくり 休んで ください。"
+     },
+     {
+      "speaker": "松本",
+      "text": "あのう、あしたから 東京へ 出張しなければ なりません。"
+     },
+     {
+      "speaker": "医者",
+      "text": "じゃ、きょうは 薬を 飲んで、早く 寝て ください。"
+     },
+     {
+      "speaker": "松本",
+      "text": "はい。"
+     },
+     {
+      "speaker": "医者",
+      "text": "それから 今晩は おふろに 入らないで くださいね。"
+     },
+     {
+      "speaker": "松本",
+      "text": "はい、わかりました。"
+     },
+     {
+      "speaker": "医者",
+      "text": "じゃ、お大事に。"
+     },
+     {
+      "speaker": "松本",
+      "text": "どうも ありがとう ございました。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m60",
+    "m61",
+    "m62"
+   ]
+  },
+  {
+   "chapter": 18,
+   "id": "c18",
+   "title": "~ koto ga dekimasu",
+   "title_id": "Kemampuan & Hobi",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "ミラーさんは 漢字を 読む ことが できます。"
+    },
+    {
+     "no": 2,
+     "text": "わたしの 趣味は 映画を 見る ことです。"
+    },
+    {
+     "no": 3,
+     "text": "寝る まえに、日記を 書きます。"
+    }
+   ],
+   "grammarIds": [
+    "g_koto_dekiru",
+    "g_maeni"
+   ],
+   "kotoba": [
+    {
+     "w": "できます",
+     "k": null,
+     "m": "bisa, mampu",
+     "en": "be able to, can"
+    },
+    {
+     "w": "あらいます",
+     "k": "洗います",
+     "m": "mencuci",
+     "en": "wash"
+    },
+    {
+     "w": "ひきます",
+     "k": "弾きます",
+     "m": "memainkan (alat musik)",
+     "en": "play (instrument)"
+    },
+    {
+     "w": "うたいます",
+     "k": "歌います",
+     "m": "menyanyi",
+     "en": "sing"
+    },
+    {
+     "w": "あつめます",
+     "k": "集めます",
+     "m": "mengumpulkan",
+     "en": "collect, gather"
+    },
+    {
+     "w": "すてます",
+     "k": "捨てます",
+     "m": "membuang",
+     "en": "throw away"
+    },
+    {
+     "w": "かえます",
+     "k": "換えます",
+     "m": "menukar",
+     "en": "exchange, change"
+    },
+    {
+     "w": "うんてんします",
+     "k": "運転します",
+     "m": "mengemudi",
+     "en": "drive"
+    },
+    {
+     "w": "よやくします",
+     "k": "予約します",
+     "m": "memesan, memesan tempat",
+     "en": "reserve, book"
+    },
+    {
+     "w": "けんがくします",
+     "k": "見学します",
+     "m": "kunjungan belajar",
+     "en": "visit for study"
+    },
+    {
+     "w": "ピアノ",
+     "k": null,
+     "m": "piano",
+     "en": "piano"
+    },
+    {
+     "w": "〜メートル",
+     "k": null,
+     "m": "〜 meter",
+     "en": "- meter"
+    },
+    {
+     "w": "こくさい〜",
+     "k": "国際〜",
+     "m": "〜 internasional",
+     "en": "international ~"
+    },
+    {
+     "w": "げんきん",
+     "k": "現金",
+     "m": "uang tunai",
+     "en": "cash"
+    },
+    {
+     "w": "しゅみ",
+     "k": "趣味",
+     "m": "hobi",
+     "en": "hobby"
+    },
+    {
+     "w": "にっき",
+     "k": "日記",
+     "m": "buku harian",
+     "en": "diary"
+    },
+    {
+     "w": "おいのり",
+     "k": "お祈り",
+     "m": "doa",
+     "en": "prayer"
+    },
+    {
+     "w": "かちょう",
+     "k": "課長",
+     "m": "kepala seksi",
+     "en": "section chief"
+    },
+    {
+     "w": "ぶちょう",
+     "k": "部長",
+     "m": "kepala departemen",
+     "en": "department chief"
+    },
+    {
+     "w": "しゃちょう",
+     "k": "社長",
+     "m": "direktur utama",
+     "en": "president of a company"
+    },
+    {
+     "w": "どうぶつ",
+     "k": "動物",
+     "m": "hewan",
+     "en": "animal"
+    },
+    {
+     "w": "うま",
+     "k": "馬",
+     "m": "kuda",
+     "en": "horse"
+    },
+    {
+     "w": "へえ",
+     "k": null,
+     "m": "lho (heran)",
+     "en": "Really! (surprise)"
+    },
+    {
+     "w": "それはおもしろいですね",
+     "k": null,
+     "m": "itu menarik ya",
+     "en": "That must be interesting."
+    },
+    {
+     "w": "なかなか",
+     "k": null,
+     "m": "susah (dengan negatif)",
+     "en": "not easily (with negatives)"
+    },
+    {
+     "w": "ぼくじょう",
+     "k": "牧場",
+     "m": "peternakan, ranch",
+     "en": "ranch, stock farm"
+    },
+    {
+     "w": "ほんとうですか",
+     "k": null,
+     "m": "benarkah?",
+     "en": "Really?"
+    },
+    {
+     "w": "ぜひ",
+     "k": null,
+     "m": "tentu saja, sungguh",
+     "en": "by all means"
+    },
+    {
+     "w": "ビートルズ",
+     "k": null,
+     "m": "The Beatles",
+     "en": "the Beatles"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "車の 運転が できますか。……はい、できます。"
+    },
+    {
+     "no": 2,
+     "text": "マリアさんは 自転車に 乗る ことが できますか。……いいえ、できません。"
+    },
+    {
+     "no": 3,
+     "text": "大阪城は 何時まで 見学が できますか。……5時までです。"
+    },
+    {
+     "no": 4,
+     "text": "カードで 払う ことが できますか。……すみませんが、現金で お願いします。"
+    },
+    {
+     "no": 5,
+     "text": "趣味は 何ですか。……古い 時計を 集める ことです。"
+    },
+    {
+     "no": 6,
+     "text": "日本の 子どもは 学校に 入る まえに、ひらがなを 覚えなければ なりませんか。……いいえ、覚えなくても いいです。"
+    },
+    {
+     "no": 7,
+     "text": "食事の まえに、この 薬を 飲んで ください。……はい、わかりました。"
+    },
+    {
+     "no": 8,
+     "text": "いつ 結婚しましたか。……3年まえに、結婚しました。"
+    }
+   ],
+   "conversation": {
+    "title": "趣味は 何ですか",
+    "cd": 63,
+    "lines": [
+     {
+      "speaker": "山田",
+      "text": "サントスさんの 趣味は 何ですか。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "写真です。"
+     },
+     {
+      "speaker": "山田",
+      "text": "どんな 写真を 撮りますか。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "動物の 写真です。特に 馬が 好きです。"
+     },
+     {
+      "speaker": "山田",
+      "text": "へえ、それは おもしろいですね。日本へ 来てから、馬の 写真を 撮りましたか。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "いいえ。日本では なかなか 馬を 見る ことが できません。"
+     },
+     {
+      "speaker": "山田",
+      "text": "北海道に 馬が たくさん いますよ。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "ほんとうですか。じゃ、夏休みに ぜひ 行きたいです。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m63",
+    "m64",
+    "m65"
+   ]
+  },
+  {
+   "chapter": 19,
+   "id": "c19",
+   "title": "~ ta koto ga arimasu",
+   "title_id": "Pengalaman & Perubahan",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "相撲を 見た ことが あります。"
+    },
+    {
+     "no": 2,
+     "text": "休みの 日は テニスを したり、散歩に 行ったり します。"
+    },
+    {
+     "no": 3,
+     "text": "これから だんだん 暑く なります。"
+    }
+   ],
+   "grammarIds": [
+    "g_takotogaaru",
+    "g_tari",
+    "g_narimasu"
+   ],
+   "kotoba": [
+    {
+     "w": "のぼります",
+     "k": "登ります",
+     "m": "mendaki",
+     "en": "climb"
+    },
+    {
+     "w": "とまります",
+     "k": "泊まります",
+     "m": "menginap",
+     "en": "stay at a hotel"
+    },
+    {
+     "w": "そうじします",
+     "k": "掃除します",
+     "m": "membersihkan",
+     "en": "clean"
+    },
+    {
+     "w": "せんたくします",
+     "k": "洗濯します",
+     "m": "mencuci (pakaian)",
+     "en": "wash clothes"
+    },
+    {
+     "w": "れんしゅうします",
+     "k": "練習します",
+     "m": "berlatih",
+     "en": "practice"
+    },
+    {
+     "w": "なります",
+     "k": null,
+     "m": "menjadi",
+     "en": "become"
+    },
+    {
+     "w": "ねむい",
+     "k": "眠い",
+     "m": "mengantuk",
+     "en": "sleepy"
+    },
+    {
+     "w": "つよい",
+     "k": "強い",
+     "m": "kuat",
+     "en": "strong"
+    },
+    {
+     "w": "よわい",
+     "k": "弱い",
+     "m": "lemah",
+     "en": "weak"
+    },
+    {
+     "w": "ちょうしがいい",
+     "k": "調子がいい",
+     "m": "kondisi baik",
+     "en": "be in good condition"
+    },
+    {
+     "w": "ちょうしがわるい",
+     "k": "調子が悪い",
+     "m": "kondisi buruk",
+     "en": "be in bad condition"
+    },
+    {
+     "w": "ちょうし",
+     "k": "調子",
+     "m": "kondisi",
+     "en": "condition"
+    },
+    {
+     "w": "ゴルフ",
+     "k": null,
+     "m": "golf",
+     "en": "golf"
+    },
+    {
+     "w": "すもう",
+     "k": "相撲",
+     "m": "sumo",
+     "en": "sumo wrestling"
+    },
+    {
+     "w": "パチンコ",
+     "k": null,
+     "m": "pachinko",
+     "en": "pinball game"
+    },
+    {
+     "w": "おちゃ",
+     "k": "お茶",
+     "m": "upacara minum teh",
+     "en": "tea ceremony"
+    },
+    {
+     "w": "ひ",
+     "k": "日",
+     "m": "hari, tanggal",
+     "en": "day, date"
+    },
+    {
+     "w": "いちど",
+     "k": "一度",
+     "m": "sekali",
+     "en": "once"
+    },
+    {
+     "w": "いちども",
+     "k": "一度も",
+     "m": "tidak pernah sekali pun",
+     "en": "not once, never"
+    },
+    {
+     "w": "だんだん",
+     "k": null,
+     "m": "perlahan-lahan",
+     "en": "gradually"
+    },
+    {
+     "w": "もうすぐ",
+     "k": null,
+     "m": "sebentar lagi",
+     "en": "soon"
+    },
+    {
+     "w": "おかげさまで",
+     "k": null,
+     "m": "terima kasih (atas bantuan)",
+     "en": "Thank you (gratitude)"
+    },
+    {
+     "w": "かんぱい",
+     "k": "乾杯",
+     "m": "bersulang",
+     "en": "Cheers!"
+    },
+    {
+     "w": "じつは",
+     "k": "実は",
+     "m": "sebenarnya",
+     "en": "actually, to tell the truth"
+    },
+    {
+     "w": "ダイエット",
+     "k": null,
+     "m": "diet",
+     "en": "diet"
+    },
+    {
+     "w": "なんかいも",
+     "k": "何回も",
+     "m": "berkali-kali",
+     "en": "many times"
+    },
+    {
+     "w": "しかし",
+     "k": null,
+     "m": "namun",
+     "en": "but, however"
+    },
+    {
+     "w": "むりな",
+     "k": "無理な",
+     "m": "berlebihan, mustahil",
+     "en": "excessive, impossible"
+    },
+    {
+     "w": "からだにいい",
+     "k": "体にいい",
+     "m": "baik untuk kesehatan",
+     "en": "good for one's health"
+    },
+    {
+     "w": "ケーキ",
+     "k": null,
+     "m": "kue",
+     "en": "cake"
+    },
+    {
+     "w": "かつしかほくさい",
+     "k": "葛飾北斎",
+     "m": "Katsushika Hokusai (pelukis)",
+     "en": "Edo period woodblock artist"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "北海道へ 行った ことが ありますか。……はい、一度 あります。2年まえに、友達と 行きました。"
+    },
+    {
+     "no": 2,
+     "text": "馬に 乗った ことが ありますか。……いいえ、一度も ありません。ぜひ 乗りたいです。"
+    },
+    {
+     "no": 3,
+     "text": "冬休みは 何を しましたか。……京都の お寺や 神社を 見たり、友達と パーティーを したり しました。"
+    },
+    {
+     "no": 4,
+     "text": "日本で 何を したいですか。……旅行したり、お茶を 習ったり したいです。"
+    },
+    {
+     "no": 5,
+     "text": "体の 調子は どうですか。……おかげさまで よく なりました。"
+    },
+    {
+     "no": 6,
+     "text": "日本語が 上手に なりましたね。……ありがとう ございます。でも、まだまだです。"
+    },
+    {
+     "no": 7,
+     "text": "テレーザちゃんは 何に なりたいですか。……医者に なりたいです。"
+    }
+   ],
+   "conversation": {
+    "title": "ダイエットは あしたから します",
+    "cd": 66,
+    "lines": [
+     {
+      "speaker": "皆",
+      "text": "乾杯。"
+     },
+     {
+      "speaker": "松本良子",
+      "text": "マリアさん、あまり 食べませんね。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "ええ。きのうから ダイエットを して います。"
+     },
+     {
+      "speaker": "松本良子",
+      "text": "そうですか。わたしも ダイエットを した ことが あります。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "どんな ダイエットですか。"
+     },
+     {
+      "speaker": "松本良子",
+      "text": "毎日 りんごだけ 食べたり、水を たくさん 飲んだり しました。でも、無理な ダイエットは 体に よくないですね。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "そうですね。"
+     },
+     {
+      "speaker": "松本良子",
+      "text": "マリアさん、この アイスクリーム、おいしいですよ。"
+     },
+     {
+      "speaker": "マリア",
+      "text": "そうですか。……。ダイエットは また あしたから します。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m66",
+    "m67",
+    "m68"
+   ]
+  },
+  {
+   "chapter": 20,
+   "id": "c20",
+   "title": "Futsuu-kei (Plain Form)",
+   "title_id": "Bentuk Kasual (Plain Form)",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "サントスさんは パーティーに 来なかった。"
+    },
+    {
+     "no": 2,
+     "text": "東京は 人が 多い。"
+    },
+    {
+     "no": 3,
+     "text": "沖縄の 海は きれいだった。"
+    },
+    {
+     "no": 4,
+     "text": "きょうは 僕の 誕生日だ。"
+    }
+   ],
+   "grammarIds": [],
+   "kotoba": [
+    {
+     "w": "いります",
+     "k": "要ります",
+     "m": "membutuhkan",
+     "en": "need, require"
+    },
+    {
+     "w": "しらべます",
+     "k": "調べます",
+     "m": "memeriksa, meneliti",
+     "en": "check, investigate"
+    },
+    {
+     "w": "なおします",
+     "k": "直します",
+     "m": "memperbaiki",
+     "en": "repair, correct"
+    },
+    {
+     "w": "しゅうりします",
+     "k": "修理します",
+     "m": "mereparasi",
+     "en": "repair"
+    },
+    {
+     "w": "でんわします",
+     "k": "電話します",
+     "m": "menelepon",
+     "en": "phone"
+    },
+    {
+     "w": "ぼく",
+     "k": "僕",
+     "m": "aku (maskulin, kasual)",
+     "en": "I (informal, men)"
+    },
+    {
+     "w": "きみ",
+     "k": "君",
+     "m": "kamu (kasual, maskulin)",
+     "en": "you (informal, men)"
+    },
+    {
+     "w": "〜くん",
+     "k": "〜君",
+     "m": "〜 (sapaan anak laki-laki)",
+     "en": "Mr. (informal)"
+    },
+    {
+     "w": "うん",
+     "k": null,
+     "m": "ya (kasual)",
+     "en": "yes (informal)"
+    },
+    {
+     "w": "ううん",
+     "k": null,
+     "m": "tidak (kasual)",
+     "en": "no (informal)"
+    },
+    {
+     "w": "サラリーマン",
+     "k": null,
+     "m": "pegawai kantoran",
+     "en": "salaried worker"
+    },
+    {
+     "w": "ことば",
+     "k": null,
+     "m": "kata, bahasa",
+     "en": "word, language"
+    },
+    {
+     "w": "ぶっか",
+     "k": "物価",
+     "m": "harga barang",
+     "en": "commodity prices"
+    },
+    {
+     "w": "きもの",
+     "k": "着物",
+     "m": "kimono",
+     "en": "kimono"
+    },
+    {
+     "w": "ビザ",
+     "k": null,
+     "m": "visa",
+     "en": "visa"
+    },
+    {
+     "w": "はじめ",
+     "k": "初め",
+     "m": "awal",
+     "en": "the beginning"
+    },
+    {
+     "w": "おわり",
+     "k": "終わり",
+     "m": "akhir",
+     "en": "the end"
+    },
+    {
+     "w": "こっち",
+     "k": null,
+     "m": "sini (kasual)",
+     "en": "this way (informal)"
+    },
+    {
+     "w": "そっち",
+     "k": null,
+     "m": "situ (kasual)",
+     "en": "that way (informal)"
+    },
+    {
+     "w": "あっち",
+     "k": null,
+     "m": "sana (kasual)",
+     "en": "over there (informal)"
+    },
+    {
+     "w": "どっち",
+     "k": null,
+     "m": "mana (kasual)",
+     "en": "which one (informal)"
+    },
+    {
+     "w": "このあいだ",
+     "k": "この間",
+     "m": "beberapa waktu lalu",
+     "en": "the other day"
+    },
+    {
+     "w": "みんなで",
+     "k": null,
+     "m": "bersama semua",
+     "en": "all together"
+    },
+    {
+     "w": "〜けど",
+     "k": null,
+     "m": "〜 tetapi (kasual)",
+     "en": "~, but (informal)"
+    },
+    {
+     "w": "くにへかえるの",
+     "k": "国へ帰るの",
+     "m": "mau pulang ke negara asal?",
+     "en": "Are you going back to your country?"
+    },
+    {
+     "w": "どうするの",
+     "k": null,
+     "m": "mau bagaimana?",
+     "en": "What will you do?"
+    },
+    {
+     "w": "どうしようかな",
+     "k": null,
+     "m": "bagaimana ya",
+     "en": "What shall I do?"
+    },
+    {
+     "w": "よかったら",
+     "k": null,
+     "m": "kalau mau",
+     "en": "if you like"
+    },
+    {
+     "w": "いろいろ",
+     "k": null,
+     "m": "bermacam-macam",
+     "en": "various"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "アイスクリーム［を］食べる？……うん、食べる。"
+    },
+    {
+     "no": 2,
+     "text": "そこに はさみ［が］ある？……ううん、ない。"
+    },
+    {
+     "no": 3,
+     "text": "きのう 木村さんに 会った？……ううん、会わなかった。"
+    },
+    {
+     "no": 4,
+     "text": "その カレー［は］おいしい？……うん、辛いけど、おいしい。"
+    },
+    {
+     "no": 5,
+     "text": "あした みんなで 京都［へ］行かない？……うん、いいね。"
+    },
+    {
+     "no": 6,
+     "text": "何［を］食べたい？……今 おなか［が］いっぱいだから、何も 食べたくない。"
+    },
+    {
+     "no": 7,
+     "text": "今 暇？……うん、暇。何？／ちょっと 手伝って。"
+    },
+    {
+     "no": 8,
+     "text": "辞書［を］持って［い］る？……ううん、持って［い］ない。"
+    }
+   ],
+   "conversation": {
+    "title": "いっしょに 行かない？",
+    "cd": 69,
+    "lines": [
+     {
+      "speaker": "小林",
+      "text": "夏休みは 国へ 帰る？"
+     },
+     {
+      "speaker": "タワポン",
+      "text": "ううん。帰りたいけど、……。"
+     },
+     {
+      "speaker": "小林",
+      "text": "そう。タワポン君、富士山に 登った こと ある？"
+     },
+     {
+      "speaker": "タワポン",
+      "text": "ううん、ない。"
+     },
+     {
+      "speaker": "小林",
+      "text": "じゃ、よかったら、いっしょに 行かない？"
+     },
+     {
+      "speaker": "タワポン",
+      "text": "うん。いつごろ？"
+     },
+     {
+      "speaker": "小林",
+      "text": "8月の 初めごろは どう？"
+     },
+     {
+      "speaker": "タワポン",
+      "text": "いいよ。"
+     },
+     {
+      "speaker": "小林",
+      "text": "じゃ、いろいろ 調べて、また 電話するよ。"
+     },
+     {
+      "speaker": "タワポン",
+      "text": "ありがとう。待ってるよ。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m69",
+    "m70",
+    "m71"
+   ]
+  },
+  {
+   "chapter": 21,
+   "id": "c21",
+   "title": "~ to omoimasu",
+   "title_id": "Pendapat & Dugaan",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "わたしは あした 雨が 降ると 思います。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは 父に 留学したいと 言いました。"
+    },
+    {
+     "no": 3,
+     "text": "疲れたでしょう？"
+    }
+   ],
+   "grammarIds": [
+    "g_tsumori"
+   ],
+   "kotoba": [
+    {
+     "w": "おもいます",
+     "k": "思います",
+     "m": "berpikir, merasa",
+     "en": "think"
+    },
+    {
+     "w": "いいます",
+     "k": "言います",
+     "m": "berkata",
+     "en": "say"
+    },
+    {
+     "w": "たります",
+     "k": "足ります",
+     "m": "cukup",
+     "en": "be enough, be sufficient"
+    },
+    {
+     "w": "かちます",
+     "k": "勝ちます",
+     "m": "menang",
+     "en": "win"
+    },
+    {
+     "w": "まけます",
+     "k": "負けます",
+     "m": "kalah",
+     "en": "lose, be beaten"
+    },
+    {
+     "w": "あります",
+     "k": null,
+     "m": "diadakan (acara)",
+     "en": "be held, take place"
+    },
+    {
+     "w": "やくにたちます",
+     "k": "役に立ちます",
+     "m": "berguna",
+     "en": "be useful"
+    },
+    {
+     "w": "むだな",
+     "k": null,
+     "m": "sia-sia",
+     "en": "wasteful"
+    },
+    {
+     "w": "ふべんな",
+     "k": "不便な",
+     "m": "tidak praktis",
+     "en": "inconvenient"
+    },
+    {
+     "w": "おなじ",
+     "k": "同じ",
+     "m": "sama",
+     "en": "the same"
+    },
+    {
+     "w": "すごい",
+     "k": null,
+     "m": "hebat, luar biasa",
+     "en": "awful, great"
+    },
+    {
+     "w": "しゅしょう",
+     "k": "首相",
+     "m": "perdana menteri",
+     "en": "prime minister"
+    },
+    {
+     "w": "だいとうりょう",
+     "k": "大統領",
+     "m": "presiden",
+     "en": "president"
+    },
+    {
+     "w": "せいじ",
+     "k": "政治",
+     "m": "politik",
+     "en": "politics"
+    },
+    {
+     "w": "ニュース",
+     "k": null,
+     "m": "berita",
+     "en": "news"
+    },
+    {
+     "w": "スピーチ",
+     "k": null,
+     "m": "pidato",
+     "en": "speech"
+    },
+    {
+     "w": "しあい",
+     "k": "試合",
+     "m": "pertandingan",
+     "en": "game, match"
+    },
+    {
+     "w": "アルバイト",
+     "k": null,
+     "m": "kerja sambilan",
+     "en": "side job"
+    },
+    {
+     "w": "いけん",
+     "k": "意見",
+     "m": "pendapat",
+     "en": "opinion"
+    },
+    {
+     "w": "おはなし",
+     "k": "お話",
+     "m": "cerita, pembicaraan",
+     "en": "talk, story"
+    },
+    {
+     "w": "ユーモア",
+     "k": null,
+     "m": "humor",
+     "en": "humor"
+    },
+    {
+     "w": "むだ",
+     "k": null,
+     "m": "pemborosan",
+     "en": "waste"
+    },
+    {
+     "w": "デザイン",
+     "k": null,
+     "m": "desain",
+     "en": "design"
+    },
+    {
+     "w": "こうつう",
+     "k": "交通",
+     "m": "transportasi, lalu lintas",
+     "en": "transportation, traffic"
+    },
+    {
+     "w": "ラッシュ",
+     "k": null,
+     "m": "jam sibuk",
+     "en": "rush hour"
+    },
+    {
+     "w": "さいきん",
+     "k": "最近",
+     "m": "belakangan ini",
+     "en": "recently, these days"
+    },
+    {
+     "w": "たぶん",
+     "k": null,
+     "m": "mungkin",
+     "en": "probably, perhaps"
+    },
+    {
+     "w": "きっと",
+     "k": null,
+     "m": "pasti",
+     "en": "surely"
+    },
+    {
+     "w": "ほんとうに",
+     "k": null,
+     "m": "sungguh",
+     "en": "really"
+    },
+    {
+     "w": "そんなに",
+     "k": null,
+     "m": "tidak begitu (dengan negatif)",
+     "en": "not so much"
+    },
+    {
+     "w": "〜について",
+     "k": null,
+     "m": "tentang 〜",
+     "en": "about ~"
+    },
+    {
+     "w": "しかたがありません",
+     "k": null,
+     "m": "tidak ada pilihan lain",
+     "en": "It can't be helped."
+    },
+    {
+     "w": "しばらくですね",
+     "k": null,
+     "m": "lama tidak bertemu",
+     "en": "Long time no see."
+    },
+    {
+     "w": "〜でものみませんか",
+     "k": "〜でも飲みませんか",
+     "m": "mau minum 〜?",
+     "en": "How about drinking ~?"
+    },
+    {
+     "w": "みないと",
+     "k": "見ないと",
+     "m": "harus menontonnya",
+     "en": "I've got to watch it."
+    },
+    {
+     "w": "もちろん",
+     "k": null,
+     "m": "tentu saja",
+     "en": "of course"
+    },
+    {
+     "w": "カンガルー",
+     "k": null,
+     "m": "kanguru",
+     "en": "kangaroo"
+    },
+    {
+     "w": "キャプテンクック",
+     "k": null,
+     "m": "Captain James Cook",
+     "en": "Captain James Cook"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "ミラーさんは どこですか。……たぶん もう 帰ったと 思います。"
+    },
+    {
+     "no": 2,
+     "text": "ミラーさんは この ニュースを 知って いますか。……いいえ、知らないと 思います。"
+    },
+    {
+     "no": 3,
+     "text": "仕事と 家族と どちらが 大切ですか。……どちらも 大切だと 思います。"
+    },
+    {
+     "no": 4,
+     "text": "日本に ついて どう 思いますか。……物価が 高いと 思います。"
+    },
+    {
+     "no": 5,
+     "text": "食事の まえに、お祈りを しますか。……いいえ、しませんが、「いただきます」と 言います。"
+    },
+    {
+     "no": 6,
+     "text": "かぐや姫は「月へ 帰らなければ なりません」と 言いました。そして、月へ 帰りました。終わり。……終わり？ お母さん、わたしも 月へ 行きたい。"
+    },
+    {
+     "no": 7,
+     "text": "会議で 何か 意見を 言いましたか。……はい。むだな コピーが 多いと 言いました。"
+    },
+    {
+     "no": 8,
+     "text": "7月に 京都で お祭りが あるでしょう？……ええ、あります。"
+    }
+   ],
+   "conversation": {
+    "title": "わたしも そう 思います",
+    "cd": 72,
+    "lines": [
+     {
+      "speaker": "松本",
+      "text": "あ、サントスさん、久しぶりですね。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "あ、松本さん、お元気ですか。"
+     },
+     {
+      "speaker": "松本",
+      "text": "ええ。ちょっと ビールでも 飲みませんか。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "いいですね。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "今晩 10時から 日本と ブラジルの サッカーの 試合が ありますね。"
+     },
+     {
+      "speaker": "松本",
+      "text": "ああ、そうですね。サントスさんは どちらが 勝つと 思いますか。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "もちろん ブラジルですよ。"
+     },
+     {
+      "speaker": "松本",
+      "text": "そうですね。でも、最近 日本も 強く なりましたよ。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "ええ、わたしも そう 思いますが、……。あ、もう 帰らないと……。"
+     },
+     {
+      "speaker": "松本",
+      "text": "ええ、帰りましょう。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m72",
+    "m73",
+    "m74"
+   ]
+  },
+  {
+   "chapter": 22,
+   "id": "c22",
+   "title": "Kata benda + klausa (relative)",
+   "title_id": "Menerangkan Kata Benda",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "これは ミラーさんが 作った ケーキです。"
+    },
+    {
+     "no": 2,
+     "text": "あそこに いる 人は ミラーさんです。"
+    },
+    {
+     "no": 3,
+     "text": "きのう 習った ことは 忘れました。"
+    },
+    {
+     "no": 4,
+     "text": "買い物に 行く 時間が ありません。"
+    }
+   ],
+   "grammarIds": [],
+   "kotoba": [
+    {
+     "w": "きます",
+     "k": "着ます",
+     "m": "memakai (kemeja)",
+     "en": "put on a shirt"
+    },
+    {
+     "w": "はきます",
+     "k": null,
+     "m": "memakai (sepatu/celana)",
+     "en": "put on shoes, trousers"
+    },
+    {
+     "w": "かぶります",
+     "k": null,
+     "m": "memakai (topi)",
+     "en": "put on a hat"
+    },
+    {
+     "w": "かけます",
+     "k": null,
+     "m": "memakai (kacamata)",
+     "en": "put on glasses"
+    },
+    {
+     "w": "うまれます",
+     "k": "生まれます",
+     "m": "lahir",
+     "en": "be born"
+    },
+    {
+     "w": "コート",
+     "k": null,
+     "m": "mantel",
+     "en": "coat"
+    },
+    {
+     "w": "スーツ",
+     "k": null,
+     "m": "setelan jas",
+     "en": "suit"
+    },
+    {
+     "w": "セーター",
+     "k": null,
+     "m": "sweater",
+     "en": "sweater"
+    },
+    {
+     "w": "ぼうし",
+     "k": "帽子",
+     "m": "topi",
+     "en": "hat, cap"
+    },
+    {
+     "w": "めがね",
+     "k": "眼鏡",
+     "m": "kacamata",
+     "en": "glasses"
+    },
+    {
+     "w": "よく",
+     "k": null,
+     "m": "sering",
+     "en": "often"
+    },
+    {
+     "w": "おめでとうございます",
+     "k": null,
+     "m": "selamat",
+     "en": "Congratulations."
+    },
+    {
+     "w": "こちら",
+     "k": null,
+     "m": "ini (sopan)",
+     "en": "this (polite)"
+    },
+    {
+     "w": "やちん",
+     "k": "家賃",
+     "m": "sewa rumah",
+     "en": "house rent"
+    },
+    {
+     "w": "うーん",
+     "k": null,
+     "m": "hmm (berpikir)",
+     "en": "Let me see."
+    },
+    {
+     "w": "ダイニングキッチン",
+     "k": null,
+     "m": "dapur sekaligus ruang makan",
+     "en": "kitchen with dining area"
+    },
+    {
+     "w": "わしつ",
+     "k": "和室",
+     "m": "kamar gaya Jepang",
+     "en": "Japanese-style room"
+    },
+    {
+     "w": "おしいれ",
+     "k": "押し入れ",
+     "m": "lemari gaya Jepang",
+     "en": "Japanese-style closet"
+    },
+    {
+     "w": "ふとん",
+     "k": "布団",
+     "m": "kasur futon",
+     "en": "Japanese mattress and quilt"
+    },
+    {
+     "w": "アパート",
+     "k": null,
+     "m": "apartemen",
+     "en": "apartment"
+    },
+    {
+     "w": "パリ",
+     "k": null,
+     "m": "Paris",
+     "en": "Paris"
+    },
+    {
+     "w": "ばんりのちょうじょう",
+     "k": "万里の長城",
+     "m": "Tembok Besar Tiongkok",
+     "en": "the Great Wall of China"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "これは 万里の長城で 撮った 写真です。……そうですか。すごいですね。"
+    },
+    {
+     "no": 2,
+     "text": "カリナさんが かいた 絵は どれですか。……あれです。あの 海の 絵です。"
+    },
+    {
+     "no": 3,
+     "text": "あの 着物を 着て いる 人は だれですか。……木村さんです。"
+    },
+    {
+     "no": 4,
+     "text": "山田さん、奥さんに 初めて 会った 所は どこですか。……大阪城です。"
+    },
+    {
+     "no": 5,
+     "text": "木村さんと 行った コンサートは どうでしたか。……とても よかったです。"
+    },
+    {
+     "no": 6,
+     "text": "どう しましたか。……きのう 買った 傘を なくしました。"
+    },
+    {
+     "no": 7,
+     "text": "どんな うちが 欲しいですか。……広い 庭が ある うちが 欲しいです。"
+    },
+    {
+     "no": 8,
+     "text": "日曜日 サッカーを 見に 行きませんか。……すみません。日曜日は ちょっと 友達に 会う 約束が あります。"
+    }
+   ],
+   "conversation": {
+    "title": "どんな 部屋を お探しですか",
+    "cd": 75,
+    "lines": [
+     {
+      "speaker": "不動産屋",
+      "text": "どんな 部屋を お探しですか。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "そうですね。家賃は 8万円ぐらいで、駅から 遠くない 所が いいです。"
+     },
+     {
+      "speaker": "不動産屋",
+      "text": "では、こちらは いかがですか。駅から 10分で、家賃は 83,000円です。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "ダイニングキッチンと 和室ですね。すみません。ここは 何ですか。"
+     },
+     {
+      "speaker": "不動産屋",
+      "text": "押し入れです。布団を 入れる 所ですよ。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "そうですか。この 部屋、きょう 見る ことが できますか。"
+     },
+     {
+      "speaker": "不動産屋",
+      "text": "ええ。今から 行きましょうか。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "ええ、お願いします。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m75",
+    "m76",
+    "m77"
+   ]
+  },
+  {
+   "chapter": 23,
+   "id": "c23",
+   "title": "~ toki / ~ to",
+   "title_id": "Waktu & Sebab-Akibat",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "図書館で 本を 借りる とき、カードが 要ります。"
+    },
+    {
+     "no": 2,
+     "text": "この ボタンを 押すと、お釣りが 出ます。"
+    }
+   ],
+   "grammarIds": [
+    "g_toki_when"
+   ],
+   "kotoba": [
+    {
+     "w": "ききます",
+     "k": "聞きます",
+     "m": "bertanya (kepada guru)",
+     "en": "ask (the teacher)"
+    },
+    {
+     "w": "まわします",
+     "k": "回します",
+     "m": "memutar",
+     "en": "turn"
+    },
+    {
+     "w": "ひきます",
+     "k": "引きます",
+     "m": "menarik",
+     "en": "pull"
+    },
+    {
+     "w": "かえます",
+     "k": "変えます",
+     "m": "mengubah",
+     "en": "change"
+    },
+    {
+     "w": "さわります",
+     "k": "触ります",
+     "m": "menyentuh",
+     "en": "touch"
+    },
+    {
+     "w": "でます",
+     "k": "出ます",
+     "m": "keluar (kembalian)",
+     "en": "come out"
+    },
+    {
+     "w": "うごきます",
+     "k": "動きます",
+     "m": "bergerak, berjalan (jam)",
+     "en": "move, work"
+    },
+    {
+     "w": "あるきます",
+     "k": "歩きます",
+     "m": "berjalan",
+     "en": "walk"
+    },
+    {
+     "w": "わたります",
+     "k": "渡ります",
+     "m": "menyeberang",
+     "en": "cross"
+    },
+    {
+     "w": "きをつけます",
+     "k": "気をつけます",
+     "m": "berhati-hati",
+     "en": "pay attention, take care"
+    },
+    {
+     "w": "ひっこしします",
+     "k": "引っ越しします",
+     "m": "pindah rumah",
+     "en": "move house"
+    },
+    {
+     "w": "でんきや",
+     "k": "電気屋",
+     "m": "toko listrik",
+     "en": "electrician"
+    },
+    {
+     "w": "〜や",
+     "k": "〜屋",
+     "m": "orang/toko 〜",
+     "en": "person of ~ shop"
+    },
+    {
+     "w": "サイズ",
+     "k": null,
+     "m": "ukuran",
+     "en": "size"
+    },
+    {
+     "w": "おと",
+     "k": "音",
+     "m": "bunyi",
+     "en": "sound"
+    },
+    {
+     "w": "きかい",
+     "k": "機械",
+     "m": "mesin",
+     "en": "machine"
+    },
+    {
+     "w": "つまみ",
+     "k": null,
+     "m": "tombol putar",
+     "en": "knob"
+    },
+    {
+     "w": "こしょう",
+     "k": "故障",
+     "m": "kerusakan",
+     "en": "breakdown"
+    },
+    {
+     "w": "みち",
+     "k": "道",
+     "m": "jalan",
+     "en": "road, way"
+    },
+    {
+     "w": "こうさてん",
+     "k": "交差点",
+     "m": "persimpangan",
+     "en": "crossroad"
+    },
+    {
+     "w": "しんごう",
+     "k": "信号",
+     "m": "lampu lalu lintas",
+     "en": "traffic light"
+    },
+    {
+     "w": "かど",
+     "k": "角",
+     "m": "sudut",
+     "en": "corner"
+    },
+    {
+     "w": "はし",
+     "k": "橋",
+     "m": "jembatan",
+     "en": "bridge"
+    },
+    {
+     "w": "ちゅうしゃじょう",
+     "k": "駐車場",
+     "m": "tempat parkir",
+     "en": "parking lot"
+    },
+    {
+     "w": "ひとつめ",
+     "k": "一つ目",
+     "m": "yang pertama",
+     "en": "the -th (order)"
+    },
+    {
+     "w": "おしょうがつ",
+     "k": "お正月",
+     "m": "tahun baru",
+     "en": "New Year's Day"
+    },
+    {
+     "w": "ごちそうさまでした",
+     "k": null,
+     "m": "terima kasih atas makanannya",
+     "en": "That was delicious."
+    },
+    {
+     "w": "たてもの",
+     "k": "建物",
+     "m": "bangunan",
+     "en": "building"
+    },
+    {
+     "w": "がいこくじんとうろくしょう",
+     "k": "外国人登録証",
+     "m": "kartu izin tinggal asing",
+     "en": "alien registration card"
+    },
+    {
+     "w": "しょうとくたいし",
+     "k": "聖徳太子",
+     "m": "Pangeran Shotoku",
+     "en": "Prince Shotoku"
+    },
+    {
+     "w": "ほうりゅうじ",
+     "k": "法隆寺",
+     "m": "Kuil Horyuji",
+     "en": "Horyuji Temple"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "よく テレビを 見ますか。……そうですね。野球の 試合が ある とき、見ます。"
+    },
+    {
+     "no": 2,
+     "text": "冷蔵庫に 何も ない とき、どう しますか。……近くの レストランへ 食べに 行きます。"
+    },
+    {
+     "no": 3,
+     "text": "会議室を 出る とき、エアコンを 消しましたか。……はい、消しました。"
+    },
+    {
+     "no": 4,
+     "text": "サントスさんは どこで 服や 靴を 買いますか。……国へ 帰った とき、買います。日本のは 小さいですから。"
+    },
+    {
+     "no": 5,
+     "text": "それは 何ですか。……「元気茶」です。体の 調子が 悪い とき、飲みます。"
+    },
+    {
+     "no": 6,
+     "text": "暇な とき、うちへ 遊びに 来ませんか。……ええ、ありがとう ございます。"
+    },
+    {
+     "no": 7,
+     "text": "学生の とき、アルバイトを しましたか。……ええ、時々 しました。"
+    },
+    {
+     "no": 8,
+     "text": "お湯が 出ません。……そこを 押すと、出ますよ。"
+    },
+    {
+     "no": 9,
+     "text": "すみません。市役所は どこですか。……この 道を まっすぐ 行くと、左に あります。古い 建物です。"
+    }
+   ],
+   "conversation": {
+    "title": "どうやって 行きますか",
+    "cd": 78,
+    "lines": [
+     {
+      "speaker": "図書館の人",
+      "text": "はい、みどり図書館です。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "あのう、そちらまで どうやって 行きますか。"
+     },
+     {
+      "speaker": "図書館の人",
+      "text": "本田駅から 12番の バスに 乗って、図書館前で 降りて ください。3つ目です。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "3つ目ですね。"
+     },
+     {
+      "speaker": "図書館の人",
+      "text": "ええ。降りると、前に 公園が あります。図書館は 公園の 中の 白い 建物です。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "わかりました。それから 本を 借りる とき、何か 要りますか。"
+     },
+     {
+      "speaker": "図書館の人",
+      "text": "お名前と ご住所が わかる 物を 持って 来て ください。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "はい。どうも ありがとう ございました。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m78",
+    "m79",
+    "m80",
+    "m81"
+   ]
+  },
+  {
+   "chapter": 24,
+   "id": "c24",
+   "title": "~ te agemasu / te moraimasu",
+   "title_id": "Memberi & Menerima Jasa",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "佐藤さんは わたしに チョコレートを くれました。"
+    },
+    {
+     "no": 2,
+     "text": "わたしは 山田さんに レポートを 直して もらいました。"
+    },
+    {
+     "no": 3,
+     "text": "母は わたしに セーターを 送って くれました。"
+    },
+    {
+     "no": 4,
+     "text": "わたしは 木村さんに 本を 貸して あげました。"
+    }
+   ],
+   "grammarIds": [
+    "g_tearimasu"
+   ],
+   "kotoba": [
+    {
+     "w": "くれます",
+     "k": null,
+     "m": "memberi (kepada saya)",
+     "en": "give (me)"
+    },
+    {
+     "w": "つれていきます",
+     "k": null,
+     "m": "membawa (orang) pergi",
+     "en": "take someone"
+    },
+    {
+     "w": "つれてきます",
+     "k": null,
+     "m": "membawa (orang) datang",
+     "en": "bring someone"
+    },
+    {
+     "w": "おくります",
+     "k": "送ります",
+     "m": "mengantar",
+     "en": "escort, go with"
+    },
+    {
+     "w": "しょうかいします",
+     "k": "紹介します",
+     "m": "memperkenalkan",
+     "en": "introduce"
+    },
+    {
+     "w": "あんないします",
+     "k": "案内します",
+     "m": "memandu, menunjukkan jalan",
+     "en": "show around"
+    },
+    {
+     "w": "せつめいします",
+     "k": "説明します",
+     "m": "menjelaskan",
+     "en": "explain"
+    },
+    {
+     "w": "いれます",
+     "k": null,
+     "m": "membuat (kopi)",
+     "en": "make coffee"
+    },
+    {
+     "w": "おじいさん",
+     "k": null,
+     "m": "kakek",
+     "en": "grandfather, old man"
+    },
+    {
+     "w": "おばあさん",
+     "k": null,
+     "m": "nenek",
+     "en": "grandmother, old woman"
+    },
+    {
+     "w": "じゅんび",
+     "k": "準備",
+     "m": "persiapan",
+     "en": "preparation"
+    },
+    {
+     "w": "いみ",
+     "k": "意味",
+     "m": "arti",
+     "en": "meaning"
+    },
+    {
+     "w": "おかし",
+     "k": "お菓子",
+     "m": "kue, camilan",
+     "en": "sweets, snacks"
+    },
+    {
+     "w": "ぜんぶ",
+     "k": "全部",
+     "m": "semua",
+     "en": "all"
+    },
+    {
+     "w": "じぶんで",
+     "k": "自分で",
+     "m": "sendiri",
+     "en": "by oneself"
+    },
+    {
+     "w": "ほかに",
+     "k": null,
+     "m": "selain itu",
+     "en": "besides"
+    },
+    {
+     "w": "ワゴンしゃ",
+     "k": "ワゴン車",
+     "m": "mobil station wagon",
+     "en": "station wagon"
+    },
+    {
+     "w": "おべんとう",
+     "k": "お弁当",
+     "m": "bekal makanan",
+     "en": "box lunch"
+    },
+    {
+     "w": "ははのひ",
+     "k": "母の日",
+     "m": "Hari Ibu",
+     "en": "Mother's Day"
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "太郎君は おばあちゃんが 好きですか。……はい、好きです。おばあちゃんは いつも お菓子を くれます。"
+    },
+    {
+     "no": 2,
+     "text": "おいしい ワインですね。……ええ、佐藤さんが くれました。フランスの ワインです。"
+    },
+    {
+     "no": 3,
+     "text": "ミラーさん、きのうの パーティーの 料理は 全部 自分で 作りましたか。……いいえ、ワンさんに 手伝って もらいました。"
+    },
+    {
+     "no": 4,
+     "text": "電車で 行きましたか。……いいえ。山田さんが 車で 送って くれました。"
+    },
+    {
+     "no": 5,
+     "text": "太郎君は 母の 日に お母さんに 何を して あげますか。……ピアノを 弾いて あげます。"
+    }
+   ],
+   "conversation": {
+    "title": "手伝いに 行きましょうか",
+    "cd": 82,
+    "lines": [
+     {
+      "speaker": "カリナ",
+      "text": "ワンさん、日曜日 引っ越しですね。手伝いに 行きましょうか。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "ありがとう ございます。じゃ、すみませんが、9時ごろ お願いします。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "ほかに だれが 手伝いに 行きますか。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "山田さんと ミラーさんが 来て くれます。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "車は？"
+     },
+     {
+      "speaker": "ワン",
+      "text": "山田さんに 貸して もらいます。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "昼ごはんは どう しますか。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "えーと……。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "わたしが お弁当を 持って 行きましょうか。"
+     },
+     {
+      "speaker": "ワン",
+      "text": "すみません。お願いします。"
+     },
+     {
+      "speaker": "カリナ",
+      "text": "じゃ、日曜日に。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m82",
+    "m83",
+    "m84"
+   ]
+  },
+  {
+   "chapter": 25,
+   "id": "c25",
+   "title": "~ tara / ~ te mo",
+   "title_id": "Pengandaian (tara / te mo)",
+   "bunpou": [
+    {
+     "no": 1,
+     "text": "雨が 降ったら、出かけません。"
+    },
+    {
+     "no": 2,
+     "text": "雨が 降っても、出かけます。"
+    }
+   ],
+   "grammarIds": [],
+   "kotoba": [
+    {
+     "w": "かんがえます",
+     "k": "考えます",
+     "m": "memikirkan",
+     "en": "think, consider"
+    },
+    {
+     "w": "つきます",
+     "k": "着きます",
+     "m": "tiba (di stasiun)",
+     "en": "arrive"
+    },
+    {
+     "w": "りゅうがくします",
+     "k": "留学します",
+     "m": "belajar di luar negeri",
+     "en": "study abroad"
+    },
+    {
+     "w": "とります",
+     "k": "取ります",
+     "m": "bertambah (umur)",
+     "en": "grow old"
+    },
+    {
+     "w": "いなか",
+     "k": "田舎",
+     "m": "kampung halaman, desa",
+     "en": "countryside, hometown"
+    },
+    {
+     "w": "たいしかん",
+     "k": "大使館",
+     "m": "kedutaan",
+     "en": "embassy"
+    },
+    {
+     "w": "グループ",
+     "k": null,
+     "m": "kelompok",
+     "en": "group"
+    },
+    {
+     "w": "チャンス",
+     "k": null,
+     "m": "kesempatan",
+     "en": "chance"
+    },
+    {
+     "w": "おく",
+     "k": "億",
+     "m": "seratus juta",
+     "en": "hundred million"
+    },
+    {
+     "w": "もし〜たら",
+     "k": null,
+     "m": "jika 〜",
+     "en": "if ~"
+    },
+    {
+     "w": "いくら〜ても",
+     "k": null,
+     "m": "walaupun 〜",
+     "en": "however ~, even if ~"
+    },
+    {
+     "w": "てんきん",
+     "k": "転勤",
+     "m": "mutasi kerja",
+     "en": "be transferred to another office"
+    },
+    {
+     "w": "こと",
+     "k": null,
+     "m": "hal, perkara",
+     "en": "thing, matter"
+    },
+    {
+     "w": "いっぱいのみましょう",
+     "k": "一杯飲みましょう",
+     "m": "mari minum bersama",
+     "en": "Let's have a drink together."
+    },
+    {
+     "w": "いろいろおせわになりました",
+     "k": "いろいろお世話になりました",
+     "m": "terima kasih atas semua bantuannya",
+     "en": "Thank you for everything."
+    },
+    {
+     "w": "がんばります",
+     "k": "頑張ります",
+     "m": "akan berusaha",
+     "en": "do one's best"
+    },
+    {
+     "w": "どうぞおげんきで",
+     "k": "どうぞお元気で",
+     "m": "semoga sehat selalu",
+     "en": "Best of luck."
+    }
+   ],
+   "reibun": [
+    {
+     "no": 1,
+     "text": "もし 1億円 あったら、何を したいですか。……学校を 作りたいです。"
+    },
+    {
+     "no": 2,
+     "text": "電車や バスが 動かなかったら、どう しますか。……歩いて 帰ります。"
+    },
+    {
+     "no": 3,
+     "text": "あの 新しい 靴屋は いい 靴が たくさん ありますよ。……そうですか。安かったら、買いたいです。"
+    },
+    {
+     "no": 4,
+     "text": "あしたも 来なければ なりませんか。……無理だったら、来週 来て ください。"
+    },
+    {
+     "no": 5,
+     "text": "もう 子どもの 名前を 考えましたか。……ええ、男の 子だったら、「ひかる」です。女の 子だったら、「あや」です。"
+    },
+    {
+     "no": 6,
+     "text": "大学を 出たら、すぐ 働きますか。……いいえ、1年ぐらい いろいろな 国を 旅行したいです。"
+    },
+    {
+     "no": 7,
+     "text": "先生、この ことばの 意味が わかりません。……辞書を 見ましたか。／ええ。見ても、わかりません。"
+    },
+    {
+     "no": 8,
+     "text": "暑い とき、エアコンを つけますか。……いいえ、暑くても、つけません。体に よくないと 思います。"
+    }
+   ],
+   "conversation": {
+    "title": "いろいろ お世話に なりました",
+    "cd": 85,
+    "lines": [
+     {
+      "speaker": "木村",
+      "text": "転勤、おめでとう ございます。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "ありがとう ございます。"
+     },
+     {
+      "speaker": "木村",
+      "text": "ミラーさんが 東京へ 行ったら、寂しく なりますね。"
+     },
+     {
+      "speaker": "佐藤",
+      "text": "そうですね。"
+     },
+     {
+      "speaker": "木村",
+      "text": "東京へ 行っても、大阪の ことを 忘れないで くださいね。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "もちろん。皆さん、暇が あったら、ぜひ 東京へ 遊びに 来て ください。"
+     },
+     {
+      "speaker": "サントス",
+      "text": "ミラーさんも 大阪へ 来たら、電話を ください。いっしょに 飲みましょう。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "ええ、ぜひ。皆さん、ほんとうに いろいろ お世話に なりました。"
+     },
+     {
+      "speaker": "佐藤",
+      "text": "頑張って ください。お体に 気を つけて。"
+     },
+     {
+      "speaker": "ミラー",
+      "text": "はい。皆さんも どうぞ お元気で。"
+     }
+    ],
+    "audio": null
+   },
+   "video": {
+    "youtubeId": null,
+    "title": null
+   },
+   "mondaiIds": [
+    "m85",
+    "m86",
+    "m87"
+   ]
+  }
+ ]
+}
