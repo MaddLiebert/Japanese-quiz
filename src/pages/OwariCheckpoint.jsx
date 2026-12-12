@@ -14,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserStats } from '../features/progress/ProgressContext';
 import { useEra } from '../features/theme/EraContext';
+import { goBackOr } from "../features/profile/backNav";
 import {
   CYBERPUNK_CHECKPOINT_MIN_LEVEL,
   OWARI_PASS_TOTAL, OWARI_PASS_LKR, OWARI_PASS_LISTENING,
@@ -50,7 +51,7 @@ export function OwariCheckpoint() {
       <div className="relative z-10 mb-8">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
         >
           ← {id ? 'Kembali' : 'Back'}

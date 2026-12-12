@@ -19,6 +19,7 @@ import katakanaData from '../data/katakana.json';
 import kotobaData from '../data/kotoba.json';
 import kanjiData from '../data/kanji.json';
 import poemsData from '../data/poems.json';
+import { goBackOr } from "../features/profile/backNav";
 
 const TABS = [
   { key: 'hiragana', label: 'Hiragana', jp: 'ひらがな' },
@@ -137,7 +138,7 @@ export function Speaking() {
     <div className="relative max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-16 min-h-screen">
       <EraPaper />
       <button
-        onClick={() => navigate(-1)}
+        onClick={() => goBackOr(navigate, "/")}
         className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-6 group"
       >
         <span className="group-hover:-translate-x-1 transition-transform">←</span> {id ? 'Kembali' : 'Back'}

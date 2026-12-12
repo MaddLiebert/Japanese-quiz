@@ -19,6 +19,7 @@ import { PoemReader } from "../features/learn/PoemReader";
 import { EraPaper } from "../components/EraPaper";
 import { decorateKotobaItems } from "../features/quiz/kotobaReading";
 import kotobaKanjiData from "../data/kotobaKanji.json";
+import { goBackOr } from "../features/profile/backNav";
 
 export function Learn() {
   const navigate = useNavigate();
@@ -81,7 +82,7 @@ export function Learn() {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-16 min-h-screen">
         <EraPaper />
         <button 
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-6 group relative z-20"
         >
           <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === 'id' ? 'Kembali' : 'Back'}

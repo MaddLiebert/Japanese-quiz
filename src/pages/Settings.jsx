@@ -15,6 +15,7 @@ import { DevPanel } from "../features/dev/DevPanel"; // DEV-ONLY — hapus baris
 import { EraPaper } from "../components/EraPaper";
 import { SyncSettings } from "../features/sync/SyncSettings";
 import { BackupSettings } from "../features/backup/BackupSettings";
+import { goBackOr } from "../features/profile/backNav";
 
 export function Settings() {
   const { resetProgress, progress, setTutorialHidden, setPublicProfile, setPublicProfileFull } = useUserStats();
@@ -66,7 +67,7 @@ export function Settings() {
         {/* Header */}
         <header className="border-b-[4px] border-sumi p-6 sm:p-12 relative z-10">
           <button
-            onClick={() => navigate(-1)}
+            onClick={() => goBackOr(navigate, "/")}
             className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-8 group"
           >
             <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === 'id' ? 'Kembali' : 'Back'}

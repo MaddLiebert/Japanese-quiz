@@ -14,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserStats, useItemProgress, getGateRank } from '../features/progress/ProgressContext';
 import { countMasteredKanji, N5_TOTAL_MINUTES } from '../features/n5exam/n5exam';
+import { goBackOr } from "../features/profile/backNav";
 import {
   ANIME_CHECKPOINT_ROUTE, ANIME_CHECKPOINT_MIN_KANJI,
   ANIME_CHECKPOINT_PASS, ANIME_CHECKPOINT_PASS_LKR, ANIME_CHECKPOINT_PASS_LISTENING,
@@ -42,7 +43,7 @@ export function AnimeCheckpoint() {
       <div className="relative z-10 mb-8">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
         >
           ← {id ? 'Kembali' : 'Back'}
@@ -124,7 +125,7 @@ export function AnimeCheckpoint() {
           </button>
           <button
             type="button"
-            onClick={() => navigate('/anime-history')}
+            onClick={() => goBackOr(navigate, '/anime-history')}
             className="flex-1 border-[3px] border-sumi bg-kinari-light px-5 py-3 font-sans text-sm font-black uppercase tracking-widest text-sumi transition-colors hover:bg-kinari"
             style={{ borderRadius: 6, boxShadow: '5px 5px 0 0 rgba(20,20,18,0.9)' }}
           >

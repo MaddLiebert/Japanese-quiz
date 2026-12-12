@@ -16,6 +16,7 @@ import { useUserStats } from '../features/progress/ProgressContext';
 import { useEra } from '../features/theme/EraContext';
 import { CYBERPUNK_STOPS } from '../features/cinematic/cyberpunk/cyberpunkStops';
 import { isCyberpunkCheckpointUnlocked } from '../features/cinematic/cyberpunk/cyberpunkCheckpoint';
+import { goBackOr } from "../features/profile/backNav";
 
 // Titik → tujuan navigasi (fitur app).
 const ROUTE_BY_FEATURE = {
@@ -51,7 +52,7 @@ export function CyberpunkHistory() {
       <div className="relative z-10 mb-8">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
         >
           ← {id ? 'Kembali' : 'Back'}

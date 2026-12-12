@@ -8,6 +8,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { goBackOr } from "../features/profile/backNav";
 import {
   checkpointQuestions, gradeCheckpoint, EDO_CHECKPOINT_PASS,
 } from '../features/cinematic/edo/edoCheckpoint';
@@ -39,7 +40,7 @@ export function HakoneCheckpoint() {
       <div className="relative z-10 mb-8">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
         >
           ← {id ? 'Kembali' : 'Back'}
@@ -149,7 +150,7 @@ export function HakoneCheckpoint() {
               </button>
               <button
                 type="button"
-                onClick={() => navigate('/edo-history')}
+                onClick={() => goBackOr(navigate, '/edo-history')}
                 className="border-2 border-sumi bg-ai px-5 py-3 font-sans text-sm font-black uppercase tracking-widest text-kinari-light transition-colors hover:bg-ai/90"
                 style={{ borderRadius: 4 }}
               >

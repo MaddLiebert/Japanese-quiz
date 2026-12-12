@@ -16,6 +16,7 @@ import { useUserStats } from '../features/progress/ProgressContext';
 import { isEraUnlocked } from '../features/theme/eras';
 import { gateLevel } from '../features/progress/rank';
 import { useEffectLayer } from '../features/effects/EffectContext';
+import { goBackOr } from "../features/profile/backNav";
 import {
   QUIZ_MODES, QUIZ_MODE_LABEL, buildQuestions, checkAnswer, QUIZ_XP,
 } from '../features/anime/quiz';
@@ -104,7 +105,7 @@ export function AnimePractice() {
   if (!unlocked) {
     return (
       <div className="relative mx-auto max-w-3xl px-4 py-16">
-        <button type="button" onClick={() => navigate(-1)} className="mb-8 text-xs font-bold uppercase tracking-widest text-sumi/60 hover:text-sumi">
+        <button type="button" onClick={() => goBackOr(navigate, "/")} className="mb-8 text-xs font-bold uppercase tracking-widest text-sumi/60 hover:text-sumi">
           ← {id ? 'Kembali' : 'Back'}
         </button>
         <div style={CARD} className="p-8">
@@ -124,7 +125,7 @@ export function AnimePractice() {
     <div className="relative mx-auto max-w-3xl px-4 py-8 sm:py-12">
       {/* Header */}
       <div className="mb-6">
-        <button type="button" onClick={() => navigate('/anime-history')} className="mb-4 text-xs font-bold uppercase tracking-widest text-sumi/60 hover:text-sumi">
+        <button type="button" onClick={() => goBackOr(navigate, '/anime-history')} className="mb-4 text-xs font-bold uppercase tracking-widest text-sumi/60 hover:text-sumi">
           ← 多元の旅
         </button>
         <h1 className="font-display text-3xl font-black leading-tight text-sumi sm:text-4xl">

@@ -28,6 +28,7 @@ import { HinaResultSticker } from "../features/effects/HinaResultSticker";
 import { yujiBurnedIds, YUJI_FINISHER_XP_MULT } from "../features/effects/yujiFx";
 import { markYujiPicked } from "../features/effects/yujiHit";
 import { TOJI_SKIP_DELAY_MS } from "../features/effects/tojiFx";
+import { goBackOr } from "../features/profile/backNav";
 
 function QuizResult({ score, totalQuestions, wrongAnswers, onPlayAgain, onGoHome }) {
   const { language } = useLanguage();
@@ -960,7 +961,7 @@ export function Practice() {
           Dekoratif: aria-hidden. */}
       <EraPaper />
       <button
-        onClick={() => navigate(-1)}
+        onClick={() => goBackOr(navigate, "/")}
         className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-6 group relative z-20"
       >
         <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === 'id' ? 'Kembali' : 'Back'}

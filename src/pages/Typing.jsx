@@ -13,6 +13,7 @@ import katakanaData from '../data/katakana.json';
 import kotobaData from '../data/kotoba.json';
 import kanjiData from '../data/kanji.json';
 import { checkAnswer, buildTypingQuestion, promptTextSize, typingKind } from '../features/typing/typing';
+import { goBackOr } from "../features/profile/backNav";
 
 // ── Sumber soal: alfabet = kana+kotoba; jepang = +kanji (bacaan kana).
 const QUESTION_SOURCE = {
@@ -106,7 +107,7 @@ export function Typing() {
     setTimeout(() => inputRef.current?.focus(), 50);
   };
 
-  const exit = () => { if (!doneRef.current) navigate(-1); else navigate('/'); };
+  const exit = () => { if (!doneRef.current) goBackOr(navigate, "/"); else navigate('/'); };
   const play = () => item && playDramaticAudio(item.char);
 
   if (!started) {

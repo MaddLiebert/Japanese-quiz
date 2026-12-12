@@ -469,24 +469,6 @@ export function Home() {
                 </div>
               </motion.div>
 
-              {/* 戸籍 Koseki — buku hidup pemain (gate Meiji) */}
-              <motion.div onClick={() => navigate('/koseki')} whileHover={{ backgroundColor: "rgba(155, 74, 60, 0.05)" }} className={`p-6 sm:p-8 cursor-pointer flex items-center justify-between group transition-colors border-t-[4px] border-sumi relative overflow-hidden ${meijiUnlocked ? '' : 'opacity-60'}`}>
-                <div className="flex flex-col gap-2 relative z-10">
-                  <h4 className={`text-xl sm:text-2xl font-serif font-bold flex items-center gap-3 transition-colors ${meijiUnlocked ? 'text-sumi group-hover:text-renga' : 'text-sumi/60'}`}>
-                    {language === 'id' ? 'Buku Hidupmu' : 'Your Life Record'} 戸籍
-                    {!meijiUnlocked && <Glyph name="lock" className="text-xs" />}
-                  </h4>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-sumi/60 font-bold">
-                    {meijiUnlocked
-                      ? (language === 'id' ? 'Apa yang App Ingat Tentangmu' : 'What the App Remembers')
-                      : (language === 'id' ? 'Era Meiji · Lv 50' : 'Meiji Era · Lv 50')}
-                  </p>
-                </div>
-                <div className={`w-14 h-14 border-[3px] flex items-center justify-center transition-all flex-shrink-0 relative z-10 ${meijiUnlocked ? 'border-renga text-renga group-hover:bg-renga group-hover:text-kinari-light' : 'border-sumi/30 text-sumi/40'}`}>
-                  <span className="text-lg font-serif font-black select-none">籍</span>
-                </div>
-              </motion.div>
-
               {/* Death Quiz 死闘 — terkunci sampai rank Shogun */}
               <motion.div onClick={() => navigate('/death-quiz')} whileHover={{ backgroundColor: "rgba(211, 56, 47, 0.05)" }} className={`p-6 sm:p-8 cursor-pointer flex items-center justify-between group transition-colors border-t-[4px] border-sumi relative overflow-hidden ${deathUnlocked ? '' : 'opacity-60'}`}>
                 <div className="absolute right-0 top-0 w-24 h-full bg-shu/5 transform skew-x-12 group-hover:scale-[3] transition-transform duration-700 ease-out z-0"></div>

@@ -13,6 +13,7 @@ import { medaruCopy } from '../features/progress/medaruCopy';
 import { FRANCHISE_MIN_LEVEL } from '../features/anime/franchises';
 import { WorldShelf } from '../features/anime/WorldShelf';
 import { MedaruCoin } from '../components/MedaruCoin';
+import { goBackOr } from "../features/profile/backNav";
 
 const BTN_SHADOW = '3px 3px 0 0 #1a1a1a';
 
@@ -29,7 +30,7 @@ export function AnimeShop() {
     <div className="relative mx-auto max-w-3xl px-4 py-8 sm:py-12">
       <button
         type="button"
-        onClick={() => navigate(-1)}
+        onClick={() => goBackOr(navigate, "/")}
         className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
       >
         ← {id ? 'Kembali' : 'Back'}

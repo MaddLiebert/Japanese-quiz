@@ -23,6 +23,7 @@ import { pagesForStop } from '../features/news/newsPages';
 import { flowAtStop, writingMode } from '../features/theme/textFlow';
 import { isStandardTime, standardTimeNotice } from '../features/time/temporal';
 import { waYoCss } from '../features/theme/waYo';
+import { goBackOr } from "../features/profile/backNav";
 
 // Perhentian → tujuan navigasi (fitur app). Yang tak punya rute → null.
 const ROUTE_BY_FEATURE = {
@@ -60,7 +61,7 @@ export function MeijiHistory() {
       <div className="relative z-10 mb-8">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
         >
           ← {id ? 'Kembali' : 'Back'}

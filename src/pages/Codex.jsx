@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { EraPaper } from '../components/EraPaper';
 import { useLanguage } from '../context/LanguageContext';
 import { THREADS } from '../features/codex/threads';
+import { goBackOr } from "../features/profile/backNav";
 
 export function Codex() {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ export function Codex() {
       <EraPaper />
       <button
         type="button"
-        onClick={() => navigate(-1)}
+        onClick={() => goBackOr(navigate, "/")}
         className="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
       >
         ← {id ? 'Kembali' : 'Back'}

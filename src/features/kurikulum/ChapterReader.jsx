@@ -8,6 +8,7 @@ import { getBunpouNote } from "./bunpouNote";
 import { targetPatterns, chapterPatterns } from "./targetPatterns";
 import grammarData from "../../data/grammar.json";
 import chapterMeanings from "../../data/curriculumMeanings.json";
+import { goBackOr } from "../profile/backNav";
 
 // map grammar.json sekali saja, dipakai semua tab untuk mencari pola target
 const GRAMMAR_BY_ID = new Map(grammarData.map((g) => [g.id, g]));
@@ -48,7 +49,7 @@ export default function ChapterReader() {
             {language === "id" ? "Bab tidak ditemukan" : "Chapter not found"}
           </p>
           <button
-            onClick={() => navigate("/learn")}
+            onClick={() => navigate("/learn", { replace: true })}
             className="text-[10px] uppercase tracking-[0.3em] font-bold text-shu underline"
           >
             ← {language === "id" ? "Kembali" : "Back"}
@@ -72,7 +73,7 @@ export default function ChapterReader() {
       {/* ── Header ───────────────────────────────────────────────────────── */}
       <header className="relative z-10 mb-8">
         <button
-          onClick={() => navigate("/learn")}
+          onClick={() => goBackOr(navigate, "/learn")}
           className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-4 group"
         >
           <span className="group-hover:-translate-x-1 transition-transform">←</span>

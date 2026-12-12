@@ -8,6 +8,7 @@ import { EraPaper } from '../components/EraPaper';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserStats } from '../features/progress/ProgressContext';
 import { NEOLOGISMS, checkNeologism, remainingKanji } from '../features/neologism/neologism';
+import { goBackOr } from "../features/profile/backNav";
 
 export function Neologism() {
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ export function Neologism() {
 
   const reset = () => { setBuilt([]); setResult(null); };
   const next = () => {
-    if (idx + 1 >= NEOLOGISMS.length) { navigate(-1); return; }
+    if (idx + 1 >= NEOLOGISMS.length) { goBackOr(navigate, "/"); return; }
     setIdx((i) => i + 1);
     setBuilt([]); setResult(null);
   };
@@ -46,7 +47,7 @@ export function Neologism() {
       <EraPaper />
       <button
         type="button"
-        onClick={() => navigate(-1)}
+        onClick={() => goBackOr(navigate, "/")}
         className="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
       >
         ← {id ? 'Kembali' : 'Back'}

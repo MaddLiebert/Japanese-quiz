@@ -45,3 +45,73 @@ test('goBackOr: mundur bila ada riwayat, replace bila tidak (TIDAK pernah push)'
 
   delete globalThis.window;
 });
+
+// ── Lingkup SELURUH aplikasi ─────────────────────────────────────────────────
+// Bug yang dilaporkan user: "tombol back nge-loop balik lagi". Ternyata bukan
+// cuma di /u/:id — 29 tempat lain memakai `navigate(-1)` mentah, dan tombol
+// "kembali" di halaman kurikulum memakai navigate('/learn') yang PUSH,
+// sehingga riwayat jadi /learn → /kurikulum/1 → /learn → /kurikulum/1 → ...
+// dan tombol back browser memantul di antara dua halaman itu.
+
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+const ROOT = process.cwd();
+
+function walk(dir) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    const s = statSync(p);
+    if (s.isDirectory()) out.push(...walk(p));
+    else if (/\.jsx?$/.test(name) && !/\.test\./.test(name)) out.push(p);
+  }
+  return out;
+}
+
+const SUMBER = [...walk(join(ROOT, 'src/pages')), ...walk(join(ROOT, 'src/features'))];
+
+test('tidak ada navigate(-1) mentah di seluruh aplikasi', () => {
+  const bad = [];
+  for (const f of SUMBER) {
+    // backNav.js justru TEMPAT-nya navigate(-1) dipakai — itu implementasinya
+    if (f.endsWith('backNav.js')) continue;
+    const src = readFileSync(f, 'utf8');
+    const kode = src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^\s*\/\/.*$/gm, ' ');
+    if (kode.includes('navigate(-1)')) bad.push(f.slice(ROOT.length + 1).split('\\').join('/'));
+  }
+  assert.deepEqual(bad, [], 'wajib lewat goBackOr supaya ada fallback saat riwayat kosong');
+});
+
+test('ChapterReader memakai goBackOr untuk tombol kembali', () => {
+  // ini akar loop yang dilaporkan: tombol "Kembali ke Kurikulum" mem-PUSH
+  // /learn sehingga riwayat berisi /learn berganda
+  const src = readFileSync(join(ROOT, 'src/features/kurikulum/ChapterReader.jsx'), 'utf8');
+  assert.ok(/goBackOr\(navigate,\s*"\/learn"\)/.test(src),
+    'tombol kembali harus goBackOr(navigate, "/learn")');
+
+  // Halaman "bab tidak ditemukan" BOLEH navigate("/learn") langsung: di situ
+  // tidak ada riwayat bermakna untuk dimunduri, jadi replace/push ke /learn
+  // justru jalan keluar yang benar. Yang dilarang adalah tombol kembali di
+  // halaman bab NORMAL memakai push.
+  const tombolKembaliNormal = /←[\s\S]{0,200}?navigate\("\/learn"\)/;
+  assert.ok(!tombolKembaliNormal.test(src),
+    'tombol kembali di halaman bab tidak boleh push navigate("/learn")');
+});
+
+test('setiap file yang memakai goBackOr benar-benar mengimpornya', () => {
+  const bad = [];
+  for (const f of SUMBER) {
+    const src = readFileSync(f, 'utf8');
+    if (!src.includes('goBackOr(')) continue;
+    if (!/import\s*\{[^}]*goBackOr[^}]*\}\s*from/.test(src)) {
+      bad.push(f.slice(ROOT.length + 1).split('\\').join('/'));
+    }
+  }
+  assert.deepEqual(bad, [], 'goBackOr dipakai tapi tidak diimpor → runtime error');
+});
+
+test('goBackOr memakai replace:true untuk fallback', () => {
+  const src = readFileSync(join(ROOT, 'src/features/profile/backNav.js'), 'utf8');
+  assert.ok(/replace:\s*true/.test(src), 'fallback harus replace:true supaya riwayat tidak menumpuk');
+});

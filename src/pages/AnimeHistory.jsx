@@ -16,6 +16,7 @@ import { useUserStats } from '../features/progress/ProgressContext';
 import { ANIME_STOPS } from '../features/cinematic/anime/animeStops';
 import { EraDivider } from '../components/EraDivider';
 import { isCanvasEmpty, canvasEmptyCopy } from '../features/anime/canvasCopy';
+import { goBackOr } from "../features/profile/backNav";
 
 // Perhentian → tujuan navigasi (fitur app). Yang tak punya rute → null.
 const ROUTE_BY_FEATURE = {
@@ -58,7 +59,7 @@ export function AnimeHistory() {
       <div className="relative z-10 mb-8">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
         >
           ← {id ? 'Kembali' : 'Back'}

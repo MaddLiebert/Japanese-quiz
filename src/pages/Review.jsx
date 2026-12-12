@@ -19,6 +19,7 @@ import { EraPaper } from "../components/EraPaper";
 import { Furigana } from "../components/Furigana";
 import { decorateKotobaItems } from "../features/quiz/kotobaReading";
 import kotobaKanjiData from "../data/kotobaKanji.json";
+import { goBackOr } from "../features/profile/backNav";
 
 // Kotoba ditulis dengan kanji asli + furigana (gaya buku pelajaran), bukan kana
 // murni — supaya review ikut melatih bentuk kanji kata yang sama.
@@ -342,7 +343,7 @@ export function Review() {
           </div>
           <div className="flex items-center gap-4">
             <button
-              onClick={() => navigate(-1)}
+              onClick={() => goBackOr(navigate, "/")}
               className="text-[10px] uppercase tracking-[0.3em] font-bold text-sumi/60 hover:text-shu transition-colors flex items-center gap-2 mb-6 group relative z-20 w-fit"
             >
               <span className="group-hover:-translate-x-1 transition-transform">←</span> {language === 'id' ? 'Kembali' : 'Back'}

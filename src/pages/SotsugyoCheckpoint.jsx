@@ -14,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserStats, useItemProgress, getGateRank } from '../features/progress/ProgressContext';
 import { countMasteredKanji, N5_TOTAL_MINUTES } from '../features/n5exam/n5exam';
+import { goBackOr } from "../features/profile/backNav";
 import {
   SHOWA_CHECKPOINT_ROUTE, SHOWA_CHECKPOINT_MIN_KANJI,
   SHOWA_CHECKPOINT_PASS, SHOWA_CHECKPOINT_PASS_LKR, SHOWA_CHECKPOINT_PASS_LISTENING,
@@ -42,7 +43,7 @@ export function SotsugyoCheckpoint() {
       <div className="relative z-10 mb-8">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
         >
           ← {id ? 'Kembali' : 'Back'}
@@ -123,7 +124,7 @@ export function SotsugyoCheckpoint() {
           </button>
           <button
             type="button"
-            onClick={() => navigate('/showa-history')}
+            onClick={() => goBackOr(navigate, '/showa-history')}
             className="flex-1 border-2 border-sumi bg-kinari-light px-5 py-3 font-sans text-sm font-black uppercase tracking-widest text-sumi transition-colors hover:bg-kinari"
             style={{ borderRadius: 0, boxShadow: '4px 4px 0 0 rgba(20,20,18,0.85)' }}
           >

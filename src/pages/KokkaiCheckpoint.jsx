@@ -8,6 +8,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { goBackOr } from "../features/profile/backNav";
 import {
   checkpointQuestions, gradeCheckpoint, MEIJI_CHECKPOINT_PASS,
 } from '../features/cinematic/meiji/meijiCheckpoint';
@@ -39,7 +40,7 @@ export function KokkaiCheckpoint() {
       <div className="relative z-10 mb-8">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBackOr(navigate, "/")}
           className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
         >
           ← {id ? 'Kembali' : 'Back'}
@@ -149,7 +150,7 @@ export function KokkaiCheckpoint() {
               </button>
               <button
                 type="button"
-                onClick={() => navigate('/meiji-history')}
+                onClick={() => goBackOr(navigate, '/meiji-history')}
                 className="border-2 border-sumi bg-renga px-5 py-3 font-sans text-sm font-black uppercase tracking-widest text-kinari-light transition-colors hover:bg-renga/90"
                 style={{ borderRadius: 0 }}
               >

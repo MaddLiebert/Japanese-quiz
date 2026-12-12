@@ -14,6 +14,7 @@ import { franchiseNuance } from '../features/anime/franchises';
 import { clawPrice, rollClaw, clawRefund, CLAW_DUPLICATE_REFUND } from '../features/anime/claw';
 import { gachaCopyAnime, clawNuanceCopy } from '../features/gacha/animeCopy';
 import { MedaruCoin } from '../components/MedaruCoin';
+import { goBackOr } from "../features/profile/backNav";
 
 export function AnimeClaw() {
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ export function AnimeClaw() {
     <div className="relative mx-auto max-w-3xl px-4 py-8 sm:py-12">
       <button
         type="button"
-        onClick={() => navigate(-1)}
+        onClick={() => goBackOr(navigate, "/")}
         className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sumi/70 transition-colors hover:text-sumi"
       >
         ← {id ? 'Kembali' : 'Back'}
