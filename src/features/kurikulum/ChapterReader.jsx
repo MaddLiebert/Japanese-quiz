@@ -220,13 +220,13 @@ function BunpouTab({ chapter, language }) {
                     {isId ? "Rumus" : "Formula"}
                   </span>
                   <span className="font-serif text-[13px] sm:text-sm font-bold text-ai">
-                    {g.note.pola}
+                    {isId ? g.note.pola : g.note.pola_en || g.note.pola}
                   </span>
                 </div>
               )}
 
               <p className="text-[13px] sm:text-[14px] text-sumi/85 leading-relaxed">
-                {isId ? g.note.desc : g.note.desc_en || g.note.desc}
+                {isId ? g.note.desc : g.note.desc_en}
               </p>
 
               {g.note.ex?.length > 0 && (
@@ -242,7 +242,9 @@ function BunpouTab({ chapter, language }) {
                       {e.k && (
                         <p className="text-[10px] text-sumi/45 italic break-words">{e.k}</p>
                       )}
-                      <p className="text-[11px] sm:text-[12px] text-sumi/70 mt-0.5">{e.m}</p>
+                      <p className="text-[11px] sm:text-[12px] text-sumi/70 mt-0.5">
+                        {isId ? e.m : e.m_en}
+                      </p>
                     </div>
                   ))}
                 </div>

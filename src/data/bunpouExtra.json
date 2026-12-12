@@ -1,53 +1,133 @@
 {
-  "_readme": "Penjelasan pola untuk bab yang belum punya padanan di grammar.json (bab 3, 20, 22, 25). Format sama dengan grammarNotes.json: {pola, desc (Indonesia), desc_en, ex:[{w,k,m}]}. Ditampilkan di halaman baca /kurikulum/:chapter.",
-  "g_koko_soko_asoko": {
-    "pola": "ここ / そこ / あそこ / どこ + は + kata benda + です",
-    "desc": "ここ・そこ・あそこ・どこ menunjuk TEMPAT. ここ = di sini (dekat pembicara), そこ = di situ (dekat lawan bicara), あそこ = di sana (jauh dari keduanya), どこ = di mana. Bentuk sopannya: こちら・そちら・あちら・どちら. Pola kalimatnya sama seperti これ・それ・あれ, cuma benda yang ditunjuk bukan barang tapi lokasi. Perhatikan: エレベーターは あそこです — subjeknya bukan 'tempat', jadi tidak pakai ここ.",
-    "desc_en": "ここ/そこ/あそこ/どこ point to PLACES. ここ = here, そこ = there (near listener), あそこ = over there, どこ = where. Polite forms: こちら/そちら/あちら/どちら.",
-    "ex": [
-      { "w": "ここは 食堂です。", "k": "koko wa shokudou desu", "m": "Di sini adalah kantin." },
-      { "w": "トイレは どこですか。", "k": "toire wa doko desu ka", "m": "Toilet di mana?" },
-      { "w": "エレベーターは あそこです。", "k": "erebeetaa wa asoko desu", "m": "Lift ada di sana." }
-    ]
-  },
-  "g_futsuu_kei": {
-    "pola": "bentuk biasa (普通形) — pengganti です/ます dalam bicara kasual",
-    "desc": "普通形 (futsuu-kei) adalah bentuk KASUAL, dipakai saat bicara dengan teman, keluarga, atau orang yang sudah akrab. Bedanya dengan ます形 cuma di akhiran. Kata kerja: かきます → かく, かきません → かかない, かきました → かいた, かきませんでした → かかなかった. Kata sifat い: たかい → たかい (sama), たかくない, たかかった, たかくなかった. Kata sifat な dan kata benda: きれいだ, きれいじゃない, きれいだった, きれいじゃなかった. Ini penting karena banyak pola lanjutan (と思います, とき, でしょう) WAJIB pakai bentuk ini, bukan ます形.",
-    "desc_en": "普通形 (plain form) is the CASUAL form used with friends and family. Verb: かきます→かく, かきません→かかない, かきました→かいた. い-adjective: たかい→たかかった. な-adjective/noun: きれいだ, きれいじゃない, きれいだった. Many advanced patterns require this form.",
-    "ex": [
-      { "w": "あした 雨が 降る。", "k": "ashita ame ga furu", "m": "Besok akan hujan. (kasual)" },
-      { "w": "きのう 勉強しなかった。", "k": "kinou benkyou shinakatta", "m": "Kemarin tidak belajar. (kasual)" },
-      { "w": "この 本は おもしろい。", "k": "kono hon wa omoshiroi", "m": "Buku ini menarik. (kasual)" }
-    ]
-  },
-  "g_meishi_shuushoku": {
-    "pola": "kata kerja (bentuk biasa) + kata benda",
-    "desc": "Dalam bahasa Jepang, kata benda bisa DITERANGKAN oleh klausa yang ditaruh DI DEPAN-nya. Contoh: ミラーさんが 作った ケーキ = 'kue yang dibuat Miller'. Perhatikan: ミラーさんが 作った (klausa) + ケーキ (benda). Tidak ada kata 'yang' — urutannya saja yang membalik dari bahasa Indonesia. Klausanya pakai bentuk BIASA (bukan ます形). Bisa juga bentuk ている (あそこに いる 人 = 'orang yang ada di sana') atau bentuk ない.",
-    "desc_en": "A noun can be MODIFIED by a clause placed BEFORE it. ミラーさんが 作った ケーキ = 'the cake that Mr. Miller made'. There is no word for 'that/yang' — word order does the job. The clause uses the PLAIN form.",
-    "ex": [
-      { "w": "これは ミラーさんが 作った ケーキです。", "k": "kore wa Miraa-san ga tsukutta keeki desu", "m": "Ini kue yang dibuat Miller." },
-      { "w": "あそこに いる 人は ミラーさんです。", "k": "asoko ni iru hito wa Miraa-san desu", "m": "Orang yang ada di sana itu Miller." },
-      { "w": "きのう 習った ことは 忘れました。", "k": "kinou naratta koto wa wasuremashita", "m": "Saya lupa hal yang dipelajari kemarin." }
-    ]
-  },
-  "g_tara": {
-    "pola": "kata kerja/kata sifat (bentuk た) + ら、〜",
-    "desc": "たら menyatakan PENGANDAIAN: 'kalau/jika 〜'. Dibentuk dari bentuk た + ら. 雨が 降ったら、出かけません = 'kalau hujan, saya tidak keluar'. Bedanya dengan と (bab 23): と dipakai untuk hal yang PASTI terjadi (mesin, alam), sedangkan たら bisa untuk hal yang BELUM tentu (keinginan, ajakan, permintaan). Jadi たら lebih luas. Bentuk た di sini sama persis dengan bentuk lampau.",
-    "desc_en": "たら expresses a CONDITION: 'if/when ~'. Formed from the た-form + ら. Unlike と (lesson 23), たら can be followed by requests, invitations, or intentions, because the outcome is not automatic.",
-    "ex": [
-      { "w": "雨が 降ったら、出かけません。", "k": "ame ga futtara, dekakemasen", "m": "Kalau hujan, saya tidak keluar." },
-      { "w": "安かったら、買います。", "k": "yasukattara, kaimasu", "m": "Kalau murah, saya beli." },
-      { "w": "もし 時間が あったら、来てください。", "k": "moshi jikan ga attara, kite kudasai", "m": "Kalau ada waktu, datanglah." }
-    ]
-  },
-  "g_temo": {
-    "pola": "kata kerja (bentuk て) + も、〜 / kata sifat く + ても",
-    "desc": "ても menyatakan 'MESKIPUN 〜' atau 'walaupun 〜'. Dibentuk dari bentuk て + も. 雨が 降っても、出かけます = 'meskipun hujan, saya tetap keluar'. Untuk kata sifat い: たかくても (bukan たかいても). Untuk kata sifat な dan kata benda: きれいでも、学生でも. Pasangan pentingnya dengan たら: たら = 'kalau', ても = 'walaupun'. Sering dipakai berpasangan: 雨が 降ったら 行きませんが、降っても 行きます.",
-    "desc_en": "ても means 'EVEN IF / although'. Formed from the て-form + も. For い-adjectives: たかくても. For な-adjectives and nouns: きれいでも, 学生でも. Contrast with たら ('if') — ても is 'even if'.",
-    "ex": [
-      { "w": "雨が 降っても、出かけます。", "k": "ame ga futtemo, dekakemasu", "m": "Meskipun hujan, saya tetap keluar." },
-      { "w": "暑くても、エアコンを つけません。", "k": "atsukutemo, eakon o tsukemasen", "m": "Meskipun panas, saya tidak menyalakan AC." },
-      { "w": "高くても、買いたいです。", "k": "takakutemo, kaitai desu", "m": "Meskipun mahal, saya ingin membeli." }
-    ]
-  }
+ "_readme": "Penjelasan pola untuk bab yang belum punya padanan di grammar.json (bab 3, 20, 22, 25). Format sama dengan grammarNotes.json: {pola, desc (Indonesia), desc_en, ex:[{w,k,m}]}. Ditampilkan di halaman baca /kurikulum/:chapter.",
+ "g_koko_soko_asoko": {
+  "pola": "ここ / そこ / あそこ / どこ + は + kata benda + です",
+  "desc": "ここ・そこ・あそこ・どこ menunjuk TEMPAT. ここ = di sini (dekat pembicara), そこ = di situ (dekat lawan bicara), あそこ = di sana (jauh dari keduanya), どこ = di mana. Bentuk sopannya: こちら・そちら・あちら・どちら. Pola kalimatnya sama seperti これ・それ・あれ, cuma benda yang ditunjuk bukan barang tapi lokasi. Perhatikan: エレベーターは あそこです — subjeknya bukan 'tempat', jadi tidak pakai ここ.",
+  "desc_en": "ここ・そこ・あそこ・どこ point to PLACES. ここ = here (near the speaker), そこ = there (near the listener), あそこ = over there (far from both), どこ = where. The polite forms are こちら・そちら・あちら・どちら. The sentence pattern is the same as これ・それ・あれ — only the thing pointed at is a location rather than an object. Note: エレベーターは あそこです — the subject isn't 'a place', so ここ doesn't fit.",
+  "ex": [
+   {
+    "w": "ここは 食堂です。",
+    "k": "koko wa shokudou desu",
+    "m": "Di sini adalah kantin.",
+    "m_en": "The cafeteria is here."
+   },
+   {
+    "w": "トイレは どこですか。",
+    "k": "toire wa doko desu ka",
+    "m": "Toilet di mana?",
+    "m_en": "Where's the toilet?"
+   },
+   {
+    "w": "エレベーターは あそこです。",
+    "k": "erebeetaa wa asoko desu",
+    "m": "Lift ada di sana.",
+    "m_en": "The elevator is over there."
+   }
+  ],
+  "pola_en": "ここ / そこ / あそこ / どこ + は + noun + です"
+ },
+ "g_futsuu_kei": {
+  "pola": "bentuk biasa (普通形) — pengganti です/ます dalam bicara kasual",
+  "desc": "普通形 (futsuu-kei) adalah bentuk KASUAL, dipakai saat bicara dengan teman, keluarga, atau orang yang sudah akrab. Bedanya dengan ます形 cuma di akhiran. Kata kerja: かきます → かく, かきません → かかない, かきました → かいた, かきませんでした → かかなかった. Kata sifat い: たかい → たかい (sama), たかくない, たかかった, たかくなかった. Kata sifat な dan kata benda: きれいだ, きれいじゃない, きれいだった, きれいじゃなかった. Ini penting karena banyak pola lanjutan (と思います, とき, でしょう) WAJIB pakai bentuk ini, bukan ます形.",
+  "desc_en": "普通形 (futsuu-kei) is the CASUAL form, used with friends, family, and people you're close to. It differs from ます形 only in the ending. Verbs: かきます → かく, かきません → かかない, かきました → かいた, かきませんでした → かかなかった. I-adjectives: たかい → たかい (unchanged), たかくない, たかかった, たかくなかった. Na-adjectives and nouns: きれいだ, きれいじゃない, きれいだった, きれいじゃなかった. This matters because many later patterns (と思います, とき, でしょう) REQUIRE this form, not ます形.",
+  "ex": [
+   {
+    "w": "あした 雨が 降る。",
+    "k": "ashita ame ga furu",
+    "m": "Besok akan hujan. (kasual)",
+    "m_en": "It'll rain tomorrow. (casual)"
+   },
+   {
+    "w": "きのう 勉強しなかった。",
+    "k": "kinou benkyou shinakatta",
+    "m": "Kemarin tidak belajar. (kasual)",
+    "m_en": "Didn't study yesterday. (casual)"
+   },
+   {
+    "w": "この 本は おもしろい。",
+    "k": "kono hon wa omoshiroi",
+    "m": "Buku ini menarik. (kasual)",
+    "m_en": "This book is interesting. (casual)"
+   }
+  ],
+  "pola_en": "plain form (普通形) — alternative です/ます in casual speech"
+ },
+ "g_meishi_shuushoku": {
+  "pola": "kata kerja (bentuk biasa) + kata benda",
+  "desc": "Dalam bahasa Jepang, kata benda bisa DITERANGKAN oleh klausa yang ditaruh DI DEPAN-nya. Contoh: ミラーさんが 作った ケーキ = 'kue yang dibuat Miller'. Perhatikan: ミラーさんが 作った (klausa) + ケーキ (benda). Tidak ada kata 'yang' — urutannya saja yang membalik dari bahasa Indonesia. Klausanya pakai bentuk BIASA (bukan ます形). Bisa juga bentuk ている (あそこに いる 人 = 'orang yang ada di sana') atau bentuk ない.",
+  "desc_en": "In Japanese, a noun can be MODIFIED by a clause placed IN FRONT of it. Example: ミラーさんが 作った ケーキ = 'the cake that Miller made'. Notice: ミラーさんが 作った (clause) + ケーキ (noun). There's no word for 'that' — the order simply reverses from English. The clause uses the PLAIN form (not ます形). It can also be ている (あそこに いる 人 = 'the person who is over there') or the ない form.",
+  "ex": [
+   {
+    "w": "これは ミラーさんが 作った ケーキです。",
+    "k": "kore wa Miraa-san ga tsukutta keeki desu",
+    "m": "Ini kue yang dibuat Miller.",
+    "m_en": "This is the cake that Miller made."
+   },
+   {
+    "w": "あそこに いる 人は ミラーさんです。",
+    "k": "asoko ni iru hito wa Miraa-san desu",
+    "m": "Orang yang ada di sana itu Miller.",
+    "m_en": "The person over there is Miller."
+   },
+   {
+    "w": "きのう 習った ことは 忘れました。",
+    "k": "kinou naratta koto wa wasuremashita",
+    "m": "Saya lupa hal yang dipelajari kemarin.",
+    "m_en": "I forgot what I learned yesterday."
+   }
+  ],
+  "pola_en": "verb (plain form) + noun"
+ },
+ "g_tara": {
+  "pola": "kata kerja/kata sifat (bentuk た) + ら、〜",
+  "desc": "たら menyatakan PENGANDAIAN: 'kalau/jika 〜'. Dibentuk dari bentuk た + ら. 雨が 降ったら、出かけません = 'kalau hujan, saya tidak keluar'. Bedanya dengan と (bab 23): と dipakai untuk hal yang PASTI terjadi (mesin, alam), sedangkan たら bisa untuk hal yang BELUM tentu (keinginan, ajakan, permintaan). Jadi たら lebih luas. Bentuk た di sini sama persis dengan bentuk lampau.",
+  "desc_en": "たら expresses a HYPOTHESIS: 'if/when 〜'. Formed from the past (た) form + ら. 雨が 降ったら、出かけません = 'if it rains, I won't go out'. The difference from と (chapter 23): と is for things that ALWAYS happen (machines, nature), while たら can cover things that may or may not happen (wishes, invitations, requests). So たら is broader. The た here is identical to the past form.",
+  "ex": [
+   {
+    "w": "雨が 降ったら、出かけません。",
+    "k": "ame ga futtara, dekakemasen",
+    "m": "Kalau hujan, saya tidak keluar.",
+    "m_en": "If it rains, I won't go out."
+   },
+   {
+    "w": "安かったら、買います。",
+    "k": "yasukattara, kaimasu",
+    "m": "Kalau murah, saya beli.",
+    "m_en": "If it's cheap, I'll buy it."
+   },
+   {
+    "w": "もし 時間が あったら、来てください。",
+    "k": "moshi jikan ga attara, kite kudasai",
+    "m": "Kalau ada waktu, datanglah.",
+    "m_en": "If you have time, please come."
+   }
+  ],
+  "pola_en": "verb/adjective (ta-form) + ら、〜"
+ },
+ "g_temo": {
+  "pola": "kata kerja (bentuk て) + も、〜 / kata sifat く + ても",
+  "desc": "ても menyatakan 'MESKIPUN 〜' atau 'walaupun 〜'. Dibentuk dari bentuk て + も. 雨が 降っても、出かけます = 'meskipun hujan, saya tetap keluar'. Untuk kata sifat い: たかくても (bukan たかいても). Untuk kata sifat な dan kata benda: きれいでも、学生でも. Pasangan pentingnya dengan たら: たら = 'kalau', ても = 'walaupun'. Sering dipakai berpasangan: 雨が 降ったら 行きませんが、降っても 行きます.",
+  "desc_en": "ても expresses 'EVEN IF 〜' or 'although 〜'. Formed from the te-form + も. 雨が 降っても、出かけます = 'even if it rains, I'll still go out'. For i-adjectives: たかくても (not たかいても). For na-adjectives and nouns: きれいでも、学生でも. Key pairing with たら: たら = 'if', ても = 'even if'. They often appear together: 雨が 降ったら 行きませんが、降っても 行きます.",
+  "ex": [
+   {
+    "w": "雨が 降っても、出かけます。",
+    "k": "ame ga futtemo, dekakemasu",
+    "m": "Meskipun hujan, saya tetap keluar.",
+    "m_en": "Even if it rains, I'll still go out."
+   },
+   {
+    "w": "暑くても、エアコンを つけません。",
+    "k": "atsukutemo, eakon o tsukemasen",
+    "m": "Meskipun panas, saya tidak menyalakan AC.",
+    "m_en": "Even if it's hot, I won't turn on the AC."
+   },
+   {
+    "w": "高くても、買いたいです。",
+    "k": "takakutemo, kaitai desu",
+    "m": "Meskipun mahal, saya ingin membeli.",
+    "m_en": "Even if it's expensive, I want to buy it."
+   }
+  ],
+  "pola_en": "verb (te-form) + も、〜 / adjective く + ても"
+ }
 }

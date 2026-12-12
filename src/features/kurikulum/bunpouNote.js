@@ -23,6 +23,7 @@ export function getBunpouNote(note) {
   return {
     id,
     pola: entry.pola || "",
+    pola_en: entry.pola_en || "",
     desc: entry.desc,
     desc_en: entry.desc_en || "",
     ex: Array.isArray(entry.ex) ? entry.ex : [],

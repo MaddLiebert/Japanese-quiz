@@ -1,427 +1,2203 @@
 {
-  "_readme": "Penjelasan partikel & pola kalimat bahasa Indonesia. Key = id di grammar.json. Field: desc = kegunaan + kapan dipakai; pola = rumus singkat; ex = contoh [{w: kalimat, k: romaji, m: arti}]. Dijaga src/features/learn/notes.test.js",
-  "g_ni_freq": {
-    "desc": "に di sini berarti 'per' — dipakai untuk menyatakan frekuensi dalam rentang waktu. Rumusnya rentang waktu + に + jumlah + かい (kali). に menerjemahkan 'dalam/tiap' pada frasa seperti 'dua kali sebulan'.",
-    "pola": "waktu + に + jumlah + かい",
-    "ex": [
-      { "w": "いっしゅうかんに 3かい プールに いきます。", "k": "isshuukan ni sankai pūru ni ikimasu", "m": "Seminggu tiga kali pergi ke kolam renang." },
-      { "w": "いちにちに 8じかん ねます。", "k": "ichinichi ni hachijikan nemasu", "m": "Sehari tidur delapan jam." }
-    ]
-  },
-  "g_ya_list": {
-    "desc": "や menghubungkan dua kata benda sebagai daftar yang TIDAK lengkap — seperti 'A dan B (dan lain-lain)'. Berbeda dengan と yang mendaftar semua barang secara lengkap. Cocok saat kamu cuma menyebut sebagian contoh.",
-    "pola": "A や B（など）",
-    "ex": [
-      { "w": "つくえの うえに ほんや ノートが あります。", "k": "tsukue no ue ni hon ya nōto ga arimasu", "m": "Di atas meja ada buku, catatan, dan lain-lain." },
-      { "w": "にちようびは そうじや せんたくを します。", "k": "nichiyōbi wa sōji ya sentaku o shimasu", "m": "Hari Minggu bersih-bersih, cuci baju, dan sebagainya." }
-    ]
-  },
-  "g_de_place": {
-    "desc": "で menandai TEMPAT terjadinya kegiatan. Bedanya dengan に: に = tempat keberadaan atau tujuan, で = tempat kamu melakukan sesuatu (bekerja, makan, belajar).",
-    "pola": "tempat + で + kata kerja",
-    "ex": [
-      { "w": "としょかんで べんきょうします。", "k": "toshokan de benkyō shimasu", "m": "Belajar di perpustakaan." },
-      { "w": "レストランで ひるごはんを たべました。", "k": "resutoran de hirugohan o tabemashita", "m": "Makan siang di restoran." }
-    ]
-  },
-  "g_ga_desire": {
-    "desc": "が dipakai untuk menandai OBJEK dari ほしい (ingin) dan たい (ingin melakukan). Di pola ini が menunjuk barang yang diinginkan, bukan pelakunya. は juga bisa, tapi が lebih netral dan lebih sering di buku teks.",
-    "pola": "… が ほしいです / … が 〜たいです",
-    "ex": [
-      { "w": "あたらしい けいたいが ほしいです。", "k": "atarashii keitai ga hoshii desu", "m": "Ingin HP baru." },
-      { "w": "つめたい みずが のみたいです。", "k": "tsumetai mizu ga nomitai desu", "m": "Ingin minum air dingin." }
-    ]
-  },
-  "g_mo_nothing": {
-    "desc": "何も (なにも · nanimo) berarti 'apa-apa' dan WAJIB dipakai bersama kata kerja bentuk negatif supaya berarti 'tidak ada apa-apa / tidak melakukan apa-apa'. Kalau dipakai dengan bentuk positif artinya kacau.",
-    "pola": "何も + kata kerja negatif",
-    "ex": [
-      { "w": "きのうは なにも たべませんでした。", "k": "kinō wa nanimo tabemasen deshita", "m": "Kemarin tidak makan apa-apa." },
-      { "w": "へやには なにも ありません。", "k": "heya ni wa nanimo arimasen", "m": "Di kamar tidak ada apa-apa." }
-    ]
-  },
-  "g_zutto_compare": {
-    "desc": "ずっと menempel pada kata sifat untuk memperkuat perbandingan: 'jauh lebih'. Dipakai setelah より (daripada) untuk menegaskan selisihnya besar, bukan cuma sedikit.",
-    "pola": "A は B より ずっと + kata sifat",
-    "ex": [
-      { "w": "でんしゃは バスより ずっと はやいです。", "k": "densha wa basu yori zutto hayai desu", "m": "Kereta jauh lebih cepat daripada bus." },
-      { "w": "この へやの ほうが ずっと しずかです。", "k": "kono heya no hō ga zutto shizuka desu", "m": "Kamar ini jauh lebih tenang." }
-    ]
-  },
-  "g_wa_topic": {
-    "desc": "は adalah partikel TOPIK — menandai 'soal apa' kalimat ini bicara, dan berlaku sampai akhir kalimat. わたしは = 'kalau saya, …'. Jangan tertukar dengan が yang menandai pelaku aksi.",
-    "pola": "topik + は + komentar",
-    "ex": [
-      { "w": "たなかさんは せんせいです。", "k": "tanaka-san wa sensei desu", "m": "Tanaka adalah guru." },
-      { "w": "この ほんは おもしろいです。", "k": "kono hon wa omoshiroi desu", "m": "Buku ini menarik." }
-    ]
-  },
-  "g_wo_object": {
-    "desc": "を menandai OBJEK LANGSUNG — benda yang dikenai kata kerja. パンを たべます = makan roti. Urutannya objek dulu, kata kerja di akhir.",
-    "pola": "objek + を + kata kerja",
-    "ex": [
-      { "w": "まいにち にほんごを べんきょうします。", "k": "mainichi nihongo o benkyō shimasu", "m": "Setiap hari belajar bahasa Jepang." },
-      { "w": "おんがくを ききます。", "k": "ongaku o kikimasu", "m": "Mendengarkan musik." }
-    ]
-  },
-  "g_ni_time": {
-    "desc": "に menempel pada WAKTU yang spesifik (jam, tanggal, hari dalam sebulan) — 6じに, 3がつに. Tidak dipakai untuk waktu relatif seperti きょう, あした, まいにち.",
-    "pola": "waktu spesifik + に + kata kerja",
-    "ex": [
-      { "w": "よる 11じに ねます。", "k": "yoru jūichiji ni nemasu", "m": "Tidur jam sebelas malam." },
-      { "w": "4がつに にほんへ いきます。", "k": "shigatsu ni nihon e ikimasu", "m": "Bulan April pergi ke Jepang." }
-    ]
-  },
-  "g_ni_destination": {
-    "desc": "に menandai TITIK TUJUAN perpindahan — tempat yang jadi akhir gerakan. Bisa diganti へ dengan arti hampir sama; に lebih menekankan 'tiba di'. Jangan pakai で untuk tujuan.",
-    "pola": "tempat + に／へ + いきます・きます・かえります",
-    "ex": [
-      { "w": "あした がっこうに いきます。", "k": "ashita gakkō ni ikimasu", "m": "Besok pergi ke sekolah." },
-      { "w": "7じに うちに かえります。", "k": "shichiji ni uchi ni kaerimasu", "m": "Jam tujuh pulang ke rumah." }
-    ]
-  },
-  "g_de_tool": {
-    "desc": "で menandai ALAT atau BAHASA yang dipakai untuk melakukan sesuatu. はしで = dengan sumpit, にほんごで = dengan bahasa Jepang. Bisa juga untuk transportasi (でんしゃで).",
-    "pola": "alat／bahasa + で + kata kerja",
-    "ex": [
-      { "w": "ペンで なまえを かいてください。", "k": "pen de namae o kaite kudasai", "m": "Tolong tulis nama dengan pulpen." },
-      { "w": "にほんごで はなしましょう。", "k": "nihongo de hanashimashō", "m": "Ayo bicara dengan bahasa Jepang." }
-    ]
-  },
-  "g_ga_suki": {
-    "desc": "が dipakai bersama すき (suka), きらい (benci), じょうず (mahir), わかります (paham). Objek perasaan atau kemampuan ditandai が, bukan を. わたしは いぬが すきです = 'soal saya, anjing itu menyenangkan'.",
-    "pola": "… が すき／きらい／じょうず／わかります",
-    "ex": [
-      { "w": "わたしは にほんの おんがくが すきです。", "k": "watashi wa nihon no ongaku ga suki desu", "m": "Saya suka musik Jepang." },
-      { "w": "たなかさんは かんじが わかります。", "k": "tanaka-san wa kanji ga wakarimasu", "m": "Tanaka paham kanji." }
-    ]
-  },
-  "g_to_with": {
-    "desc": "と berarti 'bersama/dengan' untuk menyatakan lawan interaksi — orang yang menemani kamu melakukan sesuatu. ともだちと = bersama teman. Bedanya dengan で (alat): と untuk ORANG.",
-    "pola": "orang + と + kata kerja",
-    "ex": [
-      { "w": "かぞくと りょこうします。", "k": "kazoku to ryokō shimasu", "m": "Bepergian bersama keluarga." },
-      { "w": "せんせいと はなしました。", "k": "sensei to hanashimashita", "m": "Berbicara dengan guru." }
-    ]
-  },
-  "g_kara_from": {
-    "desc": "から menandai TITIK AWAL — waktu mulai atau tempat asal. 9じから = mulai jam sembilan. Pasangan alaminya まで (sampai).",
-    "pola": "titik awal + から（+ titik akhir + まで）",
-    "ex": [
-      { "w": "あさ 7じから はたらきます。", "k": "asa shichiji kara hatarakimasu", "m": "Bekerja mulai jam tujuh pagi." },
-      { "w": "インドネシアから きました。", "k": "indoneshia kara kimashita", "m": "Datang dari Indonesia." }
-    ]
-  },
-  "g_made_until": {
-    "desc": "まで menandai BATAS AKHIR — 'sampai'. Bisa untuk waktu (5じまで) maupun tempat (えきまで). Sering berpasangan dengan から.",
-    "pola": "batas akhir + まで",
-    "ex": [
-      { "w": "ぎんこうは 3じまで です。", "k": "ginkō wa sanji made desu", "m": "Bank buka sampai jam tiga." },
-      { "w": "えきまで あるきました。", "k": "eki made arukimashita", "m": "Berjalan sampai stasiun." }
-    ]
-  },
-  "g_mo_also": {
-    "desc": "も menggantikan は atau が untuk berarti 'juga'. Kalau わたしは がくせいです (saya siswa), maka たなかさんも = Tanaka juga. も tidak bisa digabung dengan は/が/を di posisi yang sama.",
-    "pola": "topik + も + komentar",
-    "ex": [
-      { "w": "わたしも いきます。", "k": "watashi mo ikimasu", "m": "Saya juga pergi." },
-      { "w": "この みせは やすいです。あの みせも やすいです。", "k": "kono mise wa yasui desu. ano mise mo yasui desu", "m": "Toko ini murah. Toko itu juga murah." }
-    ]
-  },
-  "g_no_possession": {
-    "desc": "の menghubungkan dua kata benda: pemilik + の + benda. わたしの ほん = buku saya. Bisa juga untuk asal (にほんの くるま = mobil Jepang) dan penjelas (えいごの せんせい = guru bahasa Inggris).",
-    "pola": "A の B = B milik A／B dari A",
-    "ex": [
-      { "w": "これは せんせいの かさです。", "k": "kore wa sensei no kasa desu", "m": "Ini payung guru." },
-      { "w": "にほんの アニメが すきです。", "k": "nihon no anime ga suki desu", "m": "Suka anime Jepang." }
-    ]
-  },
-  "g_ga_exist": {
-    "desc": "が menandai BENDA YANG ADA dalam kalimat keberadaan あります (benda mati) dan います (makhluk hidup). Pola: tempat に … が あります。Yang baru disebut pertama kali pakai が; setelah itu pakai は.",
-    "pola": "tempat + に + benda + が あります／います",
-    "ex": [
-      { "w": "つくえの うえに ペンが あります。", "k": "tsukue no ue ni pen ga arimasu", "m": "Di atas meja ada pulpen." },
-      { "w": "こうえんに こどもが います。", "k": "kōen ni kodomo ga imasu", "m": "Di taman ada anak-anak." }
-    ]
-  },
-  "g_yori_than": {
-    "desc": "より menandai PEMBANDING dalam kalimat 'lebih … daripada'. Rumusnya A は B より + kata sifat. より menempel pada B (yang jadi pembanding).",
-    "pola": "A は B より + kata sifat",
-    "ex": [
-      { "w": "なつは ふゆより あついです。", "k": "natsu wa fuyu yori atsui desu", "m": "Musim panas lebih panas daripada musim dingin." },
-      { "w": "でんしゃの ほうが バスより べんりです。", "k": "densha no hō ga basu yori benri desu", "m": "Kereta lebih praktis daripada bus." }
-    ]
-  },
-  "g_ni_purpose": {
-    "desc": "に menandai TUJUAN KEGIATAN setelah kata kerja bentuk ます-stem (bentuk yang dipakai sebelum ます). かいものに いきます = pergi UNTUK belanja. Hati-hati: bentuknya かいもの (kata benda), bukan かいものを.",
-    "pola": "kata kerja (stem)／kata benda kegiatan + に + いきます",
-    "ex": [
-      { "w": "えいがを みに いきます。", "k": "eiga o mi ni ikimasu", "m": "Pergi untuk menonton film." },
-      { "w": "ごはんを たべに かえります。", "k": "gohan o tabe ni kaerimasu", "m": "Pulang untuk makan." }
-    ]
-  },
-  "g_dake_only": {
-    "desc": "だけ berarti 'hanya' dan bisa dipakai dengan kalimat POSITIF maupun negatif. Letaknya setelah kata yang dibatasi. Bedanya dengan しか: しか selalu butuh kata kerja negatif.",
-    "pola": "kata + だけ",
-    "ex": [
-      { "w": "みずだけ のみます。", "k": "mizu dake nomimasu", "m": "Hanya minum air." },
-      { "w": "ひとりだけ きました。", "k": "hitori dake kimashita", "m": "Hanya satu orang yang datang." }
-    ]
-  },
-  "g_shika_only": {
-    "desc": "しか juga berarti 'hanya', tapi WAJIB diikuti kata kerja NEGATIF. Kesannya lebih menekankan keterbatasan: ひとつしか ありません = 'cuma ada satu (tidak lebih)'. Ini kesalahan klasik pemula — しか + kalimat positif itu salah.",
-    "pola": "kata + しか + kata kerja negatif",
-    "ex": [
-      { "w": "でんしゃしか ありません。", "k": "densha shika arimasen", "m": "Cuma ada kereta." },
-      { "w": "にほんごしか はなせません。", "k": "nihongo shika hanasemasen", "m": "Cuma bisa bicara bahasa Jepang." }
-    ]
-  },
-  "g_ga_but": {
-    "desc": "が sebagai KONJUNGSI di tengah kalimat berarti 'tapi/tetapi' — menyambung dua klausa yang bertentangan. Ditulis dengan koma sesudahnya. Jangan tertukar dengan が partikel subjek di awal kalimat.",
-    "pola": "kalimat 1 + が、+ kalimat 2",
-    "ex": [
-      { "w": "この みせは やすいですが、おいしいです。", "k": "kono mise wa yasui desu ga, oishii desu", "m": "Toko ini murah, tapi enak." },
-      { "w": "にほんごは むずかしいですが、おもしろいです。", "k": "nihongo wa muzukashii desu ga, omoshiroi desu", "m": "Bahasa Jepang susah, tapi menarik." }
-    ]
-  },
-  "g_dakara_so": {
-    "desc": "ですから (atau だから dalam bentuk kasual) berarti 'karena itu / jadi' — menyimpulkan dari kalimat sebelumnya. Letaknya di AWAL kalimat kedua dan diikuti koma.",
-    "pola": "sebab。ですから、akibat。",
-    "ex": [
-      { "w": "あしたは テストです。ですから、きょう べんきょうします。", "k": "ashita wa tesuto desu. desukara, kyō benkyō shimasu", "m": "Besok ujian. Karena itu, hari ini belajar." },
-      { "w": "さむいです。ですから、まどを しめます。", "k": "samui desu. desukara, mado o shimemasu", "m": "Dingin. Jadi jendela ditutup." }
-    ]
-  },
-  "g_mashou_let": {
-    "desc": "ましょう mengajak melakukan sesuatu bersama: 'ayo/mari'. Dibentuk dari ます-stem + ましょう. Lebih sopan daripada bentuk kasual, dan biasanya dipakai kalau lawan bicara sudah jelas setuju.",
-    "pola": "kata kerja (stem) + ましょう",
-    "ex": [
-      { "w": "いっしょに かえりましょう。", "k": "issho ni kaerimashō", "m": "Ayo pulang bersama." },
-      { "w": "ちょっと やすみましょう。", "k": "chotto yasumimashō", "m": "Mari istirahat sebentar." }
-    ]
-  },
-  "g_masenka_invite": {
-    "desc": "ませんか adalah ajakan SOPAN berbentuk pertanyaan negatif: 'maukah …?'. Lebih halus daripada ましょう karena memberi ruang menolak. Jawaban setuju: ええ、いいですね / ぜひ.",
-    "pola": "kata kerja (stem) + ませんか",
-    "ex": [
-      { "w": "あした えいがを みませんか。", "k": "ashita eiga o mimasen ka", "m": "Maukah besok nonton film?" },
-      { "w": "いっしょに おひるごはんを たべませんか。", "k": "issho ni ohirugohan o tabemasen ka", "m": "Maukah makan siang bersama?" }
-    ]
-  },
-  "g_tai_want": {
-    "desc": "たい menyatakan KEINGINAN SENDIRI (ingin melakukan). Dibentuk dari ます-stem + たい, lalu dikonjugasi seperti kata sifat-i. Untuk keinginan orang lain jangan pakai たい (terkesan seperti membaca pikiran) — pakai たがっています.",
-    "pola": "kata kerja (stem) + たいです",
-    "ex": [
-      { "w": "にほんへ いきたいです。", "k": "nihon e ikitai desu", "m": "Ingin pergi ke Jepang." },
-      { "w": "つめたい コーヒーが のみたいです。", "k": "tsumetai kōhī ga nomitai desu", "m": "Ingin minum kopi dingin." }
-    ]
-  },
-  "g_tekudasai_please": {
-    "desc": "てください = 'tolong lakukan'. Pakai kata kerja bentuk て + ください. Untuk permintaan sopan yang lebih halus, gunakan ていただけませんか.",
-    "pola": "kata kerja (bentuk て) + ください",
-    "ex": [
-      { "w": "ゆっくり はなしてください。", "k": "yukkuri hanashite kudasai", "m": "Tolong bicara pelan-pelan." },
-      { "w": "まどを あけてください。", "k": "mado o akete kudasai", "m": "Tolong buka jendelanya." }
-    ]
-  },
-  "g_temoii_may": {
-    "desc": "てもいい (bentuk lengkap てもいいです) meminta atau memberi IZIN: 'boleh …?'. Bentuk pertanyaannya てもいいですか. Jangan dipakai untuk menawarkan bantuan.",
-    "pola": "kata kerja (bentuk て) + もいいですか",
-    "ex": [
-      { "w": "ここに すわってもいいですか。", "k": "koko ni suwatte mo ii desu ka", "m": "Boleh duduk di sini?" },
-      { "w": "この ほんを かりてもいいですか。", "k": "kono hon o karite mo ii desu ka", "m": "Boleh pinjam buku ini?" }
-    ]
-  },
-  "g_tewaike_mustnot": {
-    "desc": "てはいけない = 'tidak boleh' — larangan. Bentuk sopannya てはいけません. Dibentuk dari kata kerja bentuk て + はいけません. Lebih tegas daripada ないでください (jangan/tolong jangan).",
-    "pola": "kata kerja (bentuk て) + はいけません",
-    "ex": [
-      { "w": "ここに はいっては いけません。", "k": "koko ni haitte wa ikemasen", "m": "Tidak boleh masuk ke sini." },
-      { "w": "じゅぎょうちゅうに はなしては いけません。", "k": "jugyōchū ni hanashite wa ikemasen", "m": "Tidak boleh bicara saat pelajaran." }
-    ]
-  },
-  "g_teiru_ing": {
-    "desc": "ています punya dua fungsi: (1) aksi SEDANG berlangsung (いま あめが ふっています), (2) KEADAAN hasil dari aksi yang sudah selesai (けっこんしています = sudah menikah). Bentuk dari kata kerja て + います.",
-    "pola": "kata kerja (bentuk て) + います",
-    "ex": [
-      { "w": "いま、でんわを かけています。", "k": "ima, denwa o kakete imasu", "m": "Sekarang sedang menelepon." },
-      { "w": "とうきょうに すんでいます。", "k": "tōkyō ni sunde imasu", "m": "Tinggal di Tokyo." }
-    ]
-  },
-  "g_naide_dont": {
-    "desc": "ないでください = 'tolong jangan …'. Pakai kata kerja bentuk ない (bentuk negatif pendek) + でください. Ini permintaan, bukan larangan keras — untuk larangan tegas pakai てはいけません.",
-    "pola": "kata kerja (bentuk ない) + でください",
-    "ex": [
-      { "w": "しんぱいしないでください。", "k": "shinpai shinaide kudasai", "m": "Tolong jangan khawatir." },
-      { "w": "ここで たばこを すわないでください。", "k": "koko de tabako o suwanaide kudasai", "m": "Tolong jangan merokok di sini." }
-    ]
-  },
-  "g_nakutemo_neednot": {
-    "desc": "なくてもいい = 'tidak perlu / boleh tidak'. Pakai kata kerja bentuk ない, buang い lalu + くてもいいです. Kebalikannya なければなりません (harus).",
-    "pola": "kata kerja (bentuk ない → なくて) + もいいです",
-    "ex": [
-      { "w": "あした こなくてもいいです。", "k": "ashita konakute mo ii desu", "m": "Besok tidak perlu datang." },
-      { "w": "いそがなくてもいいですよ。", "k": "isoganakute mo ii desu yo", "m": "Tidak perlu buru-buru, kok." }
-    ]
-  },
-  "g_dochira": {
-    "desc": "どちら menanyakan pilihan di antara DUA hal — 'yang mana'. Lebih sopan daripada どっち. Untuk tiga pilihan atau lebih pakai どれ.",
-    "pola": "A と B と どちらが …",
-    "ex": [
-      { "w": "バスと でんしゃと どちらが はやいですか。", "k": "basu to densha to dochira ga hayai desu ka", "m": "Bus atau kereta, mana yang cepat?" },
-      { "w": "おちゃと コーヒーと どちらが すきですか。", "k": "ocha to kōhī to dochira ga suki desu ka", "m": "Teh atau kopi, mana yang kamu suka?" }
-    ]
-  },
-  "g_houga": {
-    "desc": "のほうが menandai PIHAK YANG DIPILIH dalam perbandingan: 'yang lebih …'. Polanya A のほうが B より + sifat, atau menjawab pertanyaan どちら dengan 〜のほうがいいです.",
-    "pola": "A のほうが（B より）+ kata sifat",
-    "ex": [
-      { "w": "なつの ほうが すきです。", "k": "natsu no hō ga suki desu", "m": "Lebih suka musim panas." },
-      { "w": "こっちの ほうが やすいです。", "k": "kotchi no hō ga yasui desu", "m": "Yang ini lebih murah." }
-    ]
-  },
-  "g_ichiban": {
-    "desc": "いちばん = 'paling' untuk superlatif. Letaknya sebelum kata sifat, sering didahului cakupan perbandingan + で (くだものの中で = di antara buah-buahan).",
-    "pola": "（cakupan + で）いちばん + kata sifat",
-    "ex": [
-      { "w": "にほんで いちばん たかい やまは ふじさんです。", "k": "nihon de ichiban takai yama wa fujisan desu", "m": "Gunung tertinggi di Jepang adalah Fuji." },
-      { "w": "この みせの ラーメンが いちばん おいしいです。", "k": "kono mise no rāmen ga ichiban oishii desu", "m": "Ramen toko ini yang paling enak." }
-    ]
-  },
-  "g_adj_past": {
-    "desc": "かった adalah bentuk LAMPAU kata sifat-i. むずかしい → むずかしかった. Caranya: buang い di akhir, tambah かった. Jangan tambah です dua kali (むずかしいでした salah).",
-    "pola": "kata sifat-i (buang い) + かったです",
-    "ex": [
-      { "w": "きのうは さむかったです。", "k": "kinō wa samukatta desu", "m": "Kemarin dingin." },
-      { "w": "その ほんは たかかったです。", "k": "sono hon wa takakatta desu", "m": "Buku itu mahal." }
-    ]
-  },
-  "g_adj_pastneg": {
-    "desc": "くなかった adalah bentuk LAMPAU NEGATIF kata sifat-i: 'tidak … (dulu)'. おもしろい → おもしろくなかった. Untuk sopan tambahkan です: おもしろくなかったです.",
-    "pola": "kata sifat-i (buang い) + くなかったです",
-    "ex": [
-      { "w": "テストは かんたんじゃ なかったです。", "k": "tesuto wa kantan ja nakatta desu", "m": "Ujiannya tidak mudah." },
-      { "w": "きのうは あつくなかったです。", "k": "kinō wa atsukunakatta desu", "m": "Kemarin tidak panas." }
-    ]
-  },
-  "g_na_past": {
-    "desc": "でした adalah bentuk LAMPAU dari です untuk kata sifat-na dan kata benda. にぎやか → にぎやかでした. Kata sifat-na TIDAK pakai かった.",
-    "pola": "kata sifat-na／kata benda + でした",
-    "ex": [
-      { "w": "きのうの テストは たいへんでした。", "k": "kinō no tesuto wa taihen deshita", "m": "Ujian kemarin berat." },
-      { "w": "そこは ゆうめいでした。", "k": "soko wa yūmei deshita", "m": "Tempat itu terkenal." }
-    ]
-  },
-  "g_na_pastneg": {
-    "desc": "じゃありませんでした (atau では ありませんでした yang lebih formal) adalah bentuk LAMPAU NEGATIF untuk kata sifat-na dan kata benda: 'tidak … (dulu)'.",
-    "pola": "kata sifat-na／kata benda + じゃ（では）ありませんでした",
-    "ex": [
-      { "w": "その へやは きれいじゃ ありませんでした。", "k": "sono heya wa kirei ja arimasen deshita", "m": "Kamar itu tidak bersih." },
-      { "w": "きのうは げつようびじゃ ありませんでした。", "k": "kinō wa getsuyōbi ja arimasen deshita", "m": "Kemarin bukan hari Senin." }
-    ]
-  },
-  "g_adv_iadj": {
-    "desc": "Ubah kata sifat-i jadi KATA KETERANGAN dengan membuang い dan menambah く: はやい → はやく (dengan cepat). Bentuk ini menerangkan kata kerja, bukan kata benda.",
-    "pola": "kata sifat-i (buang い) + く + kata kerja",
-    "ex": [
-      { "w": "もっと おおきく かいてください。", "k": "motto ōkiku kaite kudasai", "m": "Tolong tulis lebih besar." },
-      { "w": "はやく ねてください。", "k": "hayaku nete kudasai", "m": "Tolong tidur cepat." }
-    ]
-  },
-  "g_adv_naadj": {
-    "desc": "Kata sifat-na jadi kata keterangan dengan menambah に: きれい → きれいに (dengan bersih/rapi). Sering dipakai bersama する (membuat jadi …) atau なる (menjadi …).",
-    "pola": "kata sifat-na + に + kata kerja",
-    "ex": [
-      { "w": "へやを しずかに してください。", "k": "heya o shizuka ni shite kudasai", "m": "Tolong buat kamar jadi tenang." },
-      { "w": "もっと ていねいに かいてください。", "k": "motto teinei ni kaite kudasai", "m": "Tolong tulis lebih rapi." }
-    ]
-  },
-  "g_give_ageru": {
-    "desc": "あげる = MEMBERI, dipakai kalau PEMBERINYA adalah kamu atau pihak ketiga, dan penerimanya bukan kamu. Pola: pemberi は penerima に benda を あげる.",
-    "pola": "pemberi は  penerima に  benda を あげました",
-    "ex": [
-      { "w": "わたしは いもうとに ほんを あげました。", "k": "watashi wa imōto ni hon o agemashita", "m": "Saya memberi buku ke adik perempuan." },
-      { "w": "たなかさんは リンさんに はなを あげました。", "k": "tanaka-san wa rin-san ni hana o agemashita", "m": "Tanaka memberi bunga ke Rin." }
-    ]
-  },
-  "g_receive_morau": {
-    "desc": "もらう = MENERIMA, dipakai kalau kamu adalah PENERIMANYA. Pola: penerima は pemberi に／から benda を もらう. Sudut pandangnya ada di penerima.",
-    "pola": "penerima は  pemberi に／から  benda を もらいました",
-    "ex": [
-      { "w": "わたしは せんせいに ほんを もらいました。", "k": "watashi wa sensei ni hon o moraimashita", "m": "Saya menerima buku dari guru." },
-      { "w": "たなかさんから チョコレートを もらいました。", "k": "tanaka-san kara chokorēto o moraimashita", "m": "Menerima cokelat dari Tanaka." }
-    ]
-  },
-  "g_giveme_kureru": {
-    "desc": "くれる = MEMBERI, tapi khusus kalau PENERIMANYA adalah kamu (atau keluarga kamu). Pelakunya orang lain. Inilah pasangan あげる: あげる = keluar dari kamu, くれる = masuk ke kamu.",
-    "pola": "pemberi は  わたし に  benda を くれました",
-    "ex": [
-      { "w": "ともだちは わたしに プレゼントを くれました。", "k": "tomodachi wa watashi ni purezento o kuremashita", "m": "Teman memberi saya hadiah." },
-      { "w": "ははは わたしに おかねを くれました。", "k": "haha wa watashi ni okane o kuremashita", "m": "Ibu memberi saya uang." }
-    ]
-  },
-  "g_nagara": {
-    "desc": "ながら menyatakan DUA KEGIATAN BERJALAN BERSAMAAN oleh satu orang: 'sambil'. Kata kerja yang pakai ながら adalah yang jadi kegiatan LATAR, sedangkan kata kerja utama di akhir kalimat.",
-    "pola": "kata kerja (stem) + ながら、kata kerja utama",
-    "ex": [
-      { "w": "コーヒーを のみながら しんぶんを よみます。", "k": "kōhī o nominagara shinbun o yomimasu", "m": "Membaca koran sambil minum kopi." },
-      { "w": "あるきながら でんわを しました。", "k": "arukinagara denwa o shimashita", "m": "Menelepon sambil berjalan." }
-    ]
-  },
-  "g_maeni": {
-    "desc": "まえに = 'sebelum' melakukan sesuatu. Kata kerja yang mendahuluinya memakai bentuk KAMUS (bentuk dasar), bukan bentuk て atau ます.",
-    "pola": "kata kerja (bentuk kamus) + まえに",
-    "ex": [
-      { "w": "でかける まえに、でんわを します。", "k": "dekakeru mae ni, denwa o shimasu", "m": "Sebelum keluar, menelepon dulu." },
-      { "w": "たべる まえに、てを あらってください。", "k": "taberu mae ni, te o aratte kudasai", "m": "Sebelum makan, cuci tangan." }
-    ]
-  },
-  "g_atode": {
-    "desc": "あとで = 'sesudah' melakukan sesuatu. Kata kerja sebelumnya memakai bentuk LAMPAU た (たべた あとで). Untuk kata benda pakai の: ごはんの あとで.",
-    "pola": "kata kerja (bentuk た) + あとで",
-    "ex": [
-      { "w": "しごとの あとで、ジムに いきます。", "k": "shigoto no ato de, jimu ni ikimasu", "m": "Setelah kerja, pergi ke gym." },
-      { "w": "シャワーを あびた あとで、ねます。", "k": "shawā o abita ato de, nemasu", "m": "Setelah mandi, tidur." }
-    ]
-  },
-  "g_koto_dekiru": {
-    "desc": "こと mengubah KATA KERJA menjadi KATA BENDA, lalu bisa dipasangkan dengan できます (bisa). Pola: kata kerja bentuk kamus + こと が できます = 'bisa melakukan …'. Ini cara menyatakan kemampuan untuk kata kerja.",
-    "pola": "kata kerja (bentuk kamus) + ことが できます",
-    "ex": [
-      { "w": "すしを つくることが できます。", "k": "sushi o tsukuru koto ga dekimasu", "m": "Bisa membuat sushi." },
-      { "w": "ここで カードを つかうことが できますか。", "k": "koko de kādo o tsukau koto ga dekimasu ka", "m": "Bisa pakai kartu di sini?" }
-    ]
-  },
-  "g_tsumori": {
-    "desc": "つもり = NIAT/RENCANA yang sudah diputuskan sendiri. Pola: kata kerja bentuk kamus + つもりです. Lebih kuat daripada でしょう (mungkin) dan berbeda dari たい (sekadar ingin).",
-    "pola": "kata kerja (bentuk kamus) + つもりです",
-    "ex": [
-      { "w": "らいねん にほんへ いくつもりです。", "k": "rainen nihon e iku tsumori desu", "m": "Tahun depan berniat pergi ke Jepang." },
-      { "w": "きょうは うちに いるつもりです。", "k": "kyō wa uchi ni iru tsumori desu", "m": "Hari ini berniat di rumah saja." }
-    ]
-  },
-  "g_tari": {
-    "desc": "たり…たり します mendaftar beberapa kegiatan yang dilakukan BERGANTIAN atau sebagai contoh, tidak berurutan. Kata kerja memakai bentuk た + り. Kalimat ditutup します.",
-    "pola": "kata kerja (bentuk た) + り、… + り します",
-    "ex": [
-      { "w": "やすみの ひは ねたり ほんを よんだり します。", "k": "yasumi no hi wa netari hon o yondari shimasu", "m": "Hari libur tidur, baca buku, dan sebagainya." },
-      { "w": "ともだちと はなしたり あるいたり しました。", "k": "tomodachi to hanashitari aruitari shimashita", "m": "Ngobrol dan jalan-jalan dengan teman." }
-    ]
-  },
-  "g_narimasu": {
-    "desc": "なります = 'menjadi'. Untuk kata sifat-i: buang い + く なります (さむい → さむく なります). Untuk kata sifat-na dan kata benda: + に なります. Jangan campur keduanya.",
-    "pola": "sifat-i → く／sifat-na & benda → に + なります",
-    "ex": [
-      { "w": "だんだん あたたかく なりました。", "k": "dandan atatakaku narimashita", "m": "Lama-lama jadi hangat." },
-      { "w": "せんせいに なりたいです。", "k": "sensei ni naritai desu", "m": "Ingin jadi guru." }
-    ]
-  },
-  "g_shiteimasu": {
-    "desc": "しています di sini bukan 'sedang melakukan', tapi KEADAAN yang melekat: メガネを かけています = memakai kacamata (keadaan sekarang), しっています = tahu. Sama seperti けっこんしています (sudah menikah).",
-    "pola": "benda を + kata kerja (bentuk て) + います",
-    "ex": [
-      { "w": "あの ひとは ぼうしを かぶっています。", "k": "ano hito wa bōshi o kabutte imasu", "m": "Orang itu memakai topi." },
-      { "w": "わたしは めがねを かけています。", "k": "watashi wa megane o kakete imasu", "m": "Saya memakai kacamata." }
-    ]
-  }
+ "_readme": "Penjelasan partikel & pola kalimat bahasa Indonesia. Key = id di grammar.json. Field: desc = kegunaan + kapan dipakai; pola = rumus singkat; ex = contoh [{w: kalimat, k: romaji, m: arti}]. Dijaga src/features/learn/notes.test.js",
+ "g_ni_freq": {
+  "desc": "に di sini berarti 'per' — dipakai untuk menyatakan frekuensi dalam rentang waktu. Rumusnya rentang waktu + に + jumlah + かい (kali). に menerjemahkan 'dalam/tiap' pada frasa seperti 'dua kali sebulan'.",
+  "pola": "waktu + に + jumlah + かい",
+  "ex": [
+   {
+    "w": "いっしゅうかんに 3かい プールに いきます。",
+    "k": "isshuukan ni sankai pūru ni ikimasu",
+    "m": "Seminggu tiga kali pergi ke kolam renang.",
+    "m_en": "Go to the pool three times a week."
+   },
+   {
+    "w": "いちにちに 8じかん ねます。",
+    "k": "ichinichi ni hachijikan nemasu",
+    "m": "Sehari tidur delapan jam.",
+    "m_en": "Sleep eight hours a day."
+   }
+  ],
+  "desc_en": "に here means 'per' — used to express frequency within a time span. The formula is time span + に + number + かい (times). に translates as 'in/per' in phrases like 'twice a month'.",
+  "pola_en": "time + に + quantity + かい"
+ },
+ "g_ya_list": {
+  "desc": "や menghubungkan dua kata benda sebagai daftar yang TIDAK lengkap — seperti 'A dan B (dan lain-lain)'. Berbeda dengan と yang mendaftar semua barang secara lengkap. Cocok saat kamu cuma menyebut sebagian contoh.",
+  "pola": "A や B（など）",
+  "ex": [
+   {
+    "w": "つくえの うえに ほんや ノートが あります。",
+    "k": "tsukue no ue ni hon ya nōto ga arimasu",
+    "m": "Di atas meja ada buku, catatan, dan lain-lain.",
+    "m_en": "On the desk there are books, notebooks, and so on."
+   },
+   {
+    "w": "にちようびは そうじや せんたくを します。",
+    "k": "nichiyōbi wa sōji ya sentaku o shimasu",
+    "m": "Hari Minggu bersih-bersih, cuci baju, dan sebagainya.",
+    "m_en": "On Sundays I clean, do laundry, and so on."
+   }
+  ],
+  "desc_en": "や links two nouns as an INCOMPLETE list — like 'A and B (among others)'. It differs from と, which lists everything exhaustively. Use it when you're only naming a few examples.",
+  "pola_en": "A や B（など）"
+ },
+ "g_de_place": {
+  "desc": "で menandai TEMPAT terjadinya kegiatan. Bedanya dengan に: に = tempat keberadaan atau tujuan, で = tempat kamu melakukan sesuatu (bekerja, makan, belajar).",
+  "pola": "tempat + で + kata kerja",
+  "ex": [
+   {
+    "w": "としょかんで べんきょうします。",
+    "k": "toshokan de benkyō shimasu",
+    "m": "Belajar di perpustakaan.",
+    "m_en": "Study at the library."
+   },
+   {
+    "w": "レストランで ひるごはんを たべました。",
+    "k": "resutoran de hirugohan o tabemashita",
+    "m": "Makan siang di restoran.",
+    "m_en": "Ate lunch at the restaurant."
+   }
+  ],
+  "desc_en": "で marks the PLACE where an activity happens. The difference from に: に = place of existence or destination, で = the place where you do something (work, eat, study).",
+  "pola_en": "place + で + verb"
+ },
+ "g_ga_desire": {
+  "desc": "が dipakai untuk menandai OBJEK dari ほしい (ingin) dan たい (ingin melakukan). Di pola ini が menunjuk barang yang diinginkan, bukan pelakunya. は juga bisa, tapi が lebih netral dan lebih sering di buku teks.",
+  "pola": "… が ほしいです / … が 〜たいです",
+  "ex": [
+   {
+    "w": "あたらしい けいたいが ほしいです。",
+    "k": "atarashii keitai ga hoshii desu",
+    "m": "Ingin HP baru.",
+    "m_en": "I want a new phone."
+   },
+   {
+    "w": "つめたい みずが のみたいです。",
+    "k": "tsumetai mizu ga nomitai desu",
+    "m": "Ingin minum air dingin.",
+    "m_en": "I want to drink cold water."
+   }
+  ],
+  "desc_en": "が marks the OBJECT of ほしい (want) and たい (want to do). In this pattern が points to the thing desired, not the person doing the wanting. は also works, but が is more neutral and more common in textbooks.",
+  "pola_en": "… が ほしいです / … が 〜たいです"
+ },
+ "g_mo_nothing": {
+  "desc": "何も (なにも · nanimo) berarti 'apa-apa' dan WAJIB dipakai bersama kata kerja bentuk negatif supaya berarti 'tidak ada apa-apa / tidak melakukan apa-apa'. Kalau dipakai dengan bentuk positif artinya kacau.",
+  "pola": "何も + kata kerja negatif",
+  "ex": [
+   {
+    "w": "きのうは なにも たべませんでした。",
+    "k": "kinō wa nanimo tabemasen deshita",
+    "m": "Kemarin tidak makan apa-apa.",
+    "m_en": "I didn't eat anything yesterday."
+   },
+   {
+    "w": "へやには なにも ありません。",
+    "k": "heya ni wa nanimo arimasen",
+    "m": "Di kamar tidak ada apa-apa.",
+    "m_en": "There's nothing in the room."
+   }
+  ],
+  "desc_en": "何も (なにも · nanimo) means 'anything' and MUST be used with a negative verb to mean 'nothing / not doing anything'. With a positive verb the meaning breaks down.",
+  "pola_en": "何も + negative verb"
+ },
+ "g_zutto_compare": {
+  "desc": "ずっと menempel pada kata sifat untuk memperkuat perbandingan: 'jauh lebih'. Dipakai setelah より (daripada) untuk menegaskan selisihnya besar, bukan cuma sedikit.",
+  "pola": "A は B より ずっと + kata sifat",
+  "ex": [
+   {
+    "w": "でんしゃは バスより ずっと はやいです。",
+    "k": "densha wa basu yori zutto hayai desu",
+    "m": "Kereta jauh lebih cepat daripada bus.",
+    "m_en": "The train is far faster than the bus."
+   },
+   {
+    "w": "この へやの ほうが ずっと しずかです。",
+    "k": "kono heya no hō ga zutto shizuka desu",
+    "m": "Kamar ini jauh lebih tenang.",
+    "m_en": "This room is far quieter."
+   }
+  ],
+  "desc_en": "ずっと attaches to an adjective to strengthen a comparison: 'far more'. It follows より (than) to stress that the gap is large, not slight.",
+  "pola_en": "A は B より ずっと + adjective"
+ },
+ "g_wa_topic": {
+  "desc": "は adalah partikel TOPIK — menandai 'soal apa' kalimat ini bicara, dan berlaku sampai akhir kalimat. わたしは = 'kalau saya, …'. Jangan tertukar dengan が yang menandai pelaku aksi.",
+  "pola": "topik + は + komentar",
+  "ex": [
+   {
+    "w": "たなかさんは せんせいです。",
+    "k": "tanaka-san wa sensei desu",
+    "m": "Tanaka adalah guru.",
+    "m_en": "Tanaka is a teacher."
+   },
+   {
+    "w": "この ほんは おもしろいです。",
+    "k": "kono hon wa omoshiroi desu",
+    "m": "Buku ini menarik.",
+    "m_en": "This book is interesting."
+   }
+  ],
+  "desc_en": "は is the TOPIC particle — it marks 'what this sentence is about', and its scope runs to the end of the sentence. わたしは = 'as for me, …'. Don't confuse it with が, which marks the doer of an action.",
+  "pola_en": "topic + は + comment"
+ },
+ "g_wo_object": {
+  "desc": "を menandai OBJEK LANGSUNG — benda yang dikenai kata kerja. パンを たべます = makan roti. Urutannya objek dulu, kata kerja di akhir.",
+  "pola": "objek + を + kata kerja",
+  "ex": [
+   {
+    "w": "まいにち にほんごを べんきょうします。",
+    "k": "mainichi nihongo o benkyō shimasu",
+    "m": "Setiap hari belajar bahasa Jepang.",
+    "m_en": "Study Japanese every day."
+   },
+   {
+    "w": "おんがくを ききます。",
+    "k": "ongaku o kikimasu",
+    "m": "Mendengarkan musik.",
+    "m_en": "Listen to music."
+   }
+  ],
+  "desc_en": "を marks the DIRECT OBJECT — the thing the verb acts on. パンを たべます = eat bread. The order is object first, verb at the end.",
+  "pola_en": "object + を + verb"
+ },
+ "g_ni_time": {
+  "desc": "に menempel pada WAKTU yang spesifik (jam, tanggal, hari dalam sebulan) — 6じに, 3がつに. Tidak dipakai untuk waktu relatif seperti きょう, あした, まいにち.",
+  "pola": "waktu spesifik + に + kata kerja",
+  "ex": [
+   {
+    "w": "よる 11じに ねます。",
+    "k": "yoru jūichiji ni nemasu",
+    "m": "Tidur jam sebelas malam.",
+    "m_en": "Go to bed at eleven at night."
+   },
+   {
+    "w": "4がつに にほんへ いきます。",
+    "k": "shigatsu ni nihon e ikimasu",
+    "m": "Bulan April pergi ke Jepang.",
+    "m_en": "Go to Japan in April."
+   }
+  ],
+  "desc_en": "に attaches to a SPECIFIC time (clock time, date, day of the month) — 6じに, 3がつに. It is not used with relative time words like きょう, あした, まいにち.",
+  "pola_en": "specific time + に + verb"
+ },
+ "g_ni_destination": {
+  "desc": "に menandai TITIK TUJUAN perpindahan — tempat yang jadi akhir gerakan. Bisa diganti へ dengan arti hampir sama; に lebih menekankan 'tiba di'. Jangan pakai で untuk tujuan.",
+  "pola": "tempat + に／へ + いきます・きます・かえります",
+  "ex": [
+   {
+    "w": "あした がっこうに いきます。",
+    "k": "ashita gakkō ni ikimasu",
+    "m": "Besok pergi ke sekolah.",
+    "m_en": "Go to school tomorrow."
+   },
+   {
+    "w": "7じに うちに かえります。",
+    "k": "shichiji ni uchi ni kaerimasu",
+    "m": "Jam tujuh pulang ke rumah.",
+    "m_en": "Go home at seven."
+   }
+  ],
+  "desc_en": "に marks the DESTINATION of movement — the place where the motion ends. It can be swapped for へ with almost the same meaning; に emphasizes 'arriving at'. Never use で for a destination.",
+  "pola_en": "place + に／へ + いきます・きます・かえります"
+ },
+ "g_de_tool": {
+  "desc": "で menandai ALAT atau BAHASA yang dipakai untuk melakukan sesuatu. はしで = dengan sumpit, にほんごで = dengan bahasa Jepang. Bisa juga untuk transportasi (でんしゃで).",
+  "pola": "alat／bahasa + で + kata kerja",
+  "ex": [
+   {
+    "w": "ペンで なまえを かいてください。",
+    "k": "pen de namae o kaite kudasai",
+    "m": "Tolong tulis nama dengan pulpen.",
+    "m_en": "Please write your name with a pen."
+   },
+   {
+    "w": "にほんごで はなしましょう。",
+    "k": "nihongo de hanashimashō",
+    "m": "Ayo bicara dengan bahasa Jepang.",
+    "m_en": "Let's speak in Japanese."
+   }
+  ],
+  "desc_en": "で marks the TOOL or LANGUAGE used to do something. はしで = with chopsticks, にほんごで = in Japanese. It also covers transportation (でんしゃで).",
+  "pola_en": "tool／language + で + verb"
+ },
+ "g_ga_suki": {
+  "desc": "が dipakai bersama すき (suka), きらい (benci), じょうず (mahir), わかります (paham). Objek perasaan atau kemampuan ditandai が, bukan を. わたしは いぬが すきです = 'soal saya, anjing itu menyenangkan'.",
+  "pola": "… が すき／きらい／じょうず／わかります",
+  "ex": [
+   {
+    "w": "わたしは にほんの おんがくが すきです。",
+    "k": "watashi wa nihon no ongaku ga suki desu",
+    "m": "Saya suka musik Jepang.",
+    "m_en": "I like Japanese music."
+   },
+   {
+    "w": "たなかさんは かんじが わかります。",
+    "k": "tanaka-san wa kanji ga wakarimasu",
+    "m": "Tanaka paham kanji.",
+    "m_en": "Tanaka understands kanji."
+   }
+  ],
+  "desc_en": "が is used with すき (like), きらい (dislike), じょうず (good at), and わかります (understand). The object of feeling or ability takes が, not を. わたしは いぬが すきです literally reads 'as for me, dogs are likable'.",
+  "pola_en": "… が すき／きらい／じょうず／わかります"
+ },
+ "g_to_with": {
+  "desc": "と berarti 'bersama/dengan' untuk menyatakan lawan interaksi — orang yang menemani kamu melakukan sesuatu. ともだちと = bersama teman. Bedanya dengan で (alat): と untuk ORANG.",
+  "pola": "orang + と + kata kerja",
+  "ex": [
+   {
+    "w": "かぞくと りょこうします。",
+    "k": "kazoku to ryokō shimasu",
+    "m": "Bepergian bersama keluarga.",
+    "m_en": "Travel with my family."
+   },
+   {
+    "w": "せんせいと はなしました。",
+    "k": "sensei to hanashimashita",
+    "m": "Berbicara dengan guru.",
+    "m_en": "Talked with the teacher."
+   }
+  ],
+  "desc_en": "と means 'together with' and marks the partner in an interaction — the person who joins you in doing something. ともだちと = with a friend. The contrast with で (tool): と is for PEOPLE.",
+  "pola_en": "person + と + verb"
+ },
+ "g_kara_from": {
+  "desc": "から menandai TITIK AWAL — waktu mulai atau tempat asal. 9じから = mulai jam sembilan. Pasangan alaminya まで (sampai).",
+  "pola": "titik awal + から（+ titik akhir + まで）",
+  "ex": [
+   {
+    "w": "あさ 7じから はたらきます。",
+    "k": "asa shichiji kara hatarakimasu",
+    "m": "Bekerja mulai jam tujuh pagi.",
+    "m_en": "Work from seven in the morning."
+   },
+   {
+    "w": "インドネシアから きました。",
+    "k": "indoneshia kara kimashita",
+    "m": "Datang dari Indonesia.",
+    "m_en": "Came from Indonesia."
+   }
+  ],
+  "desc_en": "から marks the STARTING POINT — when something begins, or where it comes from. 9じから = from nine o'clock. Its natural partner is まで (until).",
+  "pola_en": "starting point + から（+ ending point + まで）"
+ },
+ "g_made_until": {
+  "desc": "まで menandai BATAS AKHIR — 'sampai'. Bisa untuk waktu (5じまで) maupun tempat (えきまで). Sering berpasangan dengan から.",
+  "pola": "batas akhir + まで",
+  "ex": [
+   {
+    "w": "ぎんこうは 3じまで です。",
+    "k": "ginkō wa sanji made desu",
+    "m": "Bank buka sampai jam tiga.",
+    "m_en": "The bank is open until three."
+   },
+   {
+    "w": "えきまで あるきました。",
+    "k": "eki made arukimashita",
+    "m": "Berjalan sampai stasiun.",
+    "m_en": "Walked as far as the station."
+   }
+  ],
+  "desc_en": "まで marks the END LIMIT — 'until'. It works for both time (5じまで) and place (えきまで). It often pairs with から.",
+  "pola_en": "end limit + まで"
+ },
+ "g_mo_also": {
+  "desc": "も menggantikan は atau が untuk berarti 'juga'. Kalau わたしは がくせいです (saya siswa), maka たなかさんも = Tanaka juga. も tidak bisa digabung dengan は/が/を di posisi yang sama.",
+  "pola": "topik + も + komentar",
+  "ex": [
+   {
+    "w": "わたしも いきます。",
+    "k": "watashi mo ikimasu",
+    "m": "Saya juga pergi.",
+    "m_en": "I'm going too."
+   },
+   {
+    "w": "この みせは やすいです。あの みせも やすいです。",
+    "k": "kono mise wa yasui desu. ano mise mo yasui desu",
+    "m": "Toko ini murah. Toko itu juga murah.",
+    "m_en": "This shop is cheap. That shop is cheap too."
+   }
+  ],
+  "desc_en": "も replaces は or が to mean 'also/too'. If わたしは がくせいです is 'I'm a student', then たなかさんも = 'Tanaka too'. も cannot stack with は/が/を in the same slot.",
+  "pola_en": "topic + も + comment"
+ },
+ "g_no_possession": {
+  "desc": "の menghubungkan dua kata benda: pemilik + の + benda. わたしの ほん = buku saya. Bisa juga untuk asal (にほんの くるま = mobil Jepang) dan penjelas (えいごの せんせい = guru bahasa Inggris).",
+  "pola": "A の B = B milik A／B dari A",
+  "ex": [
+   {
+    "w": "これは せんせいの かさです。",
+    "k": "kore wa sensei no kasa desu",
+    "m": "Ini payung guru.",
+    "m_en": "This is the teacher's umbrella."
+   },
+   {
+    "w": "にほんの アニメが すきです。",
+    "k": "nihon no anime ga suki desu",
+    "m": "Suka anime Jepang.",
+    "m_en": "I like Japanese anime."
+   }
+  ],
+  "desc_en": "の links two nouns: owner + の + thing. わたしの ほん = my book. It also covers origin (にほんの くるま = a Japanese car) and specification (えいごの せんせい = an English teacher).",
+  "pola_en": "A の B = B belonging to A／B from A"
+ },
+ "g_ga_exist": {
+  "desc": "が menandai BENDA YANG ADA dalam kalimat keberadaan あります (benda mati) dan います (makhluk hidup). Pola: tempat に … が あります。Yang baru disebut pertama kali pakai が; setelah itu pakai は.",
+  "pola": "tempat + に + benda + が あります／います",
+  "ex": [
+   {
+    "w": "つくえの うえに ペンが あります。",
+    "k": "tsukue no ue ni pen ga arimasu",
+    "m": "Di atas meja ada pulpen.",
+    "m_en": "There's a pen on the desk."
+   },
+   {
+    "w": "こうえんに こどもが います。",
+    "k": "kōen ni kodomo ga imasu",
+    "m": "Di taman ada anak-anak.",
+    "m_en": "There are children in the park."
+   }
+  ],
+  "desc_en": "が marks the THING THAT EXISTS in sentences with あります (inanimate) and います (animate). Pattern: place に … が あります. Something mentioned for the first time takes が; after that it takes は.",
+  "pola_en": "place + に + thing + が あります／います"
+ },
+ "g_yori_than": {
+  "desc": "より menandai PEMBANDING dalam kalimat 'lebih … daripada'. Rumusnya A は B より + kata sifat. より menempel pada B (yang jadi pembanding).",
+  "pola": "A は B より + kata sifat",
+  "ex": [
+   {
+    "w": "なつは ふゆより あついです。",
+    "k": "natsu wa fuyu yori atsui desu",
+    "m": "Musim panas lebih panas daripada musim dingin.",
+    "m_en": "Summer is hotter than winter."
+   },
+   {
+    "w": "でんしゃの ほうが バスより べんりです。",
+    "k": "densha no hō ga basu yori benri desu",
+    "m": "Kereta lebih praktis daripada bus.",
+    "m_en": "The train is more convenient than the bus."
+   }
+  ],
+  "desc_en": "より marks the STANDARD OF COMPARISON in a 'more … than' sentence. The formula is A は B より + adjective. より attaches to B, the thing being compared against.",
+  "pola_en": "A は B より + adjective"
+ },
+ "g_ni_purpose": {
+  "desc": "に menandai TUJUAN KEGIATAN setelah kata kerja bentuk ます-stem (bentuk yang dipakai sebelum ます). かいものに いきます = pergi UNTUK belanja. Hati-hati: bentuknya かいもの (kata benda), bukan かいものを.",
+  "pola": "kata kerja (stem)／kata benda kegiatan + に + いきます",
+  "ex": [
+   {
+    "w": "えいがを みに いきます。",
+    "k": "eiga o mi ni ikimasu",
+    "m": "Pergi untuk menonton film.",
+    "m_en": "Go to see a movie."
+   },
+   {
+    "w": "ごはんを たべに かえります。",
+    "k": "gohan o tabe ni kaerimasu",
+    "m": "Pulang untuk makan.",
+    "m_en": "Go home to eat."
+   }
+  ],
+  "desc_en": "に marks the PURPOSE of going, after a verb in ます-stem form (the form that comes before ます). かいものに いきます = go TO shop. Watch out: the form is かいもの (a noun), not かいものを.",
+  "pola_en": "verb (stem)／noun activity + に + いきます"
+ },
+ "g_dake_only": {
+  "desc": "だけ berarti 'hanya' dan bisa dipakai dengan kalimat POSITIF maupun negatif. Letaknya setelah kata yang dibatasi. Bedanya dengan しか: しか selalu butuh kata kerja negatif.",
+  "pola": "kata + だけ",
+  "ex": [
+   {
+    "w": "みずだけ のみます。",
+    "k": "mizu dake nomimasu",
+    "m": "Hanya minum air.",
+    "m_en": "Drink only water."
+   },
+   {
+    "w": "ひとりだけ きました。",
+    "k": "hitori dake kimashita",
+    "m": "Hanya satu orang yang datang.",
+    "m_en": "Only one person came."
+   }
+  ],
+  "desc_en": "だけ means 'only' and works with both POSITIVE and negative sentences. It follows the word it limits. The contrast with しか: しか always requires a negative verb.",
+  "pola_en": "word + だけ"
+ },
+ "g_shika_only": {
+  "desc": "しか juga berarti 'hanya', tapi WAJIB diikuti kata kerja NEGATIF. Kesannya lebih menekankan keterbatasan: ひとつしか ありません = 'cuma ada satu (tidak lebih)'. Ini kesalahan klasik pemula — しか + kalimat positif itu salah.",
+  "pola": "kata + しか + kata kerja negatif",
+  "ex": [
+   {
+    "w": "でんしゃしか ありません。",
+    "k": "densha shika arimasen",
+    "m": "Cuma ada kereta.",
+    "m_en": "There's only a train."
+   },
+   {
+    "w": "にほんごしか はなせません。",
+    "k": "nihongo shika hanasemasen",
+    "m": "Cuma bisa bicara bahasa Jepang.",
+    "m_en": "I can only speak Japanese."
+   }
+  ],
+  "desc_en": "しか also means 'only', but it MUST be followed by a NEGATIVE verb. It stresses limitation more: ひとつしか ありません = 'there's only one (and no more)'. This is a classic beginner mistake — しか with a positive sentence is wrong.",
+  "pola_en": "word + しか + negative verb"
+ },
+ "g_ga_but": {
+  "desc": "が sebagai KONJUNGSI di tengah kalimat berarti 'tapi/tetapi' — menyambung dua klausa yang bertentangan. Ditulis dengan koma sesudahnya. Jangan tertukar dengan が partikel subjek di awal kalimat.",
+  "pola": "kalimat 1 + が、+ kalimat 2",
+  "ex": [
+   {
+    "w": "この みせは やすいですが、おいしいです。",
+    "k": "kono mise wa yasui desu ga, oishii desu",
+    "m": "Toko ini murah, tapi enak.",
+    "m_en": "This shop is cheap, but tasty."
+   },
+   {
+    "w": "にほんごは むずかしいですが、おもしろいです。",
+    "k": "nihongo wa muzukashii desu ga, omoshiroi desu",
+    "m": "Bahasa Jepang susah, tapi menarik.",
+    "m_en": "Japanese is hard, but interesting."
+   }
+  ],
+  "desc_en": "が as a CONJUNCTION mid-sentence means 'but' — it joins two contrasting clauses, followed by a comma. Don't confuse it with the subject particle が at the start of a sentence.",
+  "pola_en": "sentence 1 + が、+ sentence 2"
+ },
+ "g_dakara_so": {
+  "desc": "ですから (atau だから dalam bentuk kasual) berarti 'karena itu / jadi' — menyimpulkan dari kalimat sebelumnya. Letaknya di AWAL kalimat kedua dan diikuti koma.",
+  "pola": "sebab。ですから、akibat。",
+  "ex": [
+   {
+    "w": "あしたは テストです。ですから、きょう べんきょうします。",
+    "k": "ashita wa tesuto desu. desukara, kyō benkyō shimasu",
+    "m": "Besok ujian. Karena itu, hari ini belajar.",
+    "m_en": "There's a test tomorrow. So I'm studying today."
+   },
+   {
+    "w": "さむいです。ですから、まどを しめます。",
+    "k": "samui desu. desukara, mado o shimemasu",
+    "m": "Dingin. Jadi jendela ditutup.",
+    "m_en": "It's cold. So I'll close the window."
+   }
+  ],
+  "desc_en": "ですから (or だから in casual form) means 'therefore / so' — it draws a conclusion from the previous sentence. It sits at the START of the second sentence, followed by a comma.",
+  "pola_en": "reason。ですから、result。"
+ },
+ "g_mashou_let": {
+  "desc": "ましょう mengajak melakukan sesuatu bersama: 'ayo/mari'. Dibentuk dari ます-stem + ましょう. Lebih sopan daripada bentuk kasual, dan biasanya dipakai kalau lawan bicara sudah jelas setuju.",
+  "pola": "kata kerja (stem) + ましょう",
+  "ex": [
+   {
+    "w": "いっしょに かえりましょう。",
+    "k": "issho ni kaerimashō",
+    "m": "Ayo pulang bersama.",
+    "m_en": "Let's go home together."
+   },
+   {
+    "w": "ちょっと やすみましょう。",
+    "k": "chotto yasumimashō",
+    "m": "Mari istirahat sebentar.",
+    "m_en": "Let's rest for a bit."
+   }
+  ],
+  "desc_en": "ましょう invites doing something together: 'let's'. Formed from the ます-stem + ましょう. It's politer than the casual form and usually used when the other person is clearly on board.",
+  "pola_en": "verb (stem) + ましょう"
+ },
+ "g_masenka_invite": {
+  "desc": "ませんか adalah ajakan SOPAN berbentuk pertanyaan negatif: 'maukah …?'. Lebih halus daripada ましょう karena memberi ruang menolak. Jawaban setuju: ええ、いいですね / ぜひ.",
+  "pola": "kata kerja (stem) + ませんか",
+  "ex": [
+   {
+    "w": "あした えいがを みませんか。",
+    "k": "ashita eiga o mimasen ka",
+    "m": "Maukah besok nonton film?",
+    "m_en": "Won't you watch a movie tomorrow?"
+   },
+   {
+    "w": "いっしょに おひるごはんを たべませんか。",
+    "k": "issho ni ohirugohan o tabemasen ka",
+    "m": "Maukah makan siang bersama?",
+    "m_en": "Won't you have lunch together?"
+   }
+  ],
+  "desc_en": "ませんか is a POLITE invitation phrased as a negative question: 'won't you …?'. It's softer than ましょう because it leaves room to decline. To accept: ええ、いいですね / ぜひ.",
+  "pola_en": "verb (stem) + ませんか"
+ },
+ "g_tai_want": {
+  "desc": "たい menyatakan KEINGINAN SENDIRI (ingin melakukan). Dibentuk dari ます-stem + たい, lalu dikonjugasi seperti kata sifat-i. Untuk keinginan orang lain jangan pakai たい (terkesan seperti membaca pikiran) — pakai たがっています.",
+  "pola": "kata kerja (stem) + たいです",
+  "ex": [
+   {
+    "w": "にほんへ いきたいです。",
+    "k": "nihon e ikitai desu",
+    "m": "Ingin pergi ke Jepang.",
+    "m_en": "I want to go to Japan."
+   },
+   {
+    "w": "つめたい コーヒーが のみたいです。",
+    "k": "tsumetai kōhī ga nomitai desu",
+    "m": "Ingin minum kopi dingin.",
+    "m_en": "I want to drink cold coffee."
+   }
+  ],
+  "desc_en": "たい expresses your OWN desire (want to do). Formed from the ます-stem + たい, then conjugated like an i-adjective. Don't use たい for other people's desires (it sounds like mind-reading) — use たがっています.",
+  "pola_en": "verb (stem) + たいです"
+ },
+ "g_tekudasai_please": {
+  "desc": "てください = 'tolong lakukan'. Pakai kata kerja bentuk て + ください. Untuk permintaan sopan yang lebih halus, gunakan ていただけませんか.",
+  "pola": "kata kerja (bentuk て) + ください",
+  "ex": [
+   {
+    "w": "ゆっくり はなしてください。",
+    "k": "yukkuri hanashite kudasai",
+    "m": "Tolong bicara pelan-pelan.",
+    "m_en": "Please speak slowly."
+   },
+   {
+    "w": "まどを あけてください。",
+    "k": "mado o akete kudasai",
+    "m": "Tolong buka jendelanya.",
+    "m_en": "Please open the window."
+   }
+  ],
+  "desc_en": "てください = 'please do'. Use the te-form of a verb + ください. For a more polite request, use ていただけませんか.",
+  "pola_en": "verb (te-form) + ください"
+ },
+ "g_temoii_may": {
+  "desc": "てもいい (bentuk lengkap てもいいです) meminta atau memberi IZIN: 'boleh …?'. Bentuk pertanyaannya てもいいですか. Jangan dipakai untuk menawarkan bantuan.",
+  "pola": "kata kerja (bentuk て) + もいいですか",
+  "ex": [
+   {
+    "w": "ここに すわってもいいですか。",
+    "k": "koko ni suwatte mo ii desu ka",
+    "m": "Boleh duduk di sini?",
+    "m_en": "May I sit here?"
+   },
+   {
+    "w": "この ほんを かりてもいいですか。",
+    "k": "kono hon o karite mo ii desu ka",
+    "m": "Boleh pinjam buku ini?",
+    "m_en": "May I borrow this book?"
+   }
+  ],
+  "desc_en": "てもいい (full form てもいいです) asks for or grants PERMISSION: 'may I …?'. The question form is てもいいですか. Don't use it to offer help.",
+  "pola_en": "verb (te-form) + もいいですか"
+ },
+ "g_tewaike_mustnot": {
+  "desc": "てはいけない = 'tidak boleh' — larangan. Bentuk sopannya てはいけません. Dibentuk dari kata kerja bentuk て + はいけません. Lebih tegas daripada ないでください (jangan/tolong jangan).",
+  "pola": "kata kerja (bentuk て) + はいけません",
+  "ex": [
+   {
+    "w": "ここに はいっては いけません。",
+    "k": "koko ni haitte wa ikemasen",
+    "m": "Tidak boleh masuk ke sini.",
+    "m_en": "You must not enter here."
+   },
+   {
+    "w": "じゅぎょうちゅうに はなしては いけません。",
+    "k": "jugyōchū ni hanashite wa ikemasen",
+    "m": "Tidak boleh bicara saat pelajaran.",
+    "m_en": "You must not talk during class."
+   }
+  ],
+  "desc_en": "てはいけない = 'must not' — a prohibition. The polite form is てはいけません, built from the te-form + はいけません. It's stronger than ないでください (please don't).",
+  "pola_en": "verb (te-form) + はいけません"
+ },
+ "g_teiru_ing": {
+  "desc": "ています punya dua fungsi: (1) aksi SEDANG berlangsung (いま あめが ふっています), (2) KEADAAN hasil dari aksi yang sudah selesai (けっこんしています = sudah menikah). Bentuk dari kata kerja て + います.",
+  "pola": "kata kerja (bentuk て) + います",
+  "ex": [
+   {
+    "w": "いま、でんわを かけています。",
+    "k": "ima, denwa o kakete imasu",
+    "m": "Sekarang sedang menelepon.",
+    "m_en": "I'm on the phone right now."
+   },
+   {
+    "w": "とうきょうに すんでいます。",
+    "k": "tōkyō ni sunde imasu",
+    "m": "Tinggal di Tokyo.",
+    "m_en": "I live in Tokyo."
+   }
+  ],
+  "desc_en": "ています has two jobs: (1) an action IN PROGRESS (いま あめが ふっています), (2) a STATE resulting from a completed action (けっこんしています = is married). Formed from the te-form + います.",
+  "pola_en": "verb (te-form) + います"
+ },
+ "g_naide_dont": {
+  "desc": "ないでください = 'tolong jangan …'. Pakai kata kerja bentuk ない (bentuk negatif pendek) + でください. Ini permintaan, bukan larangan keras — untuk larangan tegas pakai てはいけません.",
+  "pola": "kata kerja (bentuk ない) + でください",
+  "ex": [
+   {
+    "w": "しんぱいしないでください。",
+    "k": "shinpai shinaide kudasai",
+    "m": "Tolong jangan khawatir.",
+    "m_en": "Please don't worry."
+   },
+   {
+    "w": "ここで たばこを すわないでください。",
+    "k": "koko de tabako o suwanaide kudasai",
+    "m": "Tolong jangan merokok di sini.",
+    "m_en": "Please don't smoke here."
+   }
+  ],
+  "desc_en": "ないでください = 'please don't …'. Use the nai-form (short negative) + でください. This is a request, not a hard prohibition — for a firm ban use てはいけません.",
+  "pola_en": "verb (nai-form) + でください"
+ },
+ "g_nakutemo_neednot": {
+  "desc": "なくてもいい = 'tidak perlu / boleh tidak'. Pakai kata kerja bentuk ない, buang い lalu + くてもいいです. Kebalikannya なければなりません (harus).",
+  "pola": "kata kerja (bentuk ない → なくて) + もいいです",
+  "ex": [
+   {
+    "w": "あした こなくてもいいです。",
+    "k": "ashita konakute mo ii desu",
+    "m": "Besok tidak perlu datang.",
+    "m_en": "You don't have to come tomorrow."
+   },
+   {
+    "w": "いそがなくてもいいですよ。",
+    "k": "isoganakute mo ii desu yo",
+    "m": "Tidak perlu buru-buru, kok.",
+    "m_en": "You don't need to hurry."
+   }
+  ],
+  "desc_en": "なくてもいい = 'don't have to / may not'. Take the nai-form, drop い, add くてもいいです. Its opposite is なければなりません (must).",
+  "pola_en": "verb (nai-form → なくて) + もいいです"
+ },
+ "g_dochira": {
+  "desc": "どちら menanyakan pilihan di antara DUA hal — 'yang mana'. Lebih sopan daripada どっち. Untuk tiga pilihan atau lebih pakai どれ.",
+  "pola": "A と B と どちらが …",
+  "ex": [
+   {
+    "w": "バスと でんしゃと どちらが はやいですか。",
+    "k": "basu to densha to dochira ga hayai desu ka",
+    "m": "Bus atau kereta, mana yang cepat?",
+    "m_en": "Bus or train, which is faster?"
+   },
+   {
+    "w": "おちゃと コーヒーと どちらが すきですか。",
+    "k": "ocha to kōhī to dochira ga suki desu ka",
+    "m": "Teh atau kopi, mana yang kamu suka?",
+    "m_en": "Tea or coffee, which do you like?"
+   }
+  ],
+  "desc_en": "どちら asks which of TWO options — 'which one'. It's politer than どっち. For three or more options use どれ.",
+  "pola_en": "A と B と どちらが …"
+ },
+ "g_houga": {
+  "desc": "のほうが menandai PIHAK YANG DIPILIH dalam perbandingan: 'yang lebih …'. Polanya A のほうが B より + sifat, atau menjawab pertanyaan どちら dengan 〜のほうがいいです.",
+  "pola": "A のほうが（B より）+ kata sifat",
+  "ex": [
+   {
+    "w": "なつの ほうが すきです。",
+    "k": "natsu no hō ga suki desu",
+    "m": "Lebih suka musim panas.",
+    "m_en": "I like summer better."
+   },
+   {
+    "w": "こっちの ほうが やすいです。",
+    "k": "kotchi no hō ga yasui desu",
+    "m": "Yang ini lebih murah.",
+    "m_en": "This one is cheaper."
+   }
+  ],
+  "desc_en": "のほうが marks the SIDE YOU PICK in a comparison: 'the one that is more …'. The pattern is A のほうが B より + adjective, or answering a どちら question with 〜のほうがいいです.",
+  "pola_en": "A のほうが（B より）+ adjective"
+ },
+ "g_ichiban": {
+  "desc": "いちばん = 'paling' untuk superlatif. Letaknya sebelum kata sifat, sering didahului cakupan perbandingan + で (くだものの中で = di antara buah-buahan).",
+  "pola": "（cakupan + で）いちばん + kata sifat",
+  "ex": [
+   {
+    "w": "にほんで いちばん たかい やまは ふじさんです。",
+    "k": "nihon de ichiban takai yama wa fujisan desu",
+    "m": "Gunung tertinggi di Jepang adalah Fuji.",
+    "m_en": "The tallest mountain in Japan is Mt. Fuji."
+   },
+   {
+    "w": "この みせの ラーメンが いちばん おいしいです。",
+    "k": "kono mise no rāmen ga ichiban oishii desu",
+    "m": "Ramen toko ini yang paling enak.",
+    "m_en": "This shop's ramen is the tastiest."
+   }
+  ],
+  "desc_en": "いちばん = 'most' for superlatives. It goes before the adjective, often preceded by the comparison range + で (くだものの中で = among fruits).",
+  "pola_en": "（range + で）いちばん + adjective"
+ },
+ "g_adj_past": {
+  "desc": "かった adalah bentuk LAMPAU kata sifat-i. むずかしい → むずかしかった. Caranya: buang い di akhir, tambah かった. Jangan tambah です dua kali (むずかしいでした salah).",
+  "pola": "kata sifat-i (buang い) + かったです",
+  "ex": [
+   {
+    "w": "きのうは さむかったです。",
+    "k": "kinō wa samukatta desu",
+    "m": "Kemarin dingin.",
+    "m_en": "It was cold yesterday."
+   },
+   {
+    "w": "その ほんは たかかったです。",
+    "k": "sono hon wa takakatta desu",
+    "m": "Buku itu mahal.",
+    "m_en": "That book was expensive."
+   }
+  ],
+  "desc_en": "かった is the PAST form of an i-adjective. むずかしい → むずかしかった. Drop the final い, add かった. Never add です twice (むずかしいでした is wrong).",
+  "pola_en": "i-adjective (drop い) + かったです"
+ },
+ "g_adj_pastneg": {
+  "desc": "くなかった adalah bentuk LAMPAU NEGATIF kata sifat-i: 'tidak … (dulu)'. おもしろい → おもしろくなかった. Untuk sopan tambahkan です: おもしろくなかったです.",
+  "pola": "kata sifat-i (buang い) + くなかったです",
+  "ex": [
+   {
+    "w": "テストは かんたんじゃ なかったです。",
+    "k": "tesuto wa kantan ja nakatta desu",
+    "m": "Ujiannya tidak mudah.",
+    "m_en": "The test wasn't easy."
+   },
+   {
+    "w": "きのうは あつくなかったです。",
+    "k": "kinō wa atsukunakatta desu",
+    "m": "Kemarin tidak panas.",
+    "m_en": "It wasn't hot yesterday."
+   }
+  ],
+  "desc_en": "くなかった is the PAST NEGATIVE of an i-adjective: 'was not …'. おもしろい → おもしろくなかった. For politeness add です: おもしろくなかったです.",
+  "pola_en": "i-adjective (drop い) + くなかったです"
+ },
+ "g_na_past": {
+  "desc": "でした adalah bentuk LAMPAU dari です untuk kata sifat-na dan kata benda. にぎやか → にぎやかでした. Kata sifat-na TIDAK pakai かった.",
+  "pola": "kata sifat-na／kata benda + でした",
+  "ex": [
+   {
+    "w": "きのうの テストは たいへんでした。",
+    "k": "kinō no tesuto wa taihen deshita",
+    "m": "Ujian kemarin berat.",
+    "m_en": "Yesterday's test was tough."
+   },
+   {
+    "w": "そこは ゆうめいでした。",
+    "k": "soko wa yūmei deshita",
+    "m": "Tempat itu terkenal.",
+    "m_en": "That place was famous."
+   }
+  ],
+  "desc_en": "でした is the PAST form of です for na-adjectives and nouns. にぎやか → にぎやかでした. Na-adjectives NEVER take かった.",
+  "pola_en": "na-adjective／noun + でした"
+ },
+ "g_na_pastneg": {
+  "desc": "じゃありませんでした (atau では ありませんでした yang lebih formal) adalah bentuk LAMPAU NEGATIF untuk kata sifat-na dan kata benda: 'tidak … (dulu)'.",
+  "pola": "kata sifat-na／kata benda + じゃ（では）ありませんでした",
+  "ex": [
+   {
+    "w": "その へやは きれいじゃ ありませんでした。",
+    "k": "sono heya wa kirei ja arimasen deshita",
+    "m": "Kamar itu tidak bersih.",
+    "m_en": "That room wasn't clean."
+   },
+   {
+    "w": "きのうは げつようびじゃ ありませんでした。",
+    "k": "kinō wa getsuyōbi ja arimasen deshita",
+    "m": "Kemarin bukan hari Senin.",
+    "m_en": "Yesterday wasn't Monday."
+   }
+  ],
+  "desc_en": "じゃありませんでした (or the more formal では ありませんでした) is the PAST NEGATIVE for na-adjectives and nouns: 'was not …'.",
+  "pola_en": "na-adjective／noun + じゃ（では）ありませんでした"
+ },
+ "g_adv_iadj": {
+  "desc": "Ubah kata sifat-i jadi KATA KETERANGAN dengan membuang い dan menambah く: はやい → はやく (dengan cepat). Bentuk ini menerangkan kata kerja, bukan kata benda.",
+  "pola": "kata sifat-i (buang い) + く + kata kerja",
+  "ex": [
+   {
+    "w": "もっと おおきく かいてください。",
+    "k": "motto ōkiku kaite kudasai",
+    "m": "Tolong tulis lebih besar.",
+    "m_en": "Please write bigger."
+   },
+   {
+    "w": "はやく ねてください。",
+    "k": "hayaku nete kudasai",
+    "m": "Tolong tidur cepat.",
+    "m_en": "Please sleep early."
+   }
+  ],
+  "desc_en": "Turn an i-adjective into an ADVERB by dropping い and adding く: はやい → はやく (quickly). This form modifies a verb, not a noun.",
+  "pola_en": "i-adjective (drop い) + く + verb"
+ },
+ "g_adv_naadj": {
+  "desc": "Kata sifat-na jadi kata keterangan dengan menambah に: きれい → きれいに (dengan bersih/rapi). Sering dipakai bersama する (membuat jadi …) atau なる (menjadi …).",
+  "pola": "kata sifat-na + に + kata kerja",
+  "ex": [
+   {
+    "w": "へやを しずかに してください。",
+    "k": "heya o shizuka ni shite kudasai",
+    "m": "Tolong buat kamar jadi tenang.",
+    "m_en": "Please make the room quiet."
+   },
+   {
+    "w": "もっと ていねいに かいてください。",
+    "k": "motto teinei ni kaite kudasai",
+    "m": "Tolong tulis lebih rapi.",
+    "m_en": "Please write more neatly."
+   }
+  ],
+  "desc_en": "Na-adjectives become adverbs by adding に: きれい → きれいに (neatly). It often appears with する (make something …) or なる (become …).",
+  "pola_en": "na-adjective + に + verb"
+ },
+ "g_give_ageru": {
+  "desc": "あげる = MEMBERI, dipakai kalau PEMBERINYA adalah kamu atau pihak ketiga, dan penerimanya bukan kamu. Pola: pemberi は penerima に benda を あげる.",
+  "pola": "pemberi は  penerima に  benda を あげました",
+  "ex": [
+   {
+    "w": "わたしは いもうとに ほんを あげました。",
+    "k": "watashi wa imōto ni hon o agemashita",
+    "m": "Saya memberi buku ke adik perempuan.",
+    "m_en": "I give a book to my little sister."
+   },
+   {
+    "w": "たなかさんは リンさんに はなを あげました。",
+    "k": "tanaka-san wa rin-san ni hana o agemashita",
+    "m": "Tanaka memberi bunga ke Rin.",
+    "m_en": "Tanaka gives flowers to Rin."
+   }
+  ],
+  "desc_en": "あげる = TO GIVE, used when the GIVER is you or a third party and the receiver is NOT you. Pattern: giver は receiver に thing を あげる.",
+  "pola_en": "giver は  receiver に  thing を あげました"
+ },
+ "g_receive_morau": {
+  "desc": "もらう = MENERIMA, dipakai kalau kamu adalah PENERIMANYA. Pola: penerima は pemberi に／から benda を もらう. Sudut pandangnya ada di penerima.",
+  "pola": "penerima は  pemberi に／から  benda を もらいました",
+  "ex": [
+   {
+    "w": "わたしは せんせいに ほんを もらいました。",
+    "k": "watashi wa sensei ni hon o moraimashita",
+    "m": "Saya menerima buku dari guru.",
+    "m_en": "I receive a book from my teacher."
+   },
+   {
+    "w": "たなかさんから チョコレートを もらいました。",
+    "k": "tanaka-san kara chokorēto o moraimashita",
+    "m": "Menerima cokelat dari Tanaka.",
+    "m_en": "Receive chocolate from Tanaka."
+   }
+  ],
+  "desc_en": "もらう = TO RECEIVE, used when YOU are the receiver. Pattern: receiver は giver に／から thing を もらう. The viewpoint sits with the receiver.",
+  "pola_en": "receiver は  giver に／から  thing を もらいました"
+ },
+ "g_giveme_kureru": {
+  "desc": "くれる = MEMBERI, tapi khusus kalau PENERIMANYA adalah kamu (atau keluarga kamu). Pelakunya orang lain. Inilah pasangan あげる: あげる = keluar dari kamu, くれる = masuk ke kamu.",
+  "pola": "pemberi は  わたし に  benda を くれました",
+  "ex": [
+   {
+    "w": "ともだちは わたしに プレゼントを くれました。",
+    "k": "tomodachi wa watashi ni purezento o kuremashita",
+    "m": "Teman memberi saya hadiah.",
+    "m_en": "A friend gives me a present."
+   },
+   {
+    "w": "ははは わたしに おかねを くれました。",
+    "k": "haha wa watashi ni okane o kuremashita",
+    "m": "Ibu memberi saya uang.",
+    "m_en": "My mother gives me money."
+   }
+  ],
+  "desc_en": "くれる = TO GIVE, but specifically when the RECEIVER is you (or your family). The giver is someone else. It's the mirror of あげる: あげる = outward from you, くれる = inward to you.",
+  "pola_en": "giver は  わたし に  thing を くれました"
+ },
+ "g_nagara": {
+  "desc": "ながら menyatakan DUA KEGIATAN BERJALAN BERSAMAAN oleh satu orang: 'sambil'. Kata kerja yang pakai ながら adalah yang jadi kegiatan LATAR, sedangkan kata kerja utama di akhir kalimat.",
+  "pola": "kata kerja (stem) + ながら、kata kerja utama",
+  "ex": [
+   {
+    "w": "コーヒーを のみながら しんぶんを よみます。",
+    "k": "kōhī o nominagara shinbun o yomimasu",
+    "m": "Membaca koran sambil minum kopi.",
+    "m_en": "Read the newspaper while drinking coffee."
+   },
+   {
+    "w": "あるきながら でんわを しました。",
+    "k": "arukinagara denwa o shimashita",
+    "m": "Menelepon sambil berjalan.",
+    "m_en": "Talk on the phone while walking."
+   }
+  ],
+  "desc_en": "ながら expresses TWO ACTIVITIES done at the same time by one person: 'while'. The verb with ながら is the BACKGROUND activity; the main verb comes at the end of the sentence.",
+  "pola_en": "verb (stem) + ながら、main verb"
+ },
+ "g_maeni": {
+  "desc": "まえに = 'sebelum' melakukan sesuatu. Kata kerja yang mendahuluinya memakai bentuk KAMUS (bentuk dasar), bukan bentuk て atau ます.",
+  "pola": "kata kerja (bentuk kamus) + まえに",
+  "ex": [
+   {
+    "w": "でかける まえに、でんわを します。",
+    "k": "dekakeru mae ni, denwa o shimasu",
+    "m": "Sebelum keluar, menelepon dulu.",
+    "m_en": "Call first before going out."
+   },
+   {
+    "w": "たべる まえに、てを あらってください。",
+    "k": "taberu mae ni, te o aratte kudasai",
+    "m": "Sebelum makan, cuci tangan.",
+    "m_en": "Wash your hands before eating."
+   }
+  ],
+  "desc_en": "まえに = 'before' doing something. The verb before it takes the DICTIONARY form, not the te-form or ます form.",
+  "pola_en": "verb (dictionary form) + まえに"
+ },
+ "g_atode": {
+  "desc": "あとで = 'sesudah' melakukan sesuatu. Kata kerja sebelumnya memakai bentuk LAMPAU た (たべた あとで). Untuk kata benda pakai の: ごはんの あとで.",
+  "pola": "kata kerja (bentuk た) + あとで",
+  "ex": [
+   {
+    "w": "しごとの あとで、ジムに いきます。",
+    "k": "shigoto no ato de, jimu ni ikimasu",
+    "m": "Setelah kerja, pergi ke gym.",
+    "m_en": "Go to the gym after work."
+   },
+   {
+    "w": "シャワーを あびた あとで、ねます。",
+    "k": "shawā o abita ato de, nemasu",
+    "m": "Setelah mandi, tidur.",
+    "m_en": "Sleep after taking a bath."
+   }
+  ],
+  "desc_en": "あとで = 'after' doing something. The verb before it takes the PAST (た) form (たべた あとで). With a noun, use の: ごはんの あとで.",
+  "pola_en": "verb (ta-form) + あとで"
+ },
+ "g_koto_dekiru": {
+  "desc": "こと mengubah KATA KERJA menjadi KATA BENDA, lalu bisa dipasangkan dengan できます (bisa). Pola: kata kerja bentuk kamus + こと が できます = 'bisa melakukan …'. Ini cara menyatakan kemampuan untuk kata kerja.",
+  "pola": "kata kerja (bentuk kamus) + ことが できます",
+  "ex": [
+   {
+    "w": "すしを つくることが できます。",
+    "k": "sushi o tsukuru koto ga dekimasu",
+    "m": "Bisa membuat sushi.",
+    "m_en": "I can make sushi."
+   },
+   {
+    "w": "ここで カードを つかうことが できますか。",
+    "k": "koko de kādo o tsukau koto ga dekimasu ka",
+    "m": "Bisa pakai kartu di sini?",
+    "m_en": "Can I use a card here?"
+   }
+  ],
+  "desc_en": "こと turns a VERB into a NOUN, which can then pair with できます (can). Pattern: dictionary form + こと が できます = 'can do …'. This is how you express ability with verbs.",
+  "pola_en": "verb (dictionary form) + ことが できます"
+ },
+ "g_tsumori": {
+  "desc": "つもり = NIAT/RENCANA yang sudah diputuskan sendiri. Pola: kata kerja bentuk kamus + つもりです. Lebih kuat daripada でしょう (mungkin) dan berbeda dari たい (sekadar ingin).",
+  "pola": "kata kerja (bentuk kamus) + つもりです",
+  "ex": [
+   {
+    "w": "らいねん にほんへ いくつもりです。",
+    "k": "rainen nihon e iku tsumori desu",
+    "m": "Tahun depan berniat pergi ke Jepang.",
+    "m_en": "I intend to go to Japan next year."
+   },
+   {
+    "w": "きょうは うちに いるつもりです。",
+    "k": "kyō wa uchi ni iru tsumori desu",
+    "m": "Hari ini berniat di rumah saja.",
+    "m_en": "I intend to stay home today."
+   }
+  ],
+  "desc_en": "つもり = an INTENTION you've already decided on. Pattern: dictionary form + つもりです. Stronger than でしょう (probably) and different from たい (merely wanting).",
+  "pola_en": "verb (dictionary form) + つもりです"
+ },
+ "g_tari": {
+  "desc": "たり…たり します mendaftar beberapa kegiatan yang dilakukan BERGANTIAN atau sebagai contoh, tidak berurutan. Kata kerja memakai bentuk た + り. Kalimat ditutup します.",
+  "pola": "kata kerja (bentuk た) + り、… + り します",
+  "ex": [
+   {
+    "w": "やすみの ひは ねたり ほんを よんだり します。",
+    "k": "yasumi no hi wa netari hon o yondari shimasu",
+    "m": "Hari libur tidur, baca buku, dan sebagainya.",
+    "m_en": "On days off I sleep, read books, and so on."
+   },
+   {
+    "w": "ともだちと はなしたり あるいたり しました。",
+    "k": "tomodachi to hanashitari aruitari shimashita",
+    "m": "Ngobrol dan jalan-jalan dengan teman.",
+    "m_en": "Chat and go for walks with friends."
+   }
+  ],
+  "desc_en": "たり…たり します lists several activities done ALTERNATELY or as examples, not in sequence. Verbs take the past (た) form + り. The sentence closes with します.",
+  "pola_en": "verb (ta-form) + り、… + り します"
+ },
+ "g_narimasu": {
+  "desc": "なります = 'menjadi'. Untuk kata sifat-i: buang い + く なります (さむい → さむく なります). Untuk kata sifat-na dan kata benda: + に なります. Jangan campur keduanya.",
+  "pola": "sifat-i → く／sifat-na & benda → に + なります",
+  "ex": [
+   {
+    "w": "だんだん あたたかく なりました。",
+    "k": "dandan atatakaku narimashita",
+    "m": "Lama-lama jadi hangat.",
+    "m_en": "It gradually gets warmer."
+   },
+   {
+    "w": "せんせいに なりたいです。",
+    "k": "sensei ni naritai desu",
+    "m": "Ingin jadi guru.",
+    "m_en": "I want to become a teacher."
+   }
+  ],
+  "desc_en": "なります = 'become'. For i-adjectives: drop い + く なります (さむい → さむく なります). For na-adjectives and nouns: + に なります. Don't mix the two.",
+  "pola_en": "i-adjective → く／na-adjective & thing → に + なります"
+ },
+ "g_shiteimasu": {
+  "desc": "しています di sini bukan 'sedang melakukan', tapi KEADAAN yang melekat: メガネを かけています = memakai kacamata (keadaan sekarang), しっています = tahu. Sama seperti けっこんしています (sudah menikah).",
+  "pola": "benda を + kata kerja (bentuk て) + います",
+  "ex": [
+   {
+    "w": "あの ひとは ぼうしを かぶっています。",
+    "k": "ano hito wa bōshi o kabutte imasu",
+    "m": "Orang itu memakai topi.",
+    "m_en": "That person is wearing a hat."
+   },
+   {
+    "w": "わたしは めがねを かけています。",
+    "k": "watashi wa megane o kakete imasu",
+    "m": "Saya memakai kacamata.",
+    "m_en": "I wear glasses."
+   }
+  ],
+  "desc_en": "しています here is not 'doing right now' but an ONGOING STATE: メガネを かけています = wears glasses (current state), しっています = knows. Same idea as けっこんしています (is married).",
+  "pola_en": "thing を + verb (te-form) + います"
+ },
+ "g_itsumo_habit": {
+  "desc": "いつも (itsumo) berarti \"selalu / setiap kali\" — menunjukkan kebiasaan yang tidak pernah berubah. Letaknya sebelum kata kerja, dan tidak dipakai untuk hal yang baru sekali terjadi.",
+  "pola": "いつも + kata kerja (bentuk positif/negatif)",
+  "ex": [
+   {
+    "w": "わたしは あさ いつも パンを たべます。",
+    "k": "watashi wa asa itsumo pan o tabemasu",
+    "m": "Saya selalu makan roti di pagi hari.",
+    "m_en": "I always eat bread in the morning."
+   },
+   {
+    "w": "たなかさんは いつも げんきです。",
+    "k": "tanaka-san wa itsumo genki desu",
+    "m": "Tanaka selalu sehat.",
+    "m_en": "Tanaka is always healthy."
+   }
+  ],
+  "desc_en": "いつも (itsumo) means 'always / every time' — a habit that never changes. It goes before the verb and isn't used for one-off events.",
+  "pola_en": "いつも + verb (positive form/negative)"
+ },
+ "g_yoku_freq": {
+  "desc": "よく (yoku) berarti \"sering\" — frekuensinya tinggi tapi tidak mutlak seperti いつも. Bisa juga berarti \"dengan baik\" kalau diikuti kata kerja seperti わかります, jadi perhatikan konteksnya.",
+  "pola": "よく + kata kerja",
+  "ex": [
+   {
+    "w": "たなかさんは よく えいがを みます。",
+    "k": "tanaka-san wa yoku eiga o mimasu",
+    "m": "Tanaka sering menonton film.",
+    "m_en": "Tanaka often watches movies."
+   },
+   {
+    "w": "わたしは よく この みせへ いきます。",
+    "k": "watashi wa yoku kono mise e ikimasu",
+    "m": "Saya sering pergi ke toko ini.",
+    "m_en": "I often go to this shop."
+   }
+  ],
+  "desc_en": "よく (yoku) means 'often' — high frequency but not absolute like いつも. It can also mean 'well' before verbs like わかります, so watch the context.",
+  "pola_en": "よく + verb"
+ },
+ "g_tokidoki_freq": {
+  "desc": "ときどき (tokidoki) berarti \"kadang-kadang\" — frekuensinya lebih rendah dari よく. Cocok untuk kegiatan yang tidak rutin tapi juga bukan hal langka.",
+  "pola": "ときどき + kata kerja",
+  "ex": [
+   {
+    "w": "にちようびに ときどき テニスを します。",
+    "k": "nichiyōbi ni tokidoki tenisu o shimasu",
+    "m": "Pada hari Minggu kadang-kadang bermain tenis.",
+    "m_en": "I sometimes play tennis on Sundays."
+   },
+   {
+    "w": "ときどき えいがを みます。",
+    "k": "tokidoki eiga o mimasu",
+    "m": "Kadang-kadang menonton film.",
+    "m_en": "Sometimes watch movies."
+   }
+  ],
+  "desc_en": "ときどき (tokidoki) means 'sometimes' — lower frequency than よく. Good for activities that aren't routine but aren't rare either.",
+  "pola_en": "ときどき + verb"
+ },
+ "g_amari_neg": {
+  "desc": "あまり (amari) berarti \"tidak begitu / tidak terlalu\" dan WAJIB dipakai dengan kata kerja atau kata sifat bentuk NEGATIF. Kalau dipakai dengan bentuk positif, kalimatnya jadi salah.",
+  "pola": "あまり + kata kerja/sifat negatif",
+  "ex": [
+   {
+    "w": "この ほんは あまり おもしろくないです。",
+    "k": "kono hon wa amari omoshirokunai desu",
+    "m": "Buku ini tidak begitu menarik.",
+    "m_en": "This book isn't very interesting."
+   },
+   {
+    "w": "あまり たかくないです。",
+    "k": "amari takakunai desu",
+    "m": "Tidak terlalu mahal.",
+    "m_en": "Not very expensive."
+   }
+  ],
+  "desc_en": "あまり (amari) means 'not very / not much' and MUST be used with a NEGATIVE verb or adjective. With a positive form the sentence is simply wrong.",
+  "pola_en": "あまり + verb/negative adjective"
+ },
+ "g_takusan_qty": {
+  "desc": "たくさん (takusan) berarti \"banyak\" — dipakai untuk jumlah yang besar, baik benda maupun kegiatan. Bisa dipakai dengan bentuk positif tanpa masalah.",
+  "pola": "たくさん + benda / kata kerja",
+  "ex": [
+   {
+    "w": "スーパーで くだものを たくさん かいました。",
+    "k": "sūpā de kudamono o takusan kaimashita",
+    "m": "Membeli banyak buah di supermarket.",
+    "m_en": "Buy lots of fruit at the supermarket."
+   },
+   {
+    "w": "きょうは たくさん べんきょうしました。",
+    "k": "kyō wa takusan benkyō shimashita",
+    "m": "Hari ini belajar banyak.",
+    "m_en": "Studied a lot today."
+   }
+  ],
+  "desc_en": "たくさん (takusan) means 'a lot' — used for large amounts, whether things or activities. It works fine with positive sentences.",
+  "pola_en": "たくさん + thing / verb"
+ },
+ "g_sukoshi_qty": {
+  "desc": "すこし (sukoshi) berarti \"sedikit\" — jumlah kecil tapi masih ada. Berbeda dari あまり yang menuntut bentuk negatif, すこし justru dipakai dengan bentuk positif.",
+  "pola": "すこし + benda / kata kerja",
+  "ex": [
+   {
+    "w": "にほんごが すこし わかります。",
+    "k": "nihongo ga sukoshi wakarimasu",
+    "m": "Sedikit mengerti bahasa Jepang.",
+    "m_en": "Understand a little Japanese."
+   },
+   {
+    "w": "すこし やすみましょう。",
+    "k": "sukoshi yasumimashō",
+    "m": "Mari istirahat sebentar.",
+    "m_en": "Let's rest a little."
+   }
+  ],
+  "desc_en": "すこし (sukoshi) means 'a little' — a small amount, but still some. Unlike あまり, which demands a negative, すこし takes a positive form.",
+  "pola_en": "すこし + thing / verb"
+ },
+ "g_mou_done": {
+  "desc": "もう (mō) berarti \"sudah\" — menandakan suatu tindakan sudah selesai. Sering berpasangan dengan bentuk lampau ました. Lawan katanya adalah まだ.",
+  "pola": "もう + kata kerja bentuk lampau",
+  "ex": [
+   {
+    "w": "あさごはんは もう たべました。",
+    "k": "asagohan wa mō tabemashita",
+    "m": "Sarapan sudah makan.",
+    "m_en": "I've already eaten breakfast."
+   },
+   {
+    "w": "しゅくだいは もう おわりました。",
+    "k": "shukudai wa mō owarimashita",
+    "m": "PR sudah selesai.",
+    "m_en": "I've already finished my homework."
+   }
+  ],
+  "desc_en": "もう (mō) means 'already' — marks an action as finished. It often pairs with the past ました form. Its opposite is まだ.",
+  "pola_en": "もう + past verb form"
+ },
+ "g_mada_notyet": {
+  "desc": "まだ (mada) berarti \"belum\" — dipakai bersama bentuk NEGATIF untuk menyatakan sesuatu yang belum terjadi. Kalau dipakai dengan bentuk positif, artinya berubah jadi \"masih\".",
+  "pola": "まだ + kata kerja bentuk negatif",
+  "ex": [
+   {
+    "w": "しゅくだいは まだ していません。",
+    "k": "shukudai wa mada shite imasen",
+    "m": "PR belum dikerjakan.",
+    "m_en": "I haven't done my homework yet."
+   },
+   {
+    "w": "まだ たべていません。",
+    "k": "mada tabete imasen",
+    "m": "Belum makan.",
+    "m_en": "Haven't eaten yet."
+   }
+  ],
+  "desc_en": "まだ (mada) means 'not yet' — used with a NEGATIVE form for something that hasn't happened. With a positive form it shifts to mean 'still'.",
+  "pola_en": "まだ + negative verb form"
+ },
+ "g_zenzen_neg": {
+  "desc": "ぜんぜん (zenzen) berarti \"sama sekali tidak\" — penekanan paling kuat untuk bentuk negatif. Wajib diikuti kata kerja atau kata sifat negatif.",
+  "pola": "ぜんぜん + bentuk negatif",
+  "ex": [
+   {
+    "w": "この へやは ぜんぜん しずかじゃありません。",
+    "k": "kono heya wa zenzen shizuka ja arimasen",
+    "m": "Kamar ini sama sekali tidak tenang.",
+    "m_en": "This room isn't quiet at all."
+   },
+   {
+    "w": "ぜんぜん わかりません。",
+    "k": "zenzen wakarimasen",
+    "m": "Sama sekali tidak mengerti.",
+    "m_en": "I don't understand at all."
+   }
+  ],
+  "desc_en": "ぜんぜん (zenzen) means 'not at all' — the strongest emphasis for negatives. It must be followed by a negative verb or adjective.",
+  "pola_en": "ぜんぜん + negative form"
+ },
+ "g_sugu_soon": {
+  "desc": "すぐ (sugu) berarti \"segera / langsung\" — jarak waktunya sangat pendek setelah kejadian sebelumnya. Sering dipakai bersama すぐに.",
+  "pola": "kata kerja て + すぐ / すぐ + kata kerja",
+  "ex": [
+   {
+    "w": "うちへ かえって、すぐ ねました。",
+    "k": "uchi e kaette, sugu nemashita",
+    "m": "Pulang ke rumah, langsung tidur.",
+    "m_en": "Go home and go straight to bed."
+   },
+   {
+    "w": "すぐ いきます。",
+    "k": "sugu ikimasu",
+    "m": "Segera pergi.",
+    "m_en": "Leave immediately."
+   }
+  ],
+  "desc_en": "すぐ (sugu) means 'right away / immediately' — a very short gap after the previous event. Often used as すぐに.",
+  "pola_en": "verb て + すぐ / すぐ + verb"
+ },
+ "g_demo_but": {
+  "desc": "でも (demo) berarti \"tapi / namun\" — dipakai di AWAL kalimat untuk menentang isi kalimat sebelumnya. Bentuk kasual dari しかし, dan paling sering dipakai dalam percakapan sehari-hari.",
+  "pola": "kalimat。でも、kalimat berlawanan。",
+  "ex": [
+   {
+    "w": "この みせは たかいです。でも、おいしいです。",
+    "k": "kono mise wa takai desu. demo, oishii desu",
+    "m": "Toko ini mahal. Tapi enak.",
+    "m_en": "This shop is expensive. But it's tasty."
+   },
+   {
+    "w": "あめです。でも、でかけます。",
+    "k": "ame desu. demo, dekakemasu",
+    "m": "Hujan. Tapi tetap keluar.",
+    "m_en": "It's raining. But I'm still going out."
+   }
+  ],
+  "desc_en": "でも (demo) means 'but / however' — placed at the START of a sentence to contradict the previous one. It's the casual cousin of しかし and the most common in everyday speech.",
+  "pola_en": "sentence。でも、contrasting sentence。"
+ },
+ "g_sorekara_then": {
+  "desc": "それから (sorekara) berarti \"setelah itu / lalu\" — menyambung dua tindakan yang berurutan waktunya. Berbeda dari そして yang lebih menambahkan daripada mengurutkan.",
+  "pola": "tindakan。それから、tindakan berikutnya。",
+  "ex": [
+   {
+    "w": "あさごはんを たべます。それから、がっこうへ いきます。",
+    "k": "asagohan o tabemasu. sorekara, gakkō e ikimasu",
+    "m": "Makan sarapan. Setelah itu pergi ke sekolah.",
+    "m_en": "Eat breakfast. After that, go to school."
+   },
+   {
+    "w": "シャワーを あびます。それから、でかけます。",
+    "k": "shawā o abimasu. sorekara, dekakemasu",
+    "m": "Mandi. Lalu keluar.",
+    "m_en": "Take a bath. Then go out."
+   }
+  ],
+  "desc_en": "それから (sorekara) means 'after that / then' — links two actions in time order. Different from そして, which adds rather than sequences.",
+  "pola_en": "action。それから、next action。"
+ },
+ "g_dakara_because": {
+  "desc": "だから (dakara) berarti \"karena itu / makanya\" — menyimpulkan akibat dari kalimat sebelumnya. Versi sopannya ですから. Letaknya di awal kalimat kedua.",
+  "pola": "sebab。だから、akibat。",
+  "ex": [
+   {
+    "w": "あしたは テストです。だから、べんきょうします。",
+    "k": "ashita wa tesuto desu. dakara, benkyō shimasu",
+    "m": "Besok ujian. Karena itu belajar.",
+    "m_en": "There's a test tomorrow. So I'm studying."
+   },
+   {
+    "w": "さむいです。だから、コートを きます。",
+    "k": "samui desu. dakara, kōto o kimasu",
+    "m": "Dingin. Makanya pakai mantel.",
+    "m_en": "It's cold. That's why I'm wearing a coat."
+   }
+  ],
+  "desc_en": "だから (dakara) means 'therefore / that's why' — draws a consequence from the previous sentence. The polite version is ですから. It sits at the start of the second sentence.",
+  "pola_en": "reason。だから、result。"
+ },
+ "g_soshite_and": {
+  "desc": "そして (soshite) berarti \"dan / lalu\" — menambahkan informasi yang sejalan, bukan berlawanan. Dipakai untuk merangkai dua hal yang sama-sama benar atau sama-sama dilakukan.",
+  "pola": "kalimat。そして、kalimat tambahan。",
+  "ex": [
+   {
+    "w": "たなかさんは せんせいです。そして、わたしの ともだちです。",
+    "k": "tanaka-san wa sensei desu. soshite, watashi no tomodachi desu",
+    "m": "Tanaka adalah guru. Dan juga teman saya.",
+    "m_en": "Tanaka is a teacher. And also my friend."
+   },
+   {
+    "w": "ごはんを たべました。そして、ねました。",
+    "k": "gohan o tabemashita. soshite, nemashita",
+    "m": "Makan. Lalu tidur.",
+    "m_en": "Eat. Then sleep."
+   }
+  ],
+  "desc_en": "そして (soshite) means 'and / and then' — adds information that goes along with, not against, what came before. Used to string together two things that are both true or both done.",
+  "pola_en": "sentence。そして、additional sentence。"
+ },
+ "g_keredomo_but": {
+  "desc": "けれども (keredomo) berarti \"tetapi\" — bentuk sopan dari でも yang diletakkan SETELAH kalimat pertama, bukan di awal kalimat baru. Sering disingkat jadi けど dalam percakapan.",
+  "pola": "kalimat けれども、kalimat berlawanan。",
+  "ex": [
+   {
+    "w": "この へやは せまいです けれども、しずかです。",
+    "k": "kono heya wa semai desu keredomo, shizuka desu",
+    "m": "Kamar ini sempit, tetapi tenang.",
+    "m_en": "This room is small, but quiet."
+   },
+   {
+    "w": "たかいです けれども、かいます。",
+    "k": "takai desu keredomo, kaimasu",
+    "m": "Mahal, tetapi membelinya.",
+    "m_en": "It was expensive, but I bought it."
+   }
+  ],
+  "desc_en": "けれども (keredomo) means 'but' — the polite version of でも, placed AFTER the first clause rather than at the start of a new sentence. It's often shortened to けど in speech.",
+  "pola_en": "sentence けれども、contrasting sentence。"
+ },
+ "g_shikashi_but": {
+  "desc": "しかし (shikashi) berarti \"namun\" — konjungsi penentang yang lebih formal dan tertulis daripada でも. Cocok untuk kalimat yang serius atau laporan.",
+  "pola": "kalimat。しかし、kalimat berlawanan。",
+  "ex": [
+   {
+    "w": "いっしょうけんめい べんきょうしました。しかし、テストは むずかしかったです。",
+    "k": "isshōkenmei benkyō shimashita. shikashi, tesuto wa muzukashikatta desu",
+    "m": "Belajar dengan keras. Namun ujiannya sulit.",
+    "m_en": "Studied hard. However, the test was difficult."
+   },
+   {
+    "w": "やすみたいです。しかし、しごとが あります。",
+    "k": "yasumitai desu. shikashi, shigoto ga arimasu",
+    "m": "Ingin istirahat. Namun ada pekerjaan.",
+    "m_en": "I want to rest. However, I have work."
+   }
+  ],
+  "desc_en": "しかし (shikashi) means 'however' — a more formal, written contrast than でも. Good for serious statements or reports.",
+  "pola_en": "sentence。しかし、contrasting sentence。"
+ },
+ "g_soredewa_then": {
+  "desc": "それでは (soredewa) berarti \"kalau begitu / baiklah\" — dipakai saat memulai sesuatu berdasarkan keadaan sebelumnya. Sering muncul ketika guru memulai pelajaran.",
+  "pola": "それでは、kalimat ajakan/permulaan。",
+  "ex": [
+   {
+    "w": "それでは、じゅぎょうを はじめましょう。",
+    "k": "soredewa, jugyō o hajimemashō",
+    "m": "Kalau begitu, mari mulai pelajaran.",
+    "m_en": "Well then, let's begin the lesson."
+   },
+   {
+    "w": "それでは、また あした。",
+    "k": "soredewa, mata ashita",
+    "m": "Kalau begitu, sampai besok.",
+    "m_en": "Well then, see you tomorrow."
+   }
+  ],
+  "desc_en": "それでは (soredewa) means 'well then / in that case' — used when starting something based on the situation so far. It often shows up when a teacher begins a lesson.",
+  "pola_en": "それでは、invitation/opening sentence。"
+ },
+ "g_jaa_then": {
+  "desc": "じゃあ (jaa) adalah bentuk kasual dari それでは, berarti \"kalau begitu / ya sudah\". Dipakai saat berpamitan atau memutuskan sesuatu dalam percakapan santai.",
+  "pola": "じゃあ、kalimat。",
+  "ex": [
+   {
+    "w": "じゃあ、また あした。",
+    "k": "jaa, mata ashita",
+    "m": "Ya sudah, sampai besok.",
+    "m_en": "Alright, see you tomorrow."
+   },
+   {
+    "w": "じゃあ、いっしょに いきましょう。",
+    "k": "jaa, issho ni ikimashō",
+    "m": "Kalau begitu, mari pergi bersama.",
+    "m_en": "Well then, let's go together."
+   }
+  ],
+  "desc_en": "じゃあ (jaa) is the casual form of それでは, meaning 'well then / alright'. Used when saying goodbye or deciding something in relaxed conversation.",
+  "pola_en": "じゃあ、sentence。"
+ },
+ "g_mata_again": {
+  "desc": "また (mata) berarti \"lagi / nanti\" — dipakai saat berjanji bertemu kembali atau mengulang kegiatan. Dalam salam perpisahan また あした berarti \"sampai besok\".",
+  "pola": "また + kata kerja / また + waktu",
+  "ex": [
+   {
+    "w": "また あした あいましょう。",
+    "k": "mata ashita aimashō",
+    "m": "Mari bertemu lagi besok.",
+    "m_en": "Let's meet again tomorrow."
+   },
+   {
+    "w": "また きました。",
+    "k": "mata kimashita",
+    "m": "Datang lagi.",
+    "m_en": "Come again."
+   }
+  ],
+  "desc_en": "また (mata) means 'again / later' — used when promising to meet again or repeating an activity. In the farewell また あした it means 'see you tomorrow'.",
+  "pola_en": "また + verb / また + time"
+ },
+ "g_mazu_first": {
+  "desc": "まず (mazu) berarti \"pertama-tama\" — menandai langkah awal sebelum langkah berikutnya. Sering berpasangan dengan それから atau つぎに di kalimat selanjutnya.",
+  "pola": "まず、langkah pertama。それから、langkah kedua。",
+  "ex": [
+   {
+    "w": "まず、てを あらいましょう。",
+    "k": "mazu, te o araimashō",
+    "m": "Pertama-tama, mari cuci tangan.",
+    "m_en": "First of all, let's wash our hands."
+   },
+   {
+    "w": "まず、しゅくだいを します。",
+    "k": "mazu, shukudai o shimasu",
+    "m": "Pertama, mengerjakan PR.",
+    "m_en": "First, do the homework."
+   }
+  ],
+  "desc_en": "まず (mazu) means 'first of all' — marks the opening step before the next one. It often pairs with それから or つぎに in the following sentence.",
+  "pola_en": "まず、first step。それから、second step。"
+ },
+ "g_yori_train": {
+  "desc": "より (yori) berarti \"daripada\" — dipakai untuk membandingkan dua hal, dan diletakkan SETELAH pembanding. Pola: A は B より + kata sifat.",
+  "pola": "A は B より + kata sifat",
+  "ex": [
+   {
+    "w": "でんしゃは バスより はやいです。",
+    "k": "densha wa basu yori hayai desu",
+    "m": "Kereta lebih cepat daripada bus.",
+    "m_en": "The train is faster than the bus."
+   },
+   {
+    "w": "きょうは きのうより あついです。",
+    "k": "kyō wa kinō yori atsui desu",
+    "m": "Hari ini lebih panas daripada kemarin.",
+    "m_en": "Today is hotter than yesterday."
+   }
+  ],
+  "desc_en": "より (yori) means 'than' — used to compare two things, placed AFTER the standard of comparison. Pattern: A は B より + adjective.",
+  "pola_en": "A は B より + adjective"
+ },
+ "g_hodo_neg": {
+  "desc": "ほど (hodo) dipakai dalam perbandingan NEGATIF: \"A は B ほど + kata sifat negatif\" berarti \"A tidak se-... B\". Berbeda dari より yang memakai bentuk positif.",
+  "pola": "A は B ほど + kata sifat negatif",
+  "ex": [
+   {
+    "w": "きょうは きのうほど さむくないです。",
+    "k": "kyō wa kinō hodo samukunai desu",
+    "m": "Hari ini tidak sedingin kemarin.",
+    "m_en": "Today isn't as cold as yesterday."
+   },
+   {
+    "w": "わたしは たなかさんほど せが たかくないです。",
+    "k": "watashi wa tanaka-san hodo se ga takakunai desu",
+    "m": "Saya tidak setinggi Tanaka.",
+    "m_en": "I'm not as tall as Tanaka."
+   }
+  ],
+  "desc_en": "ほど (hodo) appears in NEGATIVE comparisons: 'A は B ほど + negative adjective' means 'A is not as … as B'. This contrasts with より, which takes a positive form.",
+  "pola_en": "A は B ほど + word negative adjective"
+ },
+ "g_nohouga": {
+  "desc": "のほうが (no hō ga) berarti \"yang lebih...\" — dipakai untuk menegaskan mana yang lebih unggul. Pola: A より B のほうが + kata sifat.",
+  "pola": "A より B のほうが + kata sifat",
+  "ex": [
+   {
+    "w": "バスより でんしゃのほうが はやいです。",
+    "k": "basu yori densha no hō ga hayai desu",
+    "m": "Kereta lebih cepat daripada bus.",
+    "m_en": "The train is faster than the bus."
+   },
+   {
+    "w": "コーヒーより おちゃのほうが すきです。",
+    "k": "kōhī yori ocha no hō ga suki desu",
+    "m": "Lebih suka teh daripada kopi.",
+    "m_en": "I like tea better than coffee."
+   }
+  ],
+  "desc_en": "のほうが (no hō ga) means 'the one that is more…' — used to assert which option wins. Pattern: A より B のほうが + adjective.",
+  "pola_en": "A より B のほうが + adjective"
+ },
+ "g_dore_which": {
+  "desc": "どれ (dore) berarti \"yang mana\" — dipakai kalau pilihan yang tersedia ADA TIGA atau lebih. Kalau hanya dua pilihan, pakai どちら.",
+  "pola": "pilihan の なかで、どれ が いちばん...？",
+  "ex": [
+   {
+    "w": "この みっつの なかで、どれが いちばん いいですか。",
+    "k": "kono mittsu no naka de, dore ga ichiban ii desu ka",
+    "m": "Dari tiga ini, mana yang paling bagus?",
+    "m_en": "Of these three, which is the best?"
+   },
+   {
+    "w": "どれが あなたの かさですか。",
+    "k": "dore ga anata no kasa desu ka",
+    "m": "Mana payung kamu?",
+    "m_en": "Which is your umbrella?"
+   }
+  ],
+  "desc_en": "どれ (dore) means 'which one' — used when there are THREE or more options. With only two, use どちら.",
+  "pola_en": "choice の なかで、どれ が いちばん...？"
+ },
+ "g_kurai_about": {
+  "desc": "くらい (atau ぐらい) berarti \"kira-kira / sekitar\" — menunjukkan perkiraan jumlah atau derajat. Juga dipakai dalam pola おなじ くらい untuk menyatakan \"setara\".",
+  "pola": "jumlah + くらい / おなじ くらい",
+  "ex": [
+   {
+    "w": "この かばんは わたしの かばんと おなじ くらいです。",
+    "k": "kono kaban wa watashi no kaban to onaji kurai desu",
+    "m": "Tas ini kira-kira sama dengan tas saya.",
+    "m_en": "This bag is about the same as mine."
+   },
+   {
+    "w": "じゅっぷん くらい かかります。",
+    "k": "juppun kurai kakarimasu",
+    "m": "Butuh sekitar sepuluh menit.",
+    "m_en": "It takes about ten minutes."
+   }
+  ],
+  "desc_en": "くらい (or ぐらい) means 'about / approximately' — an estimate of amount or degree. It also appears in おなじ くらい to mean 'about the same'.",
+  "pola_en": "quantity + くらい / おなじ くらい"
+ },
+ "g_ichiban_super": {
+  "desc": "いちばん (ichiban) berarti \"paling\" — membentuk tingkat superlatif. Dipakai bersama の なかで untuk menyatakan yang paling unggul di antara kelompok.",
+  "pola": "kelompok の なかで + いちばん + kata sifat",
+  "ex": [
+   {
+    "w": "クラスで たなかさんが いちばん せが たかいです。",
+    "k": "kurasu de tanaka-san ga ichiban se ga takai desu",
+    "m": "Di kelas, Tanaka paling tinggi.",
+    "m_en": "Tanaka is the tallest in the class."
+   },
+   {
+    "w": "くだものの なかで、りんごが いちばん すきです。",
+    "k": "kudamono no naka de, ringo ga ichiban suki desu",
+    "m": "Di antara buah, paling suka apel.",
+    "m_en": "Among fruits, I like apples best."
+   }
+  ],
+  "desc_en": "いちばん (ichiban) means 'most' — it forms the superlative. It's used with の なかで to say which is the best within a group.",
+  "pola_en": "group の なかで + いちばん + adjective"
+ },
+ "g_dochira_choice": {
+  "desc": "どちら (dochira) berarti \"yang mana\" — khusus untuk memilih di antara DUA hal. Juga bisa berarti \"ke mana\" dalam bentuk sopan.",
+  "pola": "A と B と、どちら が...？",
+  "ex": [
+   {
+    "w": "コーヒーと おちゃと、どちらが のみたいですか。",
+    "k": "kōhī to ocha to, dochira ga nomitai desu ka",
+    "m": "Kopi dan teh, mana yang ingin diminum?",
+    "m_en": "Coffee or tea, which would you like?"
+   },
+   {
+    "w": "おくには どちらですか。",
+    "k": "okuni wa dochira desu ka",
+    "m": "Kampung halaman Anda mana?",
+    "m_en": "Where is your hometown?"
+   }
+  ],
+  "desc_en": "どちら (dochira) means 'which one' — specifically for choosing between TWO things. It can also mean 'where' in polite speech.",
+  "pola_en": "A と B と、どちら が...？"
+ },
+ "g_ageru_present": {
+  "desc": "あげます (agemasu) berarti \"memberi\" — dipakai kalau PEMBERINYA adalah pembicara atau pihak ketiga, dan penerimanya BUKAN pembicara. Arahnya keluar dari pembicara.",
+  "pola": "pemberi は  penerima に  benda を あげます",
+  "ex": [
+   {
+    "w": "わたしは ともだちに えんぴつを あげます。",
+    "k": "watashi wa tomodachi ni enpitsu o agemasu",
+    "m": "Saya memberi pensil ke teman.",
+    "m_en": "I give a pencil to a friend."
+   },
+   {
+    "w": "あには いもうとに ほんを あげます。",
+    "k": "ani wa imōto ni hon o agemasu",
+    "m": "Kakak laki-laki memberi buku ke adik perempuan.",
+    "m_en": "My older brother gives a book to my little sister."
+   }
+  ],
+  "desc_en": "あげます (agemasu) means 'to give' — used when the GIVER is the speaker or a third party, and the receiver is NOT the speaker. The direction is outward.",
+  "pola_en": "giver は  receiver に  thing を あげます"
+ },
+ "g_morau_present": {
+  "desc": "もらいます (moraimasu) berarti \"menerima\" — dipakai kalau PENERIMANYA adalah pembicara. Perhatikan partikelnya: pemberi memakai に atau から.",
+  "pola": "penerima は  pemberi に/から  benda を もらいます",
+  "ex": [
+   {
+    "w": "わたしは せんせいに ほんを もらいます。",
+    "k": "watashi wa sensei ni hon o moraimasu",
+    "m": "Saya menerima buku dari guru.",
+    "m_en": "I receive a book from my teacher."
+   },
+   {
+    "w": "たなかさんから てがみを もらいました。",
+    "k": "tanaka-san kara tegami o moraimashita",
+    "m": "Menerima surat dari Tanaka.",
+    "m_en": "Receive a letter from Tanaka."
+   }
+  ],
+  "desc_en": "もらいます (moraimasu) means 'to receive' — used when the RECEIVER is the speaker. Note the particle: the giver takes に or から.",
+  "pola_en": "receiver は  giver に/から  thing を もらいます"
+ },
+ "g_kureru_present": {
+  "desc": "くれます (kuremasu) berarti \"memberi kepada saya\" — dipakai kalau PENERIMANYA adalah pembicara. Ini kebalikan dari あげます: pelakunya orang lain, yang menerima adalah saya.",
+  "pola": "pemberi は  わたし に  benda を  くれます",
+  "ex": [
+   {
+    "w": "せんせいは わたしに じしょを くれます。",
+    "k": "sensei wa watashi ni jisho o kuremasu",
+    "m": "Guru memberi saya kamus.",
+    "m_en": "The teacher gives me a dictionary."
+   },
+   {
+    "w": "たなかさんは わたしに はなを くれました。",
+    "k": "tanaka-san wa watashi ni hana o kuremashita",
+    "m": "Tanaka memberi saya bunga.",
+    "m_en": "Tanaka gives me flowers."
+   }
+  ],
+  "desc_en": "くれます (kuremasu) means 'to give to me' — used when the RECEIVER is the speaker. It's the mirror of あげます: someone else acts, and I receive.",
+  "pola_en": "giver は  わたし に  thing を  くれます"
+ },
+ "g_yaru_animal": {
+  "desc": "やります (yarimasu) adalah bentuk kasual dari あげます, dipakai untuk memberi kepada hewan atau tanaman. Untuk orang dewasa sebaiknya pakai あげます karena やる terasa merendahkan.",
+  "pola": "pemberi は  hewan/tanaman に  benda を  やります",
+  "ex": [
+   {
+    "w": "わたしは いぬに えさを やります。",
+    "k": "watashi wa inu ni esa o yarimasu",
+    "m": "Saya memberi makan anjing.",
+    "m_en": "I feed the dog."
+   },
+   {
+    "w": "はなに みずを やりました。",
+    "k": "hana ni mizu o yarimashita",
+    "m": "Menyirami bunga.",
+    "m_en": "Water the flowers."
+   }
+  ],
+  "desc_en": "やります (yarimasu) is the casual form of あげます, used for giving to animals or plants. For adults use あげます, since やる can sound dismissive.",
+  "pola_en": "giver は  animal/plant に  thing を  やります"
+ },
+ "g_morau_te": {
+  "desc": "もらって adalah bentuk て dari もらいます. Dalam pola てもらう, maknanya \"menerima jasa/pertolongan\" dari seseorang — pembicara yang diuntungkan.",
+  "pola": "penerima は  pemberi に  benda を もらって、...",
+  "ex": [
+   {
+    "w": "わたしは たなかさんに チケットを もらって、とても うれしかったです。",
+    "k": "watashi wa tanaka-san ni chiketto o moratte, totemo ureshikatta desu",
+    "m": "Saya menerima tiket dari Tanaka dan sangat senang.",
+    "m_en": "I got a ticket from Tanaka and was really happy."
+   },
+   {
+    "w": "ともだちに ほんを もらって、よみました。",
+    "k": "tomodachi ni hon o moratte, yomimashita",
+    "m": "Menerima buku dari teman lalu membacanya.",
+    "m_en": "Got a book from a friend and read it."
+   }
+  ],
+  "desc_en": "もらって is the te-form of もらいます. In the pattern てもらう it means 'to receive a favour' from someone — the speaker is the one who benefits.",
+  "pola_en": "receiver は  giver に  thing を もらって、..."
+ },
+ "g_kureru_te": {
+  "desc": "くれて adalah bentuk て dari くれます. Pelakunya orang lain dan pembicara yang menerima, jadi kalimatnya selalu berpusat pada rasa syukur pembicara.",
+  "pola": "pemberi は  わたし に  benda を  くれて、...",
+  "ex": [
+   {
+    "w": "たなかさんは わたしに チケットを くれて、わたしは とても うれしかったです。",
+    "k": "tanaka-san wa watashi ni chiketto o kurete, watashi wa totemo ureshikatta desu",
+    "m": "Tanaka memberi saya tiket dan saya sangat senang.",
+    "m_en": "Tanaka gave me a ticket and I was really happy."
+   },
+   {
+    "w": "ちちは わたしに じてんしゃを くれて、まいにち のっています。",
+    "k": "chichi wa watashi ni jitensha o kurete, mainichi notte imasu",
+    "m": "Ayah memberi saya sepeda dan tiap hari saya pakai.",
+    "m_en": "My father gave me a bike and I ride it every day."
+   }
+  ],
+  "desc_en": "くれて is the te-form of くれます. Someone else acts and the speaker receives, so the sentence always centres on the speaker's gratitude.",
+  "pola_en": "giver は  わたし に  thing を  くれて、..."
+ },
+ "g_ageru_te": {
+  "desc": "あげて adalah bentuk て dari あげます. Dipakai saat pembicara memberi sesuatu kepada orang lain lalu melanjutkan ke tindakan berikutnya dalam satu kalimat.",
+  "pola": "pemberi は  penerima に  benda を  あげて、...",
+  "ex": [
+   {
+    "w": "わたしは たなかさんに チケットを あげて、いっしょに えいがを みました。",
+    "k": "watashi wa tanaka-san ni chiketto o agete, issho ni eiga o mimashita",
+    "m": "Saya memberi tiket ke Tanaka lalu menonton film bersama.",
+    "m_en": "I gave Tanaka a ticket and we watched the movie together."
+   },
+   {
+    "w": "いもうとに ほんを あげて、よませました。",
+    "k": "imōto ni hon o agete, yomasemashita",
+    "m": "Memberi buku ke adik lalu menyuruhnya membaca.",
+    "m_en": "Gave a book to my little sister and told her to read it."
+   }
+  ],
+  "desc_en": "あげて is the te-form of あげます. Used when the speaker gives something to someone else and then continues to the next action in the same sentence.",
+  "pola_en": "giver は  receiver に  thing を  あげて、..."
+ },
+ "g_masen_neg": {
+  "desc": "ません adalah bentuk NEGATIF sopan dari kata kerja. Dipakai untuk menyatakan \"tidak melakukan\" dalam situasi formal atau kepada orang yang belum akrab.",
+  "pola": "kata kerja (masu-stem) + ません",
+  "ex": [
+   {
+    "w": "あしたは がっこうへ いきません。",
+    "k": "ashita wa gakkō e ikimasen",
+    "m": "Besok tidak pergi ke sekolah.",
+    "m_en": "I'm not going to school tomorrow."
+   },
+   {
+    "w": "きょうは テレビを みません。",
+    "k": "kyō wa terebi o mimasen",
+    "m": "Hari ini tidak menonton TV.",
+    "m_en": "I'm not watching TV today."
+   }
+  ],
+  "desc_en": "ません is the polite NEGATIVE of a verb. Used to say 'do not' in formal situations or with people you're not close to.",
+  "pola_en": "verb (masu-stem) + ません"
+ },
+ "g_mashita_past": {
+  "desc": "ました adalah bentuk LAMPAU sopan dari kata kerja, menyatakan tindakan yang sudah selesai. Ini bentuk paling dasar untuk bercerita tentang kejadian kemarin.",
+  "pola": "kata kerja (masu-stem) + ました",
+  "ex": [
+   {
+    "w": "きのう えいがを みました。",
+    "k": "kinō eiga o mimashita",
+    "m": "Kemarin menonton film.",
+    "m_en": "Watched a movie yesterday."
+   },
+   {
+    "w": "あさ パンを たべました。",
+    "k": "asa pan o tabemashita",
+    "m": "Pagi makan roti.",
+    "m_en": "Ate bread in the morning."
+   }
+  ],
+  "desc_en": "ました is the polite PAST form of a verb, expressing a completed action. It's the most basic way to talk about what happened yesterday.",
+  "pola_en": "verb (masu-stem) + ました"
+ },
+ "g_masendeshita": {
+  "desc": "ませんでした adalah bentuk LAMPAU NEGATIF sopan, berarti \"tidak melakukan (di masa lalu)\". Jangan tertukar dengan ません yang hanya untuk masa sekarang atau akan datang.",
+  "pola": "kata kerja (masu-stem) + ませんでした",
+  "ex": [
+   {
+    "w": "きのうは べんきょうしませんでした。",
+    "k": "kinō wa benkyō shimasen deshita",
+    "m": "Kemarin tidak belajar.",
+    "m_en": "I didn't study yesterday."
+   },
+   {
+    "w": "あさごはんを たべませんでした。",
+    "k": "asagohan o tabemasen deshita",
+    "m": "Tidak makan sarapan.",
+    "m_en": "Didn't eat breakfast."
+   }
+  ],
+  "desc_en": "ませんでした is the polite PAST NEGATIVE, meaning 'did not do'. Don't confuse it with ません, which covers the present or future.",
+  "pola_en": "verb (masu-stem) + ませんでした"
+ },
+ "g_mashouka_offer": {
+  "desc": "ましょうか berarti \"mau saya bantu?\" — menawarkan bantuan kepada lawan bicara. Berbeda dari ませんか yang mengajak bersama, ましょうか justru pelakunya adalah pembicara.",
+  "pola": "kata kerja (masu-stem) + ましょうか",
+  "ex": [
+   {
+    "w": "でんきを けしましょうか。",
+    "k": "denki o keshimashō ka",
+    "m": "Mau saya matikan lampunya?",
+    "m_en": "Shall I turn off the light?"
+   },
+   {
+    "w": "にもつを もちましょうか。",
+    "k": "nimotsu o mochimashō ka",
+    "m": "Mau saya bawa barangnya?",
+    "m_en": "Shall I carry that for you?"
+   }
+  ],
+  "desc_en": "ましょうか means 'shall I …?' — offering help to the other person. Unlike ませんか, which invites doing something together, ましょうか makes the SPEAKER the one acting.",
+  "pola_en": "verb (masu-stem) + ましょうか"
+ },
+ "g_tekara_after": {
+  "desc": "てから berarti \"setelah melakukan...\" — menekankan urutan yang tegas: kegiatan kedua baru boleh terjadi setelah yang pertama selesai.",
+  "pola": "kata kerja て + から、kegiatan berikutnya",
+  "ex": [
+   {
+    "w": "ごはんを たべてから、さんぽします。",
+    "k": "gohan o tabete kara, sanpo shimasu",
+    "m": "Setelah makan, berjalan-jalan.",
+    "m_en": "Go for a walk after eating."
+   },
+   {
+    "w": "しゅくだいを してから、テレビを みます。",
+    "k": "shukudai o shite kara, terebi o mimasu",
+    "m": "Setelah mengerjakan PR, menonton TV.",
+    "m_en": "Watch TV after finishing homework."
+   }
+  ],
+  "desc_en": "てから means 'after doing…' — it stresses a strict order: the second action can only happen once the first is complete.",
+  "pola_en": "verb て + から、next activity"
+ },
+ "g_takotogaaru": {
+  "desc": "たことがあります berarti \"pernah melakukan\" — menyatakan pengalaman. Kalau ingin menyatakan TIDAK pernah, ubah た menjadi ない: たことがありません.",
+  "pola": "kata kerja bentuk た + ことが あります",
+  "ex": [
+   {
+    "w": "にほんへ いったことがあります。",
+    "k": "nihon e itta koto ga arimasu",
+    "m": "Pernah pergi ke Jepang.",
+    "m_en": "I've been to Japan."
+   },
+   {
+    "w": "すしを たべたことがあります。",
+    "k": "sushi o tabeta koto ga arimasu",
+    "m": "Pernah makan sushi.",
+    "m_en": "I've eaten sushi before."
+   }
+  ],
+  "desc_en": "たことがあります means 'have done before' — it expresses experience. For 'have never', change た to ない: たことがありません.",
+  "pola_en": "verb ta-form + ことが あります"
+ },
+ "g_tearimasu": {
+  "desc": "てあります menyatakan keadaan yang TERSISA sebagai hasil tindakan seseorang di masa lalu. Fokusnya bukan pada pelakunya, tapi pada kondisi benda sekarang.",
+  "pola": "benda が + kata kerja て + あります",
+  "ex": [
+   {
+    "w": "まどが あけてあります。",
+    "k": "mado ga akete arimasu",
+    "m": "Jendela dalam keadaan terbuka.",
+    "m_en": "The window is open."
+   },
+   {
+    "w": "つくえの うえに ほんが おいてあります。",
+    "k": "tsukue no ue ni hon ga oite arimasu",
+    "m": "Di atas meja ada buku terletak.",
+    "m_en": "A book is lying on the desk."
+   }
+  ],
+  "desc_en": "てあります describes a state LEFT BEHIND as the result of someone's past action. The focus isn't on who did it, but on the condition of the thing now.",
+  "pola_en": "thing が + verb て + あります"
+ },
+ "g_teokimasu": {
+  "desc": "ておきます berarti \"melakukan lebih dulu untuk persiapan\" — tindakan yang disengaja agar nanti lebih mudah. Sering muncul dalam instruksi kerja.",
+  "pola": "kata kerja て + おきます",
+  "ex": [
+   {
+    "w": "まえもって しらべておきます。",
+    "k": "maemotte shirabete okimasu",
+    "m": "Menyelidiki lebih dulu sebagai persiapan.",
+    "m_en": "Look into it in advance as preparation."
+   },
+   {
+    "w": "あしたの ために ごはんを つくっておきます。",
+    "k": "ashita no tame ni gohan o tsukutte okimasu",
+    "m": "Memasak lebih dulu untuk besok.",
+    "m_en": "Cook it in advance for tomorrow."
+   }
+  ],
+  "desc_en": "ておきます means 'do something in advance as preparation' — a deliberate action so things go smoothly later. It shows up often in work instructions.",
+  "pola_en": "verb て + おきます"
+ },
+ "g_teshimaimashita": {
+  "desc": "てしまいました menyatakan tindakan yang sudah selesai dan biasanya TIDAK DIINGINKAN atau disesali. Nadanya seperti \"sayangnya sudah terlanjur\".",
+  "pola": "kata kerja て + しまいました",
+  "ex": [
+   {
+    "w": "ケーキを たべてしまいました。",
+    "k": "kēki o tabeteshimaimashita",
+    "m": "Kuenya sudah terlanjur dimakan.",
+    "m_en": "The cake got eaten already."
+   },
+   {
+    "w": "でんしゃに のりおくれてしまいました。",
+    "k": "densha ni noriokureteshimaimashita",
+    "m": "Sayangnya ketinggalan kereta.",
+    "m_en": "Unfortunately I missed the train."
+   }
+  ],
+  "desc_en": "てしまいました describes an action that's already done and usually UNWANTED or regretted. The tone is like 'unfortunately, it's already happened'.",
+  "pola_en": "verb て + しまいました"
+ },
+ "g_temimasu": {
+  "desc": "てみます berarti \"mencoba melakukan\" — mencoba sesuatu untuk melihat hasilnya. Tidak ada jaminan berhasil, hanya keinginan mencoba.",
+  "pola": "kata kerja て + みます",
+  "ex": [
+   {
+    "w": "この ふくを きてみます。",
+    "k": "kono fuku o kitemimasu",
+    "m": "Mencoba memakai baju ini.",
+    "m_en": "Try on this shirt."
+   },
+   {
+    "w": "にほんの たべものを たべてみたいです。",
+    "k": "nihon no tabemono o tabetemitai desu",
+    "m": "Ingin mencoba makanan Jepang.",
+    "m_en": "I want to try Japanese food."
+   }
+  ],
+  "desc_en": "てみます means 'try doing' — attempting something to see how it turns out. There's no guarantee of success, just the wish to try.",
+  "pola_en": "verb て + みます"
+ },
+ "g_nakerebanaranai": {
+  "desc": "なければなりません berarti \"harus\" — kewajiban yang tidak bisa dihindari. Bentuk kasualnya なきゃ dan versi lebih ringan なくてはいけません.",
+  "pola": "kata kerja bentuk ない (tanpa い) + ければなりません",
+  "ex": [
+   {
+    "w": "あした はやく おきなければなりません。",
+    "k": "ashita hayaku okinakereba narimasen",
+    "m": "Besok harus bangun pagi.",
+    "m_en": "I have to get up early tomorrow."
+   },
+   {
+    "w": "くすりを のまなければなりません。",
+    "k": "kusuri o nomanakereba narimasen",
+    "m": "Harus minum obat.",
+    "m_en": "I have to take my medicine."
+   }
+  ],
+  "desc_en": "なければなりません means 'must' — an obligation you can't avoid. The casual form is なきゃ, and a lighter variant is なくてはいけません.",
+  "pola_en": "verb nai-form (without い) + ければなりません"
+ },
+ "g_naidekudasai": {
+  "desc": "ないでください berarti \"tolong jangan...\" — larangan sopan. Berbeda dari てはいけません yang berupa aturan keras, ini lebih seperti permintaan.",
+  "pola": "kata kerja bentuk ない + でください",
+  "ex": [
+   {
+    "w": "ここで しゃしんを とらないでください。",
+    "k": "koko de shashin o toranaide kudasai",
+    "m": "Tolong jangan memotret di sini.",
+    "m_en": "Please don't take photos here."
+   },
+   {
+    "w": "しんぱいしないでください。",
+    "k": "shinpai shinaide kudasai",
+    "m": "Tolong jangan khawatir.",
+    "m_en": "Please don't worry."
+   }
+  ],
+  "desc_en": "ないでください means 'please don't…' — a polite prohibition. Unlike てはいけません, which is a hard rule, this is more of a request.",
+  "pola_en": "verb nai-form + でください"
+ },
+ "g_teimasen": {
+  "desc": "ていません adalah bentuk NEGATIF dari ています, menyatakan kegiatan yang belum atau tidak sedang berlangsung. Sering dipakai bersama まだ untuk \"belum\".",
+  "pola": "kata kerja て + いません",
+  "ex": [
+   {
+    "w": "いま、あめは ふっていません。",
+    "k": "ima, ame wa futte imasen",
+    "m": "Sekarang hujan tidak turun.",
+    "m_en": "It's not raining right now."
+   },
+   {
+    "w": "まだ たべていません。",
+    "k": "mada tabete imasen",
+    "m": "Belum makan.",
+    "m_en": "Haven't eaten yet."
+   }
+  ],
+  "desc_en": "ていません is the NEGATIVE of ています, describing something that isn't happening or hasn't happened. It often pairs with まだ for 'not yet'.",
+  "pola_en": "verb て + いません"
+ },
+ "g_toki_when": {
+  "desc": "とき berarti \"ketika / saat\" — menunjukkan waktu terjadinya sesuatu. Kata kerja sebelum とき memakai bentuk biasa, bukan bentuk sopan.",
+  "pola": "kata kerja/sifat biasa + とき、kalimat",
+  "ex": [
+   {
+    "w": "こどものとき、よく あそびました。",
+    "k": "kodomo no toki, yoku asobimashita",
+    "m": "Waktu kecil sering bermain.",
+    "m_en": "I played a lot when I was little."
+   },
+   {
+    "w": "にほんへ いくとき、カメラを かいます。",
+    "k": "nihon e iku toki, kamera o kaimasu",
+    "m": "Saat pergi ke Jepang, membeli kamera.",
+    "m_en": "When I went to Japan, I bought a camera."
+   }
+  ],
+  "desc_en": "とき means 'when / at the time' — it marks when something happens. The verb before とき takes the PLAIN form, not the polite form.",
+  "pola_en": "verb/adjective plain + とき、sentence"
+ },
+ "g_tokoro_place": {
+  "desc": "ところ bisa berarti \"tempat\", tapi dalam pola ているところ berarti \"sedang dalam proses melakukan\". Ada juga たところ untuk \"baru saja selesai\".",
+  "pola": "kata kerja て + いるところ です",
+  "ex": [
+   {
+    "w": "いま ごはんを たべているところです。",
+    "k": "ima gohan o tabete iru tokoro desu",
+    "m": "Sekarang sedang makan.",
+    "m_en": "I'm eating right now."
+   },
+   {
+    "w": "これから でかけるところです。",
+    "k": "korekara dekakeru tokoro desu",
+    "m": "Sekarang mau keluar.",
+    "m_en": "I'm about to go out now."
+   }
+  ],
+  "desc_en": "ところ can mean 'place', but in ているところ it means 'in the middle of doing'. There's also たところ for 'just finished doing'.",
+  "pola_en": "verb て + いるところ です"
+ },
+ "g_maeni2": {
+  "desc": "まえに berarti \"sebelum\" — kegiatan setelah まえに belum dilakukan. Kata kerja sebelum まえに selalu bentuk kamus (bukan た), meski kejadiannya di masa lalu.",
+  "pola": "kata kerja bentuk kamus + まえに、kalimat",
+  "ex": [
+   {
+    "w": "ごはんを たべるまえに、てを あらいます。",
+    "k": "gohan o taberu mae ni, te o araimasu",
+    "m": "Sebelum makan, cuci tangan.",
+    "m_en": "Wash your hands before eating."
+   },
+   {
+    "w": "ねるまえに、はを みがきます。",
+    "k": "neru mae ni, ha o migakimasu",
+    "m": "Sebelum tidur, sikat gigi.",
+    "m_en": "Brush your teeth before sleeping."
+   }
+  ],
+  "desc_en": "まえに means 'before' — the activity after まえに hasn't happened yet. The verb before まえに is always the dictionary form (not た), even if the event is in the past.",
+  "pola_en": "verb dictionary form + まえに、sentence"
+ },
+ "g_atode2": {
+  "desc": "あとで berarti \"sesudah / nanti\" — kegiatan pertama sudah selesai lebih dulu. Berbeda dari まえに, kata kerja sebelum あとで memakai bentuk た.",
+  "pola": "kata kerja bentuk た + あとで、kalimat",
+  "ex": [
+   {
+    "w": "しゅくだいを したあとで、テレビを みます。",
+    "k": "shukudai o shita ato de, terebi o mimasu",
+    "m": "Setelah mengerjakan PR, menonton TV.",
+    "m_en": "Watch TV after doing homework."
+   },
+   {
+    "w": "ごはんを たべたあとで、くすりを のみます。",
+    "k": "gohan o tabeta ato de, kusuri o nomimasu",
+    "m": "Setelah makan, minum obat.",
+    "m_en": "Take medicine after eating."
+   }
+  ],
+  "desc_en": "あとで means 'after / later' — the first activity finishes first. Unlike まえに, the verb before あとで takes the past (た) form.",
+  "pola_en": "verb ta-form + あとで、sentence"
+ },
+ "g_nagara2": {
+  "desc": "ながら berarti \"sambil\" — dua kegiatan dilakukan bersamaan oleh SATU orang. Kata kerja sebelum ながら memakai bentuk masu-stem, dan kegiatan utamanya ada di belakang.",
+  "pola": "kata kerja (masu-stem) + ながら、kegiatan utama",
+  "ex": [
+   {
+    "w": "テレビを みながら、ごはんを たべます。",
+    "k": "terebi o minagara, gohan o tabemasu",
+    "m": "Makan sambil menonton TV.",
+    "m_en": "Eat while watching TV."
+   },
+   {
+    "w": "おんがくを ききながら、べんきょうします。",
+    "k": "ongaku o kikinagara, benkyō shimasu",
+    "m": "Belajar sambil mendengarkan musik.",
+    "m_en": "Study while listening to music."
+   }
+  ],
+  "desc_en": "ながら means 'while' — two activities done at the same time by ONE person. The verb before ながら takes the ます-stem, and the main activity comes at the end.",
+  "pola_en": "verb (masu-stem) + ながら、main activity"
+ },
+ "g_tsumori2": {
+  "desc": "つもり berarti \"berniat / berencana\" — menyatakan maksud yang sudah dipikirkan. Bentuk negatifnya つもりはありません berarti \"tidak berniat\".",
+  "pola": "kata kerja bentuk kamus + つもり です",
+  "ex": [
+   {
+    "w": "らいねん にほんへ いくつもりです。",
+    "k": "rainen nihon e iku tsumori desu",
+    "m": "Berencana pergi ke Jepang tahun depan.",
+    "m_en": "I plan to go to Japan next year."
+   },
+   {
+    "w": "あしたは かいものに いくつもりです。",
+    "k": "ashita wa kaimono ni iku tsumori desu",
+    "m": "Besok berniat berbelanja.",
+    "m_en": "I intend to go shopping tomorrow."
+   }
+  ],
+  "desc_en": "つもり means 'intend / plan to' — a thought-out intention. The negative つもりはありません means 'I have no intention of'.",
+  "pola_en": "verb dictionary form + つもり です"
+ },
+ "g_tari2": {
+  "desc": "たり...たり します berarti \"melakukan ini dan itu\" — menyebutkan beberapa kegiatan sebagai contoh, bukan urutan lengkap. Bentuknya たり untuk tiap kegiatan.",
+  "pola": "kata kerja た + り、kata kerja た + り します",
+  "ex": [
+   {
+    "w": "どようびは テニスを したり、えいがを みたり します。",
+    "k": "doyōbi wa tenisu o shitari, eiga o mitari shimasu",
+    "m": "Hari Sabtu melakukan tenis dan menonton film.",
+    "m_en": "On Saturdays I play tennis and watch movies."
+   },
+   {
+    "w": "やすみの ひは ほんを よんだり、さんぽしたり します。",
+    "k": "yasumi no hi wa hon o yondari, sanposhitari shimasu",
+    "m": "Hari libur membaca buku dan berjalan-jalan.",
+    "m_en": "On days off I read books and go for walks."
+   }
+  ],
+  "desc_en": "たり...たり します means 'do this and that' — naming several activities as examples, not a full sequence. Each activity takes たり.",
+  "pola_en": "verb た + り、verb た + り します"
+ },
+ "g_koto2": {
+  "desc": "こと mengubah kata kerja menjadi kata benda, sehingga bisa jadi topik atau pelengkap. Dalam pola しゅみは...こと です, dipakai untuk menyebut hobi.",
+  "pola": "kata kerja bentuk kamus + こと です",
+  "ex": [
+   {
+    "w": "わたしの しゅみは ほんを よむことです。",
+    "k": "watashi no shumi wa hon o yomu koto desu",
+    "m": "Hobi saya adalah membaca buku.",
+    "m_en": "My hobby is reading books."
+   },
+   {
+    "w": "にほんごを はなすことが できます。",
+    "k": "nihongo o hanasu koto ga dekimasu",
+    "m": "Bisa berbicara bahasa Jepang.",
+    "m_en": "I can speak Japanese."
+   }
+  ],
+  "desc_en": "こと turns a verb into a noun, so it can serve as a topic or complement. In しゅみは...こと です it's used to state a hobby.",
+  "pola_en": "verb dictionary form + こと です"
+ },
+ "g_narimasu2": {
+  "desc": "なります berarti \"menjadi\" — menunjukkan perubahan keadaan. Untuk kata sifat い, akhiran い dibuang lalu ditambah く; untuk kata benda dan な-sifat ditambah に.",
+  "pola": "kata sifat く / kata benda に + なります",
+  "ex": [
+   {
+    "w": "たなかさんは せんせいに なりました。",
+    "k": "tanaka-san wa sensei ni narimashita",
+    "m": "Tanaka menjadi guru.",
+    "m_en": "Tanaka became a teacher."
+   },
+   {
+    "w": "あしたは さむく なります。",
+    "k": "ashita wa samuku narimasu",
+    "m": "Besok akan menjadi dingin.",
+    "m_en": "It will get cold tomorrow."
+   }
+  ],
+  "desc_en": "なります means 'become' — it shows a change of state. For i-adjectives, drop い and add く; for nouns and na-adjectives, add に.",
+  "pola_en": "adjective く / noun に + なります"
+ },
+ "g_shiteimasu2": {
+  "desc": "しています adalah bentuk ています dari します, menyatakan kegiatan yang sedang berlangsung atau kebiasaan yang berulang. Jangan tertukar dengan てあります yang menyatakan keadaan.",
+  "pola": "kata kerja て + います",
+  "ex": [
+   {
+    "w": "ちちは かいしゃで はたらしています。",
+    "k": "chichi wa kaisha de hataraite imasu",
+    "m": "Ayah bekerja di perusahaan.",
+    "m_en": "My father works at a company."
+   },
+   {
+    "w": "たなかさんは メガネを かけています。",
+    "k": "tanaka-san wa megane o kakete imasu",
+    "m": "Tanaka memakai kacamata.",
+    "m_en": "Tanaka wears glasses."
+   }
+  ],
+  "desc_en": "しています is the ています form of します, describing an ongoing activity or a repeated habit. Don't confuse it with てあります, which describes a state.",
+  "pola_en": "verb て + います"
+ }
 }
