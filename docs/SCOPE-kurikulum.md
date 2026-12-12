@@ -1,7 +1,8 @@
 # SCOPE — Rombak Kurikulum MNN + Mode Baca/Video per Bab
 
 **Dibuat:** 2026-12-12
-**Status:** DRAFT — menunggu 4 keputusan lu (lihat §2)
+**Status:** ✅ **FASE A & B SELESAI** — `curriculum.json` sudah jadi (commit `699315c`).
+Fase C (UI) belum. Lihat §9 untuk status terbaru.
 **Basis:** audit kode & data `japanese-quiz/` @ `be5969c`
 **Menggantikan:** poin 3 di `docs/SCOPE-v3.0.md` ("Mode Baca / Nonton Video per Materi")
 
@@ -367,3 +368,70 @@ draft, tapi lu harus review — terutama A1/A2 karena itu urutan pedagogis.
 audit & draft, tapi keputusan "grammar X masuk bab berapa" itu keputusan pedagogis —
 kalau gw karang, hasilnya kurikulum yang urutannya ngawur dan lu tidak akan sadar sampai
 pemain mengeluh. Jadi Fase A harus iteratif: gw draft → lu review → gw perbaiki.
+
+---
+
+## 9. ✅ STATUS NYATA (2026-12-12)
+
+### Yang sudah selesai
+
+| Fase | Isi | Bukti |
+|---|---|---|
+| A1–A2 | Mapping 文型 → bab | dibaca dari 目次 buku, 80 文型 |
+| A3 | 25 会話 | 234 baris dialog, dari buku |
+| A4 | Judul & tujuan bab | 25 judul + 25 `title_id` |
+| B1 | `curriculum.json` | commit `699315c` |
+| B3 | `mondaiIds` | 87 soal tersambung |
+
+**Data lengkap:** 25 bab · 80 文型 · 173 例文 · **1001 語彙** · 234 baris 会話 · 87 soal.
+
+**Sumber:** dibaca langsung dari dua PDF (keduanya **hasil scan**, tanpa text layer —
+dibaca lewat render 130 DPI + vision). Hasil bacaan tersimpan di `docs/mnn-*.md`
+supaya bisa diaudit ulang.
+
+### Yang BELUM
+
+| Fase | Isi | Status |
+|---|---|---|
+| B2 | Hapus 50 referensi audio mati | belum (masih di `mondai-chapters.json`) |
+| B4 | Ganti pemakai `syllabus.json` → `curriculum.json` | belum |
+| B5 | Hapus `mondai-chapters.json` | belum |
+| C1–C5 | Halaman `/kurikulum/:chapter` + tab + video | belum |
+
+### Temuan baru yang harus lu tahu
+
+**1. `grammar.json` sekarang cuma 49 dari 110 yang terpakai.** 61 yatim:
+
+```
+Adverbs 11 · Conjunctions 11 · VerbFormsExt 12 · VerbForms 10
+GivingReceiving 8 · Comparisons 7 · Particles 2
+```
+
+Ini **bukan** karena mapping-nya malas. Buku MNN I memang hanya punya 80 文型,
+sementara `grammar.json` punya 110 item. Sisanya (drill tambahan, pola lanjutan)
+memang di luar cakupan buku bab 1–25.
+
+**2. Ada 12 文型 buku yang belum punya padanan id di `grammar.json`** — 4 bab:
+
+| Bab | 文型 | Kenapa belum ada |
+|---|---|---|
+| 3 | ここは〜です / 〜は あそこです | pola ここ/そこ/あそこ belum ada itemnya |
+| 20 | 普通形 (4 pola) | bentuk kasual belum ada item |
+| 22 | klausa relatif (4 pola) | belum ada item |
+| 25 | たら / ても | belum ada item |
+
+**Ini keputusan untuk lu:** apakah 12 文型 ini perlu dibuatkan item `grammar.json`
+baru (supaya bisa dites), atau cukup ditampilkan sebagai materi baca saja.
+Rekomendasi gw: **tampilkan sebagai baca dulu**, karena keempatnya sudah punya
+penjelasan lengkap di `curriculum.json` (`bunpou` + `reibun`).
+
+**3. `syllabus.json` dan `mondai-chapters.json` masih ada dan masih dipakai UI.**
+`curriculum.json` sudah siap, tapi belum disambungkan. Sampai B4 selesai, app
+masih memakai data lama yang bermasalah (4 bab tanpa grammar).
+
+### Langkah berikutnya (kalau lu mau lanjut)
+
+1. **B4** — ganti `syllabus.json` di `Learn.jsx` + `Practice.jsx` → `curriculum.json`
+2. **C1** — halaman `/kurikulum/:chapter` dengan tab 文型 / 例文 / 会話
+3. **C2** — tab video (kondisional)
+4. **B2/B5** — bersihkan `mondai-chapters.json` setelah migrasi
