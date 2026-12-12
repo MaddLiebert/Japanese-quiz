@@ -5,6 +5,12 @@ import { EraPaper } from "../../components/EraPaper";
 import { useLanguage } from "../../context/LanguageContext";
 import curriculum from "../../data/curriculum.json";
 import { getBunpouNote } from "./bunpouNote";
+import { targetPatterns, chapterPatterns } from "./targetPatterns";
+import grammarData from "../../data/grammar.json";
+
+// map grammar.json sekali saja, dipakai semua tab untuk mencari pola target
+const GRAMMAR_BY_ID = new Map(grammarData.map((g) => [g.id, g]));
+import { JapaneseText, MultiHighlight } from "./JapaneseText";
 
 // Halaman materi satu bab MNN — tab 文型 / 例文 / 会話 (+ Video kalau ada).
 //
@@ -196,8 +202,8 @@ function BunpouTab({ chapter, language }) {
                   <span className="shrink-0 w-5 h-5 border-[2px] border-shu text-shu font-black text-[10px] flex items-center justify-center mt-0.5">
                     {b.no}
                   </span>
-                  <p className="font-serif text-[14px] sm:text-base text-sumi leading-relaxed break-words">
-                    {b.text}
+                  <p className="font-serif text-[14px] sm:text-base text-sumi leading-loose break-words">
+                    <MultiHighlight text={b.text} patterns={targetPatterns(b.note, { grammarById: GRAMMAR_BY_ID })} />
                   </p>
                 </div>
               ))}
@@ -264,10 +270,13 @@ function BunpouTab({ chapter, language }) {
 
 // ── 例文 ────────────────────────────────────────────────────────────────────
 function ReibunTab({ chapter, language }) {
+  const patterns = chapterPatterns(chapter, { grammarById: GRAMMAR_BY_ID });
   return (
     <div className="flex flex-col gap-3">
       <SectionLabel>
-        {language === "id" ? "Contoh pemakaian" : "Example sentences"}
+        {language === "id"
+          ? `Contoh pemakaian — pola bab ini digarisbawahi`
+          : `Example sentences — this chapter's patterns underlined`}
       </SectionLabel>
 
       {chapter.reibun.map((r) => (
@@ -277,8 +286,8 @@ function ReibunTab({ chapter, language }) {
         >
           <div className="flex gap-3">
             <span className="shrink-0 text-[10px] font-black text-ai/50 mt-1">{r.no}</span>
-            <p className="font-serif text-[14px] sm:text-base text-sumi leading-relaxed break-words whitespace-pre-wrap">
-              {r.text}
+            <p className="font-serif text-[14px] sm:text-base text-sumi leading-loose break-words whitespace-pre-wrap">
+              <MultiHighlight text={r.text} patterns={patterns} />
             </p>
           </div>
         </div>
@@ -290,6 +299,7 @@ function ReibunTab({ chapter, language }) {
 // ── 会話 ────────────────────────────────────────────────────────────────────
 function KaiwaTab({ chapter, language }) {
   const { title, cd, lines } = chapter.conversation;
+  const patterns = chapterPatterns(chapter, { grammarById: GRAMMAR_BY_ID });
 
   return (
     <div>
@@ -299,7 +309,7 @@ function KaiwaTab({ chapter, language }) {
             {language === "id" ? "Percakapan" : "Conversation"}
           </div>
           <h2 className="text-xl sm:text-2xl font-serif font-black text-sumi break-words">
-            {title}
+            <MultiHighlight text={title} patterns={patterns} />
           </h2>
         </div>
         {cd && (
@@ -317,8 +327,8 @@ function KaiwaTab({ chapter, language }) {
                 {l.speaker}
               </span>
             </div>
-            <p className="font-serif text-[14px] sm:text-[15px] text-sumi leading-relaxed break-words flex-1">
-              {l.text}
+            <p className="font-serif text-[14px] sm:text-[15px] text-sumi leading-loose break-words flex-1">
+              <MultiHighlight text={l.text} patterns={patterns} />
             </p>
           </div>
         ))}
@@ -351,7 +361,7 @@ function KotobaTab({ chapter, language }) {
           >
             <div className="flex items-baseline gap-2 flex-wrap">
               <span className="font-serif text-base sm:text-lg font-bold text-sumi break-words">
-                {w.k || w.w}
+                <JapaneseText text={w.k || w.w} />
               </span>
               {w.k && (
                 <span className="text-[11px] text-sumi/50 break-words">{w.w}</span>
