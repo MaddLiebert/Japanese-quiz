@@ -68,7 +68,7 @@ dari `http://localhost:5173`, tautan email akan mengarah ke localhost —
 **tidak bisa diklik dari HP**. Ini juga bikin bingung saat tes.
 
 Di Supabase, `Site URL` + `Redirect URLs` harus memuat domain produksi
-(`https://nihongogakuen.my.id/**` dan `https://japanese-quiz2222.vercel.app/**`).
+(`https://japanese-quiz2222.vercel.app/**` — domain yang BENAR-BENAR terpasang; `nihongogakuen.my.id` TIDAK ada di DNS, jangan dipakai).
 Itu konfigurasi dashboard, bukan kode — **perlu dicek manual**.
 
 **Perbaikan kode:** pakai origin produksi kalau `import.meta.env.PROD`, dan
@@ -121,9 +121,8 @@ Buka **Supabase → Authentication → URL Configuration**:
 
 | Setting | Nilai yang benar |
 |---|---|
-| Site URL | `https://nihongogakuen.my.id` |
-| Redirect URLs | `https://nihongogakuen.my.id/**` |
-| | `https://japanese-quiz2222.vercel.app/**` |
+| Site URL | `https://japanese-quiz2222.vercel.app` |
+| Redirect URLs | `https://japanese-quiz2222.vercel.app/**` |
 | | `http://localhost:5173/**` (untuk dev) |
 
 Lalu **Authentication → Providers → Email**:
@@ -167,7 +166,7 @@ Diverifikasi juga di browser: modal muncul → 3 char ditolak → sandi beda dit
 sandi cocok → `PUT /auth/v1/user` dengan sandi baru → penanda terhapus → dialog tertutup.
 
 **Yang masih butuh aksi di luar kode (bukan bug):**
-1. Vercel → Environment Variables: isi `VITE_SITE_URL=https://nihongogakuen.my.id` (Production + Preview) lalu redeploy.
+1. Vercel → Environment Variables (project **japanese-quiz2222**): isi `VITE_SITE_URL=https://japanese-quiz2222.vercel.app` (Production + Preview) lalu redeploy. Catatan: `nihongogakuen.my.id` TIDAK resolve di DNS (NXDOMAIN) — jangan pakai.
    Tanpa ini, `redirectTo` jatuh ke origin sekarang (di localhost → tautan email mengarah ke localhost).
 2. Supabase → Authentication → URL Configuration: Site URL + Redirect URLs sesuai tabel di atas.
 3. Supabase → Providers → Email: cek "Confirm email" / "Secure email change"; Rate Limits: cek batas email/jam.
