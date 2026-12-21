@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSync } from './SyncContext';
 import { AuthModal } from './AuthModal';
+import { emailQuota } from './emailCooldown';
 
 // 同期 — kartu "Akun & Sinkronisasi" untuk halaman Pengaturan.
 // Jalur utama: sinkron TANPA akun (anonim per-device). Akun email opsional,
@@ -12,11 +13,23 @@ export function SyncSettings() {
   const {
     configured, enabled, status, lastSyncedAt, user, isSignedIn,
     enableSync, disableSync, syncNow, signOut, getQuota,
+    changeEmail, resendVerification, redirect,
   } = useSync();
 
   const [modalOpen, setModalOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const quota = getQuota ? getQuota() : null;
+
+  // ── Ganti email (BUG 4) ── akun yang sudah punya email tapi salah ketik.
+  const [emailOpen, setEmailOpen] = useState(false);
+  const [newEmail, setNewEmail] = useState('');
+  const [emailNote, setEmailNote] = useState(null);
+  // ── Verifikasi email (BUG 5) ──
+  const [verifyNote, setVerifyNote] = useState(null);
+  const emailUnverified = Boolean(user?.email && user?.email_confirmed_at === null);
+  // Kuota email lokal (BUG 3): tampilkan sisa SEBELUM user menekan kirim.
+  const mailQuota = emailQuota(typeof localStorage !== 'undefined' ? localStorage : null);
+  const redirectIsLocal = Boolean(redirect?.local);
 
   const statusLabel = {
     idle: id ? 'Nonaktif' : 'Off',
@@ -79,6 +92,23 @@ export function SyncSettings() {
               <span className="text-sm font-black text-sumi">{lastLabel}</span>
             </div>
           </div>
+
+          {/* Peringatan redirect (BUG 2): app dibuka dari localhost → tautan
+              email akan mengarah ke localhost dan tak bisa diklik dari HP.
+              Ini setelan dashboard (Site URL) + env VITE_SITE_URL, bukan bug
+              kode — jadi lebih baik diberitahu terus terang daripada diam. */}
+          {redirectIsLocal && (
+            <div className="border-[3px] border-shu/50 bg-shu/5 p-3">
+              <p className="text-[10px] font-black uppercase tracking-[0.15em] text-shu mb-1">
+                {id ? 'Tautan email akan mengarah ke localhost' : 'Email links will point to localhost'}
+              </p>
+              <p className="text-[10px] font-semibold text-sumi/60 leading-relaxed">
+                {id
+                  ? 'Kamu membuka app dari localhost. Tautan reset/masuk yang dikirim lewat email tidak akan bisa dibuka dari HP. Untuk uji coba, isi VITE_SITE_URL dengan alamat produksi (mis. https://domainmu) lalu redeploy.'
+                  : 'You are viewing the app on localhost. Reset/sign-in links sent by email will not open on a phone. For testing, set VITE_SITE_URL to your production address (e.g. https://yourdomain) and redeploy.'}
+              </p>
+            </div>
+          )}
 
           {/* ── 1. Sync belum aktif: dorong aktifkan (tanpa akun) ── */}
           {!enabled && (
@@ -161,11 +191,106 @@ export function SyncSettings() {
               <label className="block text-[10px] uppercase tracking-[0.25em] font-bold text-sumi/60 mb-2">
                 {id ? 'Akun' : 'Account'}
               </label>
-              <p className="text-[11px] text-sumi/60 font-semibold mb-3 leading-relaxed">
+              <p className="text-[11px] text-sumi/60 font-semibold mb-2 leading-relaxed">
                 {id
                   ? <>Masuk sebagai <span className="font-black text-sumi">{user?.email}</span>. Progresmu bisa dibuka di perangkat lain.</>
                   : <>Signed in as <span className="font-black text-sumi">{user?.email}</span>. Your progress opens on other devices.</>}
               </p>
+
+              {/* BUG 5 — status verifikasi email. Tanpa ini user bingung kenapa
+                  sebagian fitur diam padahal "sudah masuk". */}
+              {user?.email && (
+                <div className="mb-3">
+                  {emailUnverified ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[9px] uppercase tracking-[0.15em] font-black px-2 py-1 border-[2px] border-shu text-shu">
+                        {id ? 'Email belum diverifikasi' : 'Email not verified'}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                          setBusy(true); setVerifyNote(null);
+                          const r = await resendVerification();
+                          setBusy(false);
+                          setVerifyNote(r.ok
+                            ? { ok: true, msg: id ? 'Tautan verifikasi terkirim — cek inbox.' : 'Verification link sent — check your inbox.' }
+                            : { ok: false, msg: id ? 'Gagal mengirim. Coba lagi nanti.' : 'Could not send. Try again later.' });
+                        }}
+                        className="text-[10px] uppercase tracking-[0.15em] font-bold text-sumi/60 hover:text-shu underline disabled:opacity-40 cursor-pointer"
+                      >
+                        {id ? 'Kirim ulang' : 'Resend'}
+                      </button>
+                    </div>
+                  ) : (
+                    <span className="text-[9px] uppercase tracking-[0.15em] font-black px-2 py-1 border-[2px] border-ai/60 text-ai">
+                      {id ? 'Email terverifikasi' : 'Email verified'}
+                    </span>
+                  )}
+                  {verifyNote && (
+                    <p className={`text-[10px] font-bold mt-1.5 ${verifyNote.ok ? 'text-ai' : 'text-shu'}`}>{verifyNote.msg}</p>
+                  )}
+                </div>
+              )}
+
+              {/* BUG 4 — ganti email. Kalau salah ketik saat daftar, akun jadi
+                  terkunci; ini satu-satunya jalan keluarnya. */}
+              <div className="mb-3">
+                <button
+                  type="button"
+                  onClick={() => { setEmailOpen((v) => !v); setEmailNote(null); }}
+                  className="text-[10px] uppercase tracking-[0.15em] font-bold text-sumi/50 hover:text-shu underline cursor-pointer"
+                >
+                  {emailOpen
+                    ? (id ? 'Tutup' : 'Close')
+                    : (id ? 'Ganti email' : 'Change email')}
+                </button>
+                {emailOpen && (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      setBusy(true); setEmailNote(null);
+                      const r = await changeEmail(newEmail);
+                      setBusy(false);
+                      if (r.ok) {
+                        setNewEmail('');
+                        setEmailNote({ ok: true, msg: id
+                          ? `Tautan konfirmasi dikirim ke ${r.email}. Klik tautan itu untuk menyelesaikan ganti email.`
+                          : `Confirmation link sent to ${r.email}. Click it to finish changing your email.` });
+                      } else {
+                        const msg = r.reason === 'same-email'
+                          ? (id ? 'Itu email yang sedang dipakai.' : 'That is your current email.')
+                          : r.reason === 'invalid-email'
+                            ? (id ? 'Format email tidak valid.' : 'Invalid email format.')
+                            : r.reason === 'quota'
+                              ? (id ? 'Kuota harian habis. Coba besok.' : 'Daily quota reached. Try tomorrow.')
+                              : (id ? 'Gagal mengganti email. Coba lagi.' : 'Could not change email. Try again.');
+                        setEmailNote({ ok: false, msg });
+                      }
+                    }}
+                    className="mt-2 space-y-2"
+                  >
+                    <input
+                      type="email"
+                      required
+                      value={newEmail}
+                      onChange={(e) => setNewEmail(e.target.value)}
+                      placeholder={id ? 'email-baru@contoh.com' : 'new-email@example.com'}
+                      className="w-full border-[3px] border-sumi bg-kinari-light px-3 py-2 text-xs font-bold text-sumi placeholder:text-sumi/40 focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={busy || !newEmail.trim()}
+                      className="py-2 px-4 border-[3px] border-sumi font-black text-[10px] uppercase tracking-widest bg-ai text-kinari-light disabled:opacity-40 cursor-pointer"
+                    >
+                      {busy ? (id ? 'Mengirim…' : 'Sending…') : (id ? 'Kirim Konfirmasi' : 'Send Confirmation')}
+                    </button>
+                    {emailNote && (
+                      <p className={`text-[10px] font-bold leading-relaxed ${emailNote.ok ? 'text-ai' : 'text-shu'}`}>{emailNote.msg}</p>
+                    )}
+                  </form>
+                )}
+              </div>
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
@@ -239,6 +364,14 @@ export function SyncSettings() {
                 {id
                   ? 'Batas harian otomatis per-perangkat — melindungi kuota gratis Supabase. Reset tiap tengah malam UTC.'
                   : 'Automatic per-device daily caps — protect the free Supabase quota. Resets daily at UTC midnight.'}
+              </p>
+
+              {/* BUG 3 — sisa kuota EMAIL (bukan kuota sync). Ditampilkan
+                  sebelum user menekan kirim, bukan sesudah kena 429. */}
+              <p className="text-[10px] font-bold text-sumi/40 mt-1.5 leading-relaxed">
+                {id
+                  ? `Email terkirim 1 jam terakhir: ${mailQuota.sent}/${mailQuota.limit}${mailQuota.remaining === 0 ? ' — kuota habis, tunggu ±1 jam.' : ''}`
+                  : `Emails sent in the last hour: ${mailQuota.sent}/${mailQuota.limit}${mailQuota.remaining === 0 ? ' — quota used up, wait about an hour.' : ''}`}
               </p>
             </div>
           )}

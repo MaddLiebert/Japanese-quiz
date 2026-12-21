@@ -71,6 +71,7 @@ import { Glyph } from "./components/icons/Glyph";
 import { MedaruCoin } from "./components/MedaruCoin";
 import { medaruCopy } from "./features/progress/medaruCopy";
 import { SyncProvider, useSync } from "./features/sync/SyncContext";
+import { PasswordRecoveryModal, LinkErrorBanner } from "./features/sync/PasswordRecoveryModal";
 import { fetchConnections } from "./features/social/socialApi";
 import { requestCount } from "./features/social/socialView";
 
@@ -273,6 +274,10 @@ function App() {
             <EffectProvider>
             {/* Gerbang pertama kali: pilih cara masuk → tanya nama (sekali saja). */}
             <FirstRunGate />
+            {/* Balik dari tautan reset sandi → WAJIB isi sandi baru dulu. */}
+            <PasswordRecoveryModal />
+            {/* Tautan kadaluarsa / sudah dipakai → beri tahu, jangan diam. */}
+            <LinkErrorBanner />
             <div className="min-h-screen relative font-sans selection:bg-ai/20 overflow-x-hidden bg-[var(--backdrop-val)]">
           
               {/* 1. Global Washi Texture overlay */}

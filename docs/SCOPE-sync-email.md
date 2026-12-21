@@ -1,6 +1,8 @@
 # SCOPE — Perbaikan Sinkronisasi Email
 
-Status: **belum dikerjakan**. Ditulis 2026-12-12, dikerjakan besok.
+Status: **✅ selesai (2026-12-13)** — kelima bug diperbaiki, 1955 test lulus.
+Lihat §Status di bawah. Sisa yang butuh lu: isi `VITE_SITE_URL` di Vercel +
+cek URL Configuration di dashboard Supabase.
 
 ---
 
@@ -142,8 +144,31 @@ kirim ke alamat yang terdaftar sebagai member project. Kalau mau kirim ke email
 sembarang, harus pasang SMTP sendiri (Resend/Brevo gratis 100/hari). Ini bisa
 jadi langkah terpisah kalau dirasa perlu.
 
-**Test yang harus ada setelah perbaikan:**
+## Test yang harus ada setelah perbaikan:
 - reset password: kirim → klik → masukkan sandi baru → login dengan sandi baru
 - magic link: kirim → klik → masuk, progres tidak hilang
 - ganti email: ganti → konfirmasi → login dengan email baru
 - semua alur di atas dengan sesi anonim yang sudah ada (progres harus selamat)
+
+---
+
+## ✅ STATUS (2026-12-13) — kelima bug selesai
+
+| Bug | Perbaikan | Bukti |
+|---|---|---|
+| 1. Reset sandi buntu | `PASSWORD_RECOVERY` ditangani di `onAuthStateChange`; penanda `recovery` (localStorage, TTL 1 jam, terikat user id); modal `PasswordRecoveryModal` wajib muncul sampai sandi baru tersimpan; `updateUser({ password })`; link kadaluarsa → `LinkErrorBanner` | `recovery.js` + test, `PasswordRecoveryModal.jsx`, `syncAuthFlow.test.js` |
+| 2. Redirect ke localhost | `resolveAuthRedirect()`: `VITE_SITE_URL` menang atas origin; origin lokal ditandai `local` → peringatan di Settings | `redirect.js` + test, `syncEmailGuard.test.js` |
+| 3. Kuota email tak terlihat | `emailCooldown.js`: sisa kuota per jam + hitung mundur ditampilkan SEBELUM klik; tombol kirim nonaktif saat habis | `emailCooldown.test.js`, `AuthModal.jsx` |
+| 4. Ganti email | `changeEmail()` di context + form "Ganti email" di Settings (kirim konfirmasi ke email baru) | `SyncContext.jsx`, `SyncSettings.jsx` |
+| 5. Verifikasi tak tampil | badge "Email belum diverifikasi" + tombol "Kirim ulang" (`resendVerification()`) | `SyncSettings.jsx`, `SyncContext.jsx` |
+
+**Verifikasi:** 1955 test lulus (89 di `src/features/sync/`), lint 0 error, build sukses.
+Diverifikasi juga di browser: modal muncul → 3 char ditolak → sandi beda ditolak →
+sandi cocok → `PUT /auth/v1/user` dengan sandi baru → penanda terhapus → dialog tertutup.
+
+**Yang masih butuh aksi di luar kode (bukan bug):**
+1. Vercel → Environment Variables: isi `VITE_SITE_URL=https://nihongogakuen.my.id` (Production + Preview) lalu redeploy.
+   Tanpa ini, `redirectTo` jatuh ke origin sekarang (di localhost → tautan email mengarah ke localhost).
+2. Supabase → Authentication → URL Configuration: Site URL + Redirect URLs sesuai tabel di atas.
+3. Supabase → Providers → Email: cek "Confirm email" / "Secure email change"; Rate Limits: cek batas email/jam.
+4. Supabase free tier tanpa custom SMTP hanya bisa kirim ke member project — untuk email sembarang perlu SMTP sendiri (Resend/Brevo).

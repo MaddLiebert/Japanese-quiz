@@ -19,7 +19,7 @@
 //   • GUARD reload-loop → merge yang salah tidak memicu badai reload/request.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { supabase, isSupabaseConfigured } from './supabaseClient';
 import { onStorageChange } from './storageBus';
 import {
@@ -30,6 +30,11 @@ import { createSingleFlight } from './singleFlight';
 import {
   consume, writeCooldown, markWrite, backoffDelay, canReload, markReload, quotaSummary,
 } from './rateLimit';
+import {
+  isRecoveryPending, markRecovery, clearRecovery, isAuthCallbackUrl, authCallbackError,
+  validateNewPassword,
+} from './recovery';
+import { resolveAuthRedirect } from './redirect';
 
 const SyncContext = createContext(null);
 
@@ -67,6 +72,11 @@ export function SyncProvider({ children }) {
   const [user, setUser] = useState(null);
   const [status, setStatus] = useState('idle'); // idle|syncing|synced|offline|error|quota
   const [lastSyncedAt, setLastSyncedAt] = useState(0);
+  // true = sesi ini berasal dari tautan reset sandi → WAJIB ganti sandi dulu.
+  const [recovery, setRecovery] = useState(false);
+  // Pesan kalau tautan auth GAGAL (kadaluarsa / sudah dipakai). Tanpa ini user
+  // mendarat diam-diam dan mengira tombolnya rusak.
+  const [linkError, setLinkError] = useState(null);
 
   const dirtyRef = useRef(false);
   const pushTimerRef = useRef(null);
@@ -209,6 +219,18 @@ export function SyncProvider({ children }) {
     if (!isSupabaseConfigured) return;
     let alive = true;
 
+    // Balik dari tautan email (reset sandi / magic link)? Kalau ya, JANGAN pull
+    // + reload: penukaran kode PKCE sekali-pakai sedang berjalan dan reload di
+    // tengahnya bisa membuang event PASSWORD_RECOVERY → form sandi baru tak
+    // pernah muncul. onAuthStateChange yang menangani sisanya.
+    const href = typeof location !== 'undefined' ? location.href : '';
+    const returningFromLink = isAuthCallbackUrl(href);
+    // Tautan kadaluarsa/sudah dipakai → beri tahu, jangan diam.
+    if (returningFromLink) {
+      const err = authCallbackError(href);
+      if (err) setLinkError(err);
+    }
+
     (async () => {
       // Status sync tersimpan (default: aktif kalau sudah pernah main / sudah login).
       const stored = localStorage.getItem(ENABLED_KEY);
@@ -220,7 +242,9 @@ export function SyncProvider({ children }) {
 
       // Ambil/segarkan sesi anonim kalau perlu (single-flight → tak dobel).
       let session = (await supabase.auth.getSession()).data.session;
-      if (!session && (initialEnabled || hasLocalData)) {
+      // Di tengah alur reset, JANGAN bikin sesi anonim baru: identitas anonim
+      // akan menimpa sesi pemulihan yang baru saja dibuat dari tautan email.
+      if (!session && !returningFromLink && (initialEnabled || hasLocalData)) {
         try {
           session = await ensureAnonSession();
         } catch { /* offline → coba lagi nanti */ }
@@ -231,7 +255,13 @@ export function SyncProvider({ children }) {
       setUser(session?.user || null);
       setEnabled(initialEnabled);
       enabledRef.current = initialEnabled;
+
+      // Masih dalam alur reset (mis. halaman ter-reload di tengah jalan)?
+      if (isRecoveryPending(storage(), session?.user?.id)) setRecovery(true);
+
       setReady(true);
+
+      if (returningFromLink) return; // serahkan ke onAuthStateChange
 
       if (initialEnabled && session) {
         localStorage.setItem(SIGNED_IN_FLAG, '1');
@@ -244,11 +274,26 @@ export function SyncProvider({ children }) {
       userRef.current = session?.user || null;
       setUser(session?.user || null);
 
+      // Klik tautan reset sandi → tandai, JANGAN perlakukan sebagai login biasa.
+      // Tanpa ini user "masuk" tapi sandi lama tetap berlaku (jalan buntu).
+      if (evt === 'PASSWORD_RECOVERY') {
+        markRecovery(storage(), session?.user?.id);
+        setRecovery(true);
+        setReady(true);
+        return;
+      }
+
       // Balik dari login Google (OAuth) → sesi baru muncul di sini.
       // Aktifkan sync + tarik progres akun itu (merge), lalu reload bila perlu.
       const u = session?.user;
       const isAnonUser = u && (u.is_anonymous === true || (u.is_anonymous == null && !u.email));
       if (u && !isAnonUser && (evt === 'SIGNED_IN' || evt === 'USER_UPDATED')) {
+        // Masih dalam alur reset → jangan aktifkan sync dulu; tunggu sandi baru.
+        if (isRecoveryPending(storage(), u.id)) {
+          setRecovery(true);
+          setReady(true);
+          return;
+        }
         localStorage.setItem(ENABLED_KEY, '1');
         localStorage.setItem(SIGNED_IN_FLAG, '1');
         enabledRef.current = true;
@@ -368,18 +413,30 @@ export function SyncProvider({ children }) {
     }
   }, []);
 
+  // Alamat balik untuk tautan email (reset sandi / magic link / OAuth).
+  // `VITE_SITE_URL` menang atas origin sekarang — lihat redirect.js: app yang
+  // dibuka dari localhost tidak boleh mengirim tautan ke localhost, karena
+  // tautan itu tidak bisa diklik dari HP dan user menyimpulkan fiturnya rusak.
+  // useMemo: nilainya konstan selama sesi, jadi aman dipakai di dependency
+  // array useCallback tanpa memicu pembuatan ulang fungsi tiap render.
+  const redirectInfo = useMemo(() => resolveAuthRedirect({
+    siteUrl: import.meta.env?.VITE_SITE_URL,
+    origin: typeof location !== 'undefined' ? location.origin : undefined,
+  }), []);
+
   // Kirim tautan reset password ke email (butuh email asli).
   const resetPassword = useCallback(async (email) => {
     if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
-    const redirectTo = typeof location !== 'undefined' ? location.origin : undefined;
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(String(email).trim(), { redirectTo });
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        String(email).trim(), { redirectTo: redirectInfo.url },
+      );
       if (error) throw error;
       return { ok: true };
     } catch (e) {
       return { ok: false, reason: 'auth', message: String(e?.message || e) };
     }
-  }, []);
+  }, [redirectInfo]);
 
   // Login dengan Google (OAuth). Progres TIDAK hilang:
   //   • sudah ada sesi (anonim) → TAUTKAN identitas Google ke akun itu
@@ -389,7 +446,7 @@ export function SyncProvider({ children }) {
   // supabaseClient memakai detectSessionInUrl: true.
   const signInWithGoogle = useCallback(async () => {
     if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
-    const redirectTo = typeof location !== 'undefined' ? location.origin : undefined;
+    const redirectTo = redirectInfo.url;
     const q = consume(storage(), 'auth');
     if (!q.ok) return { ok: false, reason: 'quota' };
     try {
@@ -410,7 +467,7 @@ export function SyncProvider({ children }) {
     } catch (e) {
       return { ok: false, reason: 'oauth', message: String(e?.message || e) };
     }
-  }, []);
+  }, [redirectInfo]);
 
   // ── LOGIN LEWAT TAUTAN EMAIL (magic link) — GANTI Google OAuth ─────────────
   // Supabase kirim TAUTAN MASUK ke inbox Gmail user; user klik → langsung masuk.
@@ -423,7 +480,7 @@ export function SyncProvider({ children }) {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) {
       return { ok: false, reason: 'invalid-email' };
     }
-    const redirectTo = typeof location !== 'undefined' ? location.origin : undefined;
+    const redirectTo = redirectInfo.url;
     const q = consume(storage(), 'auth');
     if (!q.ok) return { ok: false, reason: 'quota' };
     try {
@@ -442,7 +499,90 @@ export function SyncProvider({ children }) {
     } catch (e) {
       return { ok: false, reason: 'auth', message: String(e?.message || e) };
     }
+  }, [redirectInfo]);
+
+  // ── GANTI SANDI (alur "lupa sandi" + ganti sandi biasa) ─────────────────────
+  // Dipanggil form sandi baru SETELAH user klik tautan reset. Selama belum
+  // sukses, `recovery` tetap true sehingga app tidak dipakai seperti biasa.
+  const updatePassword = useCallback(async (password, confirm) => {
+    if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
+    const v = validateNewPassword(password, confirm);
+    if (!v.ok) return { ok: false, reason: v.code };
+    try {
+      const { error } = await supabase.auth.updateUser({ password: String(password) });
+      if (error) throw error;
+      // Selesai: lepaskan penanda, baru boleh masuk app seperti biasa.
+      clearRecovery(storage());
+      setRecovery(false);
+      const session = (await supabase.auth.getSession()).data.session;
+      userRef.current = session?.user || null;
+      setUser(session?.user || null);
+      if (session?.user) {
+        localStorage.setItem(ENABLED_KEY, '1');
+        localStorage.setItem(SIGNED_IN_FLAG, '1');
+        enabledRef.current = true;
+        setEnabled(true);
+        pullAndMerge().then((changed) => { if (changed) safeReload(); }).catch(() => {});
+      }
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, reason: 'auth', message: String(e?.message || e) };
+    }
+  }, [pullAndMerge, safeReload]);
+
+  // Batalkan alur reset (user menutup form). Sengaja TIDAK mengubah sandi —
+  // hanya melepas penanda supaya user tidak terkunci di layar itu selamanya.
+  const cancelRecovery = useCallback(() => {
+    clearRecovery(storage());
+    setRecovery(false);
   }, []);
+
+  // ── GANTI EMAIL akun yang sudah punya email (BUG 4) ─────────────────────────
+  // Dulu `updateUser({ email })` hanya dipakai untuk MENAUTKAN email ke akun
+  // anonim. Kalau user salah ketik email saat daftar, akunnya terkunci tanpa
+  // jalan keluar. Ini jalur gantinya (Supabase kirim konfirmasi ke email baru).
+  const changeEmail = useCallback(async (email) => {
+    if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
+    const clean = String(email).trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) return { ok: false, reason: 'invalid-email' };
+    if (userRef.current?.email && userRef.current.email.toLowerCase() === clean.toLowerCase()) {
+      return { ok: false, reason: 'same-email' };
+    }
+    const q = consume(storage(), 'auth');
+    if (!q.ok) return { ok: false, reason: 'quota' };
+    try {
+      const { error } = await supabase.auth.updateUser(
+        { email: clean },
+        { emailRedirectTo: redirectInfo.url },
+      );
+      if (error) throw error;
+      return { ok: true, email: clean };
+    } catch (e) {
+      return { ok: false, reason: 'auth', message: String(e?.message || e) };
+    }
+  }, [redirectInfo]);
+
+  // ── KIRIM ULANG VERIFIKASI EMAIL (BUG 5) ────────────────────────────────────
+  // Kalau "Confirm email" ON di Supabase, user bisa masuk tapi bingung kenapa
+  // sebagian fitur diam. UI menampilkan badge + tombol ini.
+  const resendVerification = useCallback(async () => {
+    if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
+    const email = userRef.current?.email;
+    if (!email) return { ok: false, reason: 'no-email' };
+    const q = consume(storage(), 'auth');
+    if (!q.ok) return { ok: false, reason: 'quota' };
+    try {
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email,
+        options: { emailRedirectTo: redirectInfo.url },
+      });
+      if (error) throw error;
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, reason: 'auth', message: String(e?.message || e) };
+    }
+  }, [redirectInfo]);
 
   const signOut = useCallback(async () => {
     if (!isSupabaseConfigured) return;
@@ -456,6 +596,8 @@ export function SyncProvider({ children }) {
 
   // Ringkasan kuota harian untuk ditampilkan di Settings.
   const getQuota = useCallback(() => quotaSummary(storage()), []);
+
+  const clearLinkError = useCallback(() => setLinkError(null), []);
 
   // "Belum aman" = belum ada sesi sama sekali ATAU sesi masih anonim.
   // Dipakai UI untuk menampilkan form login (magic link). Kalau user null
@@ -471,6 +613,14 @@ export function SyncProvider({ children }) {
     registerWithPassword, signInWithPassword, resetPassword,
     signInWithGoogle, signInWithEmailLink,
     signOut, getQuota,
+    // Alur lupa sandi: sesi hasil tautan reset WAJIB ganti sandi dulu.
+    recovery, updatePassword, cancelRecovery,
+    // Ganti email (salah ketik saat daftar) + kirim ulang verifikasi.
+    changeEmail, resendVerification,
+    // Alamat balik tautan email + peringatan kalau masih localhost.
+    redirect: redirectInfo,
+    // Tautan auth gagal (kadaluarsa/dipakai) → UI menampilkan pesan jelas.
+    linkError, clearLinkError,
   };
 
   return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;

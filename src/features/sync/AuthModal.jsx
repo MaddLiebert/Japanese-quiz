@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSync } from './SyncContext';
+import { emailQuota, markEmailSent, retrySeconds } from './emailCooldown';
 
 // ── Ikon mata (lihat / sembunyikan sandi) ────────────────────────────────────
 function EyeIcon({ open }) {
@@ -90,20 +91,35 @@ export function AuthModal({ open, onClose, initialTab = 'signin' }) {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState(null);
-  const [cooldown, setCooldown] = useState(0); // detik sisa sebelum boleh kirim email lagi
+  // Sisa jeda (detik) + kuota email per jam. Sumbernya emailCooldown.js supaya
+  // angka yang sama dipakai Settings dan modal — dan user melihat sisanya
+  // SEBELUM menekan kirim, bukan setelah kena 429.
+  const [cooldown, setCooldown] = useState(0);
+  const [mail, setMail] = useState(() => emailQuota(
+    typeof localStorage !== 'undefined' ? localStorage : null,
+  ));
 
-  // Hitung mundur cooldown (cegah spam email → hindari limit Supabase).
+  // Hitung mundur: turunkan angka lokal tiap detik, dan baca ulang kuota
+  // (hitungan jam bisa berubah karena tab lain mengirim email).
   useEffect(() => {
-    if (cooldown <= 0) return;
-    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
-    return () => clearTimeout(t);
-  }, [cooldown]);
+    if (!open) return;
+    const tick = () => {
+      const st = typeof localStorage !== 'undefined' ? localStorage : null;
+      const q = emailQuota(st);
+      setMail(q);
+      setCooldown(Math.ceil(q.retryInMs / 1000));
+    };
+    tick();
+    const iv = setInterval(tick, 1000);
+    return () => clearInterval(iv);
+  }, [open]);
 
   // Reset isi tiap kali modal dibuka.
   useEffect(() => {
     if (open) {
       setTab(initialTab);
       setEmail(''); setPassword(''); setNote(null); setBusy(false);
+      setCooldown(retrySeconds(typeof localStorage !== 'undefined' ? localStorage : null));
     }
   }, [open, initialTab]);
 
@@ -150,10 +166,14 @@ export function AuthModal({ open, onClose, initialTab = 'signin' }) {
     setBusy(true); setNote(null);
     const r = await signInWithEmailLink(email);
     if (r.ok) {
-      setCooldown(60);
+      const st = typeof localStorage !== 'undefined' ? localStorage : null;
+      markEmailSent(st);
+      const q = emailQuota(st);
+      setMail(q);
+      setCooldown(Math.ceil(q.retryInMs / 1000));
       setNote({ ok: true, msg: id
-        ? `Tautan masuk terkirim ke ${r.email}. Buka inbox (cek Spam) lalu klik tautannya.`
-        : `Sign-in link sent to ${r.email}. Open your inbox (check Spam) and click the link.` });
+        ? `Tautan masuk terkirim ke ${r.email}. Buka inbox (cek Spam) lalu klik tautannya. Sisa kuota email jam ini: ${q.remaining}/${q.limit}.`
+        : `Sign-in link sent to ${r.email}. Open your inbox (check Spam) and click the link. Email quota left this hour: ${q.remaining}/${q.limit}.` });
     } else {
       setNote({ ok: false, msg: humanError(r.message || r.reason, id) });
     }
@@ -164,9 +184,17 @@ export function AuthModal({ open, onClose, initialTab = 'signin' }) {
     if (!emailOk) { setNote({ ok: false, msg: id ? 'Isi emailmu dulu untuk reset.' : 'Enter your email to reset.' }); return; }
     setBusy(true);
     const r = await resetPassword(email);
-    if (r.ok) setCooldown(60);
+    if (r.ok) {
+      const st = typeof localStorage !== 'undefined' ? localStorage : null;
+      markEmailSent(st);
+      const q = emailQuota(st);
+      setMail(q);
+      setCooldown(Math.ceil(q.retryInMs / 1000));
+    }
     setNote(r.ok
-      ? { ok: true, msg: id ? 'Tautan reset terkirim — cek email.' : 'Reset link sent — check your email.' }
+      ? { ok: true, msg: id
+        ? 'Tautan reset terkirim — cek email (juga folder Spam). Klik tautannya, lalu buat sandi baru.'
+        : 'Reset link sent — check your email (and Spam). Click the link, then set a new password.' }
       : { ok: false, msg: humanError(r.message || r.reason, id) });
     setBusy(false);
   };
@@ -255,11 +283,18 @@ export function AuthModal({ open, onClose, initialTab = 'signin' }) {
           {tab === 'signin' && (
             <div className="text-center mt-3">
               <button
-                type="button" onClick={doReset} disabled={busy}
+                type="button" onClick={doReset} disabled={busy || mail.remaining <= 0 || cooldown > 0}
                 className="text-[10px] uppercase tracking-[0.15em] font-bold text-sumi/50 hover:text-shu underline disabled:opacity-40 cursor-pointer"
               >
                 {id ? 'Lupa sandi?' : 'Forgot password?'}
               </button>
+              {mail.remaining <= 0 && (
+                <p className="text-[10px] font-bold text-shu mt-1.5 leading-relaxed">
+                  {id
+                    ? 'Kuota email jam ini habis — coba lagi sekitar 1 jam, atau masuk pakai sandi.'
+                    : 'Email quota used up this hour — retry in about an hour, or sign in with a password.'}
+                </p>
+              )}
             </div>
           )}
 
@@ -274,17 +309,20 @@ export function AuthModal({ open, onClose, initialTab = 'signin' }) {
           <button
             type="button"
             onClick={sendLink}
-            disabled={busy || !emailOk || cooldown > 0}
+            disabled={busy || !emailOk || cooldown > 0 || mail.remaining <= 0}
             className="w-full py-3 px-5 border-[3px] border-sumi font-bold text-xs uppercase tracking-widest bg-kinari-light text-sumi hover:bg-sumi hover:text-kinari-light transition-all disabled:opacity-40 cursor-pointer"
           >
             {cooldown > 0
               ? `⏳ ${id ? 'Tunggu' : 'Wait'} ${cooldown}s`
-              : <>✉️ {id ? 'Kirim Tautan Masuk (tanpa sandi)' : 'Send Sign-in Link (no password)'}</>}
+              : mail.remaining <= 0
+                ? <>⛔ {id ? 'Kuota Email Habis' : 'Email Quota Used Up'}</>
+                : <>✉️ {id ? 'Kirim Tautan Masuk (tanpa sandi)' : 'Send Sign-in Link (no password)'}</>}
           </button>
+          {/* BUG 3 — sisa kuota SEBELUM klik, bukan setelah kena 429. */}
           <p className="text-[10px] text-sumi/45 font-semibold mt-2 leading-relaxed">
             {id
-              ? 'Kami kirim tautan ke emailmu — klik dan kamu langsung masuk. Tanpa sandi, tanpa daftar.'
-              : 'We email you a link — click it and you’re in. No password, no sign-up.'}
+              ? <>Kami kirim tautan ke emailmu — klik dan kamu langsung masuk. Tanpa sandi, tanpa daftar. <span className="font-black text-sumi/60">Sisa kuota email jam ini: {mail.remaining}/{mail.limit}.</span></>
+              : <>We email you a link — click it and you’re in. No password, no sign-up. <span className="font-black text-sumi/60">Email quota left this hour: {mail.remaining}/{mail.limit}.</span></>}
           </p>
 
           {note && (
