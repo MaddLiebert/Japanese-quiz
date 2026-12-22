@@ -82,7 +82,7 @@ function TopControls() {
   const { era } = useEra();
   const { theme, toggleTheme } = useTheme();
   const { progress } = useUserStats();
-  const { enabled } = useSync();
+  const { enabled, isSignedIn, user } = useSync();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   // Badge permintaan pertemanan masuk (友達 申請) — dihitung dari list_connections.
@@ -147,6 +147,32 @@ function TopControls() {
 
   return (
     <div className="fixed top-4 right-4 z-50 flex flex-col items-end gap-2">
+      {/* Chip akun — selalu kelihatan: "sedang pakai email ini" + klik ganti
+          akun. Saat tamu: chip menuju Pengaturan → Akun (di sana ada opsi
+          buat akun email untuk sinkron multi-device). */}
+      <button
+        type="button"
+        onClick={() => go('/settings')}
+        title={isSignedIn
+          ? (language === 'id' ? `Sedang memakai ${user?.email} — klik untuk ganti akun` : `Signed in as ${user?.email} — click to switch account`)
+          : (language === 'id' ? 'Mode tamu — klik untuk buat akun email & sinkron multi-device' : 'Guest mode — click to create an email account & sync across devices')}
+        className="flex items-center gap-1.5 h-8 px-2.5 border-[3px] border-sumi bg-kinari-light shadow-[3px_3px_0_0_#1a1a1a] hover:bg-sumi/5 transition-colors cursor-pointer max-w-[70vw] sm:max-w-xs"
+      >
+        <Glyph name={isSignedIn ? 'mail' : 'user'} className={`text-sm shrink-0 ${isSignedIn ? 'text-ai' : 'text-sumi/60'}`} />
+        {isSignedIn ? (
+          <span className="text-[10px] font-black tracking-wide text-sumi truncate">{user?.email}</span>
+        ) : (
+          <span className="text-[10px] font-black tracking-wide text-sumi/70 truncate">
+            {language === 'id' ? 'Tamu · buat akun untuk sinkron' : 'Guest · create account to sync'}
+          </span>
+        )}
+        {isSignedIn && (
+          <span className="text-[9px] uppercase tracking-wider font-black text-shu shrink-0">
+            {language === 'id' ? 'ganti akun' : 'switch'}
+          </span>
+        )}
+      </button>
+
       {/* Baris utama: toggle + saldo (selalu tampil) + menu sebaris (layar >=sm) */}
       <div className="flex items-stretch border-[3px] border-sumi bg-kinari-light shadow-[3px_3px_0_0_#1a1a1a] overflow-hidden era-brocade">
         {/* Tombol menu (≡ / ✕) — buka/tutup */}

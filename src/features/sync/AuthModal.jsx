@@ -76,6 +76,19 @@ function humanError(raw, id) {
   return m || (id ? 'Gagal. Coba lagi.' : 'Failed. Try again.');
 }
 
+// Pesan untuk alasan yang bukan error Supabase (dari kode kita sendiri).
+function reasonMessage(reason, id) {
+  if (reason === 'already-signed-in') {
+    return id
+      ? 'Kamu sudah masuk dengan akun email. Untuk pindah ke akun lain, klik "Ganti akun" di Pengaturan → Akun.'
+      : 'You are already signed in with an email account. To switch to another account, click "Switch account" in Settings → Account.';
+  }
+  if (reason === 'quota') {
+    return id ? 'Kuota harian habis. Coba lagi besok.' : 'Daily quota reached. Try again tomorrow.';
+  }
+  return null;
+}
+
 // ── Modal Masuk / Daftar 同期 ────────────────────────────────────────────────
 // Popup dengan dua tab (Masuk / Daftar), sandi + ikon mata, dan opsi
 // "kirim tautan masuk" (magic link) tanpa sandi.
@@ -152,11 +165,13 @@ export function AuthModal({ open, onClose, initialTab = 'signin' }) {
     }
     if (r.ok) {
       setNote({ ok: true, msg: tab === 'register'
-        ? (id ? 'Akun dibuat — progresmu aman.' : 'Account created — your progress is safe.')
+        ? (r.linked
+          ? (id ? 'Email tertaut ke akun ini — progresmu ikut ke akun. Cek inbox untuk konfirmasi email, lalu bisa masuk dari perangkat lain.' : 'Email linked to this account — your progress comes along. Check your inbox to confirm the email, then sign in from other devices.')
+          : (id ? 'Akun dibuat — progresmu aman.' : 'Account created — your progress is safe.'))
         : (id ? 'Masuk berhasil.' : 'Signed in.') });
       setTimeout(() => onClose(), 900);
     } else {
-      setNote({ ok: false, msg: humanError(r.message || r.reason, id) });
+      setNote({ ok: false, msg: reasonMessage(r.reason, id) || humanError(r.message || r.reason, id) });
     }
     setBusy(false);
   };
@@ -171,11 +186,15 @@ export function AuthModal({ open, onClose, initialTab = 'signin' }) {
       const q = emailQuota(st);
       setMail(q);
       setCooldown(Math.ceil(q.retryInMs / 1000));
-      setNote({ ok: true, msg: id
-        ? `Tautan masuk terkirim ke ${r.email}. Buka inbox (cek Spam) lalu klik tautannya. Sisa kuota email jam ini: ${q.remaining}/${q.limit}.`
-        : `Sign-in link sent to ${r.email}. Open your inbox (check Spam) and click the link. Email quota left this hour: ${q.remaining}/${q.limit}.` });
+      setNote({ ok: true, msg: r.linked
+        ? (id
+          ? `Tautan konfirmasi terkirim ke ${r.email} — cek inbox. Setelah diklik, email tertaut ke akun ini dan progresmu ikut. Sisa kuota email jam ini: ${q.remaining}/${q.limit}.`
+          : `Confirmation link sent to ${r.email} — check your inbox. Once clicked, the email is linked to this account and your progress comes along. Email quota left this hour: ${q.remaining}/${q.limit}.`)
+        : (id
+          ? `Tautan masuk terkirim ke ${r.email}. Buka inbox (cek Spam) lalu klik tautannya. Sisa kuota email jam ini: ${q.remaining}/${q.limit}.`
+          : `Sign-in link sent to ${r.email}. Open your inbox (check Spam) and click the link. Email quota left this hour: ${q.remaining}/${q.limit}.`) });
     } else {
-      setNote({ ok: false, msg: humanError(r.message || r.reason, id) });
+      setNote({ ok: false, msg: reasonMessage(r.reason, id) || humanError(r.message || r.reason, id) });
     }
     setBusy(false);
   };

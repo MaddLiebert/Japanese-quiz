@@ -17,8 +17,13 @@ export function SyncSettings() {
   } = useSync();
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [authTab, setAuthTab] = useState('signin');
   const [busy, setBusy] = useState(false);
   const quota = getQuota ? getQuota() : null;
+
+  // Buka popup auth di tab tertentu: tamu → 'register' (buat akun email),
+  // akun email → 'signin' (masuk akun lain).
+  const openAuth = (tab = 'signin') => { setAuthTab(tab); setModalOpen(true); };
 
   // ── Ganti email (BUG 4) ── akun yang sudah punya email tapi salah ketik.
   const [emailOpen, setEmailOpen] = useState(false);
@@ -153,14 +158,21 @@ export function SyncSettings() {
           {enabled && !isSignedIn && (
             <div className="border-t-[3px] border-sumi/10 pt-4">
               <label className="block text-[10px] uppercase tracking-[0.25em] font-bold text-sumi/60 mb-2">
-                {id ? 'Tersinkron sebagai Tamu' : 'Synced as Guest'}
+                {id ? 'Kamu Bermain sebagai Tamu' : 'You Are Playing as a Guest'}
               </label>
               <p className="text-[11px] text-sumi/60 font-semibold mb-3 leading-relaxed">
                 {id
-                  ? 'Progresmu aman di cloud untuk perangkat ini. Tidak perlu email.'
-                  : 'Your progress is safe in the cloud for this device. No email needed.'}
+                  ? 'Progresmu tersimpan di perangkat ini saja — TIDAK bisa pindah ke HP/laptop lain. Mau lanjut di perangkat lain? Buat akun dengan email: progresmu ikut pindah ke sana.'
+                  : 'Your progress is saved on this device only — it does NOT move to another phone/laptop. Want to continue on another device? Create an email account: your progress comes along.'}
               </p>
               <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => openAuth('register')}
+                  className="py-3 px-5 border-[3px] border-sumi font-black text-xs uppercase tracking-widest bg-ai text-kinari-light shadow-[3px_3px_0_0_#1a1a1a] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_0_#1a1a1a] transition-all disabled:opacity-50 cursor-pointer"
+                >
+                  {id ? 'Buat Akun dengan Email' : 'Create Account with Email'}
+                </button>
                 <button
                   type="button"
                   onClick={doSyncNow}
@@ -169,18 +181,20 @@ export function SyncSettings() {
                 >
                   {id ? 'Sync Sekarang' : 'Sync Now'}
                 </button>
+              </div>
+              <div className="mt-3">
                 <button
                   type="button"
-                  onClick={() => setModalOpen(true)}
-                  className="py-3 px-5 border-[3px] border-sumi/40 font-bold text-xs uppercase tracking-widest bg-kinari-light text-sumi/60 hover:text-sumi transition-all cursor-pointer"
+                  onClick={() => openAuth('signin')}
+                  className="text-[10px] uppercase tracking-[0.15em] font-bold text-sumi/50 hover:text-shu underline cursor-pointer"
                 >
-                  {id ? 'Pakai Akun (opsional)' : 'Use an Account (optional)'}
+                  {id ? 'Sudah punya akun email? Masuk' : 'Already have an email account? Sign in'}
                 </button>
               </div>
               <p className="text-[10px] text-sumi/40 font-semibold mt-2 leading-relaxed">
                 {id
-                  ? 'Akun cuma perlu kalau mau buka progres di perangkat lain atau ganti HP.'
-                  : 'An account is only needed to open your progress on another device or switch phones.'}
+                  ? 'Satu email = satu akun yang sama di semua perangkat. Masuk dengan email itu di HP/laptop lain → progres ikut.'
+                  : 'One email = the same account on every device. Sign in with that email on another phone/laptop → progress follows.'}
               </p>
             </div>
           )}
@@ -191,10 +205,35 @@ export function SyncSettings() {
               <label className="block text-[10px] uppercase tracking-[0.25em] font-bold text-sumi/60 mb-2">
                 {id ? 'Akun' : 'Account'}
               </label>
+
+              {/* Kepemilikan akun — klik untuk GANTI AKUN LAIN (keluar dari
+                  akun ini, lalu masuk dengan email lain). Ini jalur yang benar
+                  untuk pindah akun; bukan "ganti email" (yang mengubah email
+                  akun yang sama). */}
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  await signOut();
+                  setBusy(false);
+                  openAuth('signin');
+                }}
+                className="w-full text-left border-[3px] border-sumi/25 bg-kinari-light px-4 py-3 mb-3 hover:border-sumi hover:bg-sumi/5 transition-colors disabled:opacity-50 cursor-pointer"
+              >
+                <span className="block text-[9px] uppercase tracking-[0.2em] font-bold text-sumi/50 mb-0.5">
+                  {id ? 'Kamu sedang menggunakan email ini' : 'You are signed in with this email'}
+                </span>
+                <span className="block text-sm font-black text-sumi break-all">{user?.email}</span>
+                <span className="block text-[10px] uppercase tracking-[0.15em] font-bold text-shu mt-1.5 underline">
+                  {id ? 'Klik untuk ganti akun lain →' : 'Click to switch to another account →'}
+                </span>
+              </button>
+
               <p className="text-[11px] text-sumi/60 font-semibold mb-2 leading-relaxed">
                 {id
-                  ? <>Masuk sebagai <span className="font-black text-sumi">{user?.email}</span>. Progresmu bisa dibuka di perangkat lain.</>
-                  : <>Signed in as <span className="font-black text-sumi">{user?.email}</span>. Your progress opens on other devices.</>}
+                  ? 'Progresmu tersinkron ke email ini — masuk dengan email yang sama di HP/laptop lain, progres ikut.'
+                  : 'Your progress is synced to this email — sign in with the same email on another phone/laptop and it follows.'}
               </p>
 
               {/* BUG 5 — status verifikasi email. Tanpa ini user bingung kenapa
@@ -379,7 +418,7 @@ export function SyncSettings() {
       )}
 
       {/* Popup Masuk / Daftar (opsional) */}
-      <AuthModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <AuthModal open={modalOpen} onClose={() => setModalOpen(false)} initialTab={authTab} />
     </div>
   );
 }

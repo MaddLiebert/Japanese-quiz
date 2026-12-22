@@ -54,12 +54,12 @@ const COPY = {
   guest: {
     id: {
       title: 'Tanpa Akun',
-      desc: 'Langsung main — progres tersimpan di perangkat ini. Bisa bikin akun kapan saja.',
+      desc: 'Langsung main — progres tersimpan di perangkat ini saja (tidak bisa pindah device). Bisa buat akun email kapan saja untuk sinkron multi-device.',
       cta: 'Mulai',
     },
     en: {
       title: 'No Account',
-      desc: 'Play right away — progress stays on this device. Create an account anytime.',
+      desc: 'Play right away — progress stays on this device only (does not move to another device). Create an email account anytime to sync across devices.',
       cta: 'Start',
     },
   },

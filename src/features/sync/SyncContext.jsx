@@ -23,7 +23,7 @@ import { createContext, useContext, useEffect, useRef, useState, useCallback, us
 import { supabase, isSupabaseConfigured } from './supabaseClient';
 import { onStorageChange } from './storageBus';
 import {
-  readBundle, writeBundle, touchMeta, ENABLED_KEY,
+  readBundle, writeBundle, touchMeta, ENABLED_KEY, SYNCED_KEYS, META_KEY,
 } from './syncStore';
 import { mergeBundles } from './merge';
 import { createSingleFlight } from './singleFlight';
@@ -35,6 +35,7 @@ import {
   validateNewPassword,
 } from './recovery';
 import { resolveAuthRedirect } from './redirect';
+import { accountKind, canLinkEmail, isEmailAccount, isDifferentAccount } from './accountMode';
 
 const SyncContext = createContext(null);
 
@@ -86,9 +87,33 @@ export function SyncProvider({ children }) {
   const failRef = useRef(0);         // gagal beruntun → dasar backoff
   const lastFailAtRef = useRef(0);
   const schedulePushRef = useRef(null); // diisi di bawah (hindari siklus dependensi)
+  // true = signInWithPassword sedang berjalan → listener onAuthStateChange jangan
+  // pull+merge sendiri (pemanggil yang atur, supaya ganti akun bisa bersihkan
+  // progres lokal akun lama DULU sebelum merge).
+  const suppressAuthEventRef = useRef(false);
 
   useEffect(() => { enabledRef.current = enabled; }, [enabled]);
   useEffect(() => { userRef.current = user; }, [user]);
+
+  // Hapus semua progres LOKAL (bundle + meta). Dipakai saat GANTI AKUN: data
+  // akun lama tidak boleh ikut ter-merge ke akun baru. Semua sinkron → aman
+  // dipanggil di tengah alur async.
+  // `username` SENGAJA dipertahankan: itu nama panggilan perangkat (bukan
+  // progres). Kalau ikut dihapus, FirstRunGate ("pilih cara masuk") muncul
+  // lagi di tengah alur ganti akun.
+  const clearLocalProgress = useCallback(() => {
+    const s = storage();
+    if (!s) return;
+    for (const k of SYNCED_KEYS) {
+      if (k === 'username') continue;
+      try { s.removeItem(k); } catch { /* noop */ }
+    }
+    // removeItem memicu storageBus → schedulePush (dirty + timer + touchMeta).
+    // Bersihkan SETELAH loop supaya tidak ada push data kosong ke cloud.
+    clearTimeout(pushTimerRef.current);
+    dirtyRef.current = false;
+    try { s.removeItem(META_KEY); } catch { /* noop */ }
+  }, []);
 
   // Reload aman: hanya kalau guard mengizinkan (cegah reload-loop = badai request).
   const safeReload = useCallback(() => {
@@ -288,6 +313,9 @@ export function SyncProvider({ children }) {
       const u = session?.user;
       const isAnonUser = u && (u.is_anonymous === true || (u.is_anonymous == null && !u.email));
       if (u && !isAnonUser && (evt === 'SIGNED_IN' || evt === 'USER_UPDATED')) {
+        // signInWithPassword sedang mengurus sendiri (bersihkan progres akun
+        // lama dulu bila ganti akun) → jangan pull dobel di sini.
+        if (suppressAuthEventRef.current) return;
         // Masih dalam alur reset → jangan aktifkan sync dulu; tunggu sandi baru.
         if (isRecoveryPending(storage(), u.id)) {
           setRecovery(true);
@@ -367,11 +395,19 @@ export function SyncProvider({ children }) {
     return { ok: true, changed };
   }, [pullAndMerge, safeReload]);
 
-  // Masuk ke akun yang sudah ada (email + password). Sesi anonim saat ini
-  // digantikan; setelah masuk, tarik progres akun itu (merge) lalu reload bila
-  // data remote menang. Dipakai untuk buka akun di perangkat/alamat (domain) lain.
+  // Masuk ke akun yang sudah ada (email + password).
+  //
+  // Dua kasus:
+  //   • TAMU → login ke akun email: progres tamu di-merge ke akun itu (tidak
+  //     hilang). Ini jalur "naik kelas" / buka akun di perangkat lain.
+  //   • GANTI AKUN (sesi sekarang milik email lain): progres lokal akun lama
+  //     DIBUANG dulu — kalau tidak, data akun lama ikut ter-merge ke akun baru.
+  //     Setelah itu pull murni dari cloud akun baru.
   const signInWithPassword = useCallback(async (email, password) => {
     if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
+    const prev = userRef.current;
+    const switching = isEmailAccount(prev);
+    suppressAuthEventRef.current = true;
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email: String(email).trim(), password,
@@ -383,25 +419,38 @@ export function SyncProvider({ children }) {
       setEnabled(true);
       userRef.current = data?.user || null;
       setUser(data?.user || null);
+      if (switching && isDifferentAccount(prev, data?.user)) {
+        clearLocalProgress();
+      }
       const changed = await pullAndMerge();
       if (changed) safeReload();
       return { ok: true, changed };
     } catch (e) {
       return { ok: false, reason: 'auth', message: String(e?.message || e) };
+    } finally {
+      suppressAuthEventRef.current = false;
     }
-  }, [pullAndMerge, safeReload]);
+  }, [pullAndMerge, safeReload, clearLocalProgress]);
 
   // Daftar / amankan progres: kalau ada sesi (anonim) → TAUTKAN email+password ke
   // akun itu (progres TETAP, jadi akun tetap sama); kalau tidak ada sesi → akun baru.
+  //
+  // ATURAN TAMU→EMAIL: updateUser({ email }) HANYA untuk TAMU. Kalau sesi ini
+  // sudah akun email (punya email), updateUser({ email }) = GANTI email dan
+  // Supabase mengirim "Confirm your new email address" — bukan tautan masuk.
+  // Jadi akun email yang mau pindah akun harus lewat signInWithPassword.
   const registerWithPassword = useCallback(async (email, password) => {
     if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
     try {
-      if (userRef.current) {
+      if (userRef.current && canLinkEmail(userRef.current)) {
         const { error } = await supabase.auth.updateUser({
           email: String(email).trim(), password,
         });
         if (error) throw error;
         return { ok: true, linked: true };
+      }
+      if (isEmailAccount(userRef.current)) {
+        return { ok: false, reason: 'already-signed-in' };
       }
       const { error } = await supabase.auth.signUp({
         email: String(email).trim(), password,
@@ -472,8 +521,10 @@ export function SyncProvider({ children }) {
   // ── LOGIN LEWAT TAUTAN EMAIL (magic link) — GANTI Google OAuth ─────────────
   // Supabase kirim TAUTAN MASUK ke inbox Gmail user; user klik → langsung masuk.
   // TIDAK perlu sandi Gmail, TIDAK perlu Google Cloud Console / OAuth client.
-  // Kalau sudah ada sesi (anonim) → tautkan email ke akun itu (updateUser) supaya
-  // progres TIDAK hilang. Kalau belum ada → signInWithOtp (buat akun baru).
+  // Kalau sudah ada sesi TAMU → tautkan email ke akun itu (updateUser) supaya
+  // progres TIDAK hilang. Kalau sudah akun email → TIDAK boleh updateUser({ email })
+  // (itu = ganti email, bukan tautan masuk) → minta user pakai "Ganti akun".
+  // Kalau belum ada sesi → signInWithOtp (buat akun baru).
   const signInWithEmailLink = useCallback(async (email) => {
     if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
     const clean = String(email).trim();
@@ -484,11 +535,17 @@ export function SyncProvider({ children }) {
     const q = consume(storage(), 'auth');
     if (!q.ok) return { ok: false, reason: 'quota' };
     try {
-      if (userRef.current) {
-        // Tautkan email ke akun anonim saat ini → progres tetap, akun jadi aman.
-        const { error } = await supabase.auth.updateUser({ email: clean });
+      if (userRef.current && canLinkEmail(userRef.current)) {
+        // Tautkan email ke akun TAMU saat ini → progres tetap, akun jadi aman.
+        const { error } = await supabase.auth.updateUser(
+          { email: clean },
+          { emailRedirectTo: redirectTo },
+        );
         if (error) throw error;
         return { ok: true, linked: true, email: clean };
+      }
+      if (isEmailAccount(userRef.current)) {
+        return { ok: false, reason: 'already-signed-in' };
       }
       const { error } = await supabase.auth.signInWithOtp({
         email: clean,
@@ -584,15 +641,20 @@ export function SyncProvider({ children }) {
     }
   }, [redirectInfo]);
 
+  // Keluar / ganti akun. Progres LOKAL ikut dibuang: setelah keluar, device
+  // kembali jadi TAMU baru (sesi anonim baru di bootstrap). Tanpa pembersihan,
+  // data akun email lama akan ter-push ke akun tamu baru → nyampur.
+  // (Progres akun email aman di cloud — masuk lagi dengan email itu → pull.)
   const signOut = useCallback(async () => {
     if (!isSupabaseConfigured) return;
     try { await supabase.auth.signOut(); } catch { /* noop */ }
     localStorage.removeItem(SIGNED_IN_FLAG);
+    clearLocalProgress();
     userRef.current = null;
     setUser(null);
     // Tetap `enabled` (device ini masih ingin sync); sesi anonim baru dibuat
     // otomatis pada bootstrap berikutnya.
-  }, []);
+  }, [clearLocalProgress]);
 
   // Ringkasan kuota harian untuk ditampilkan di Settings.
   const getQuota = useCallback(() => quotaSummary(storage()), []);
@@ -602,12 +664,14 @@ export function SyncProvider({ children }) {
   // "Belum aman" = belum ada sesi sama sekali ATAU sesi masih anonim.
   // Dipakai UI untuk menampilkan form login (magic link). Kalau user null
   // (sync belum aktif), tetap tampilkan form supaya user bisa langsung masuk.
-  const isAnon = !user || Boolean(user.is_anonymous === true || (user.is_anonymous == null && !user.email));
-  const isSignedIn = Boolean(user && !isAnon);
+  const kind = accountKind(user);
+  const isAnon = kind !== 'email';
+  const isSignedIn = kind === 'email';
+  const isGuest = kind === 'guest';
 
   const value = {
     ready, enabled, status, lastSyncedAt,
-    user, isAnon, isSignedIn,
+    user, isAnon, isSignedIn, isGuest,
     configured: isSupabaseConfigured,
     enableSync, disableSync, syncNow,
     registerWithPassword, signInWithPassword, resetPassword,
