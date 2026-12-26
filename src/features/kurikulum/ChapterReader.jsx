@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useParams, useNavigate } from "react-router-dom";
 import { EraPaper } from "../../components/EraPaper";
@@ -9,6 +9,7 @@ import { targetPatterns, chapterPatterns } from "./targetPatterns";
 import grammarData from "../../data/grammar.json";
 import chapterMeanings from "../../data/curriculumMeanings.json";
 import { goBackOr } from "../profile/backNav";
+import { nextChapterOf } from "./chapterNav";
 
 // map grammar.json sekali saja, dipakai semua tab untuk mencari pola target
 const GRAMMAR_BY_ID = new Map(grammarData.map((g) => [g.id, g]));
@@ -39,6 +40,13 @@ export default function ChapterReader() {
   const chapter = curriculum.chapters.find((c) => c.chapter === chapterNo);
 
   const [tab, setTab] = useState("bunpou");
+
+  // Pindah bab lewat tombol "lanjut" = tetap halaman yang sama tapi isi bab
+  // berganti. Karena tidak ada remount, posisi scroll harus dikembalikan ke
+  // atas — kalau tidak, pemain mendarat di tengah bab baru (kebingungan).
+  useEffect(() => {
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "auto" });
+  }, [chapterNo]);
 
   if (!chapter) {
     return (
@@ -156,6 +164,64 @@ export default function ChapterReader() {
           </button>
         )}
       </div>
+
+      {/* ── Lanjut bab ───────────────────────────────────────────────────── */}
+      {/* Tombol ini SENGAJA di bawah (setelah semua tab), karena dipakai setelah
+          selesai membaca satu bab. Bab terakhir tidak dapat tombol — tidak ada
+          yang bisa dilanjutkan; ganti jadi ajakan kembali ke daftar bab. */}
+      <ChapterNextNav chapter={chapter} language={language} navigate={navigate} />
+    </div>
+  );
+}
+
+function ChapterNextNav({ chapter, language, navigate }) {
+  const isId = language === "id";
+  const next = nextChapterOf(curriculum.chapters, chapter.chapter);
+
+  if (!next) {
+    return (
+      <div className="relative z-10 mt-6 flex flex-wrap items-center gap-3">
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-sumi/45">
+          {isId
+            ? `Bab ${chapter.chapter} — bab terakhir kurikulum`
+            : `Chapter ${chapter.chapter} — last chapter of the curriculum`}
+        </p>
+        <button
+          onClick={() => navigate("/learn")}
+          className="border-[3px] border-sumi bg-kinari text-sumi font-bold uppercase tracking-widest text-[10px] px-5 py-2.5 shadow-[4px_4px_0_0_rgba(var(--sumi-val),1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_rgba(var(--sumi-val),1)] transition-all"
+        >
+          ← {isId ? "Daftar Bab" : "All Chapters"}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative z-10 mt-6">
+      <button
+        onClick={() => navigate(`/kurikulum/${next.chapter}`)}
+        className="group w-full border-[3px] border-sumi bg-sumi text-kinari-light text-left px-5 py-4 shadow-[5px_5px_0_0_rgba(var(--shu-val),0.45)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_0_rgba(var(--shu-val),0.45)] transition-all flex items-center justify-between gap-4"
+      >
+        <div className="min-w-0">
+          <div className="text-[8px] font-black uppercase tracking-[0.3em] opacity-60 leading-none mb-1.5">
+            {isId ? "Lanjut ke bab selanjutnya" : "Next chapter"}
+          </div>
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-kinari-light/70">
+              {isId ? "Bab" : "Chapter"} {next.chapter}
+            </span>
+            <span className="font-serif font-black text-lg sm:text-xl leading-tight break-words">
+              {next.title}
+            </span>
+          </div>
+          <div className="text-[11px] text-kinari-light/60 font-medium mt-0.5">
+            {isId ? next.title_id : next.title_en}
+          </div>
+        </div>
+        <span className="shrink-0 text-2xl font-black group-hover:translate-x-1 transition-transform" aria-hidden="true">
+          →
+        </span>
+      </button>
     </div>
   );
 }
@@ -164,12 +230,75 @@ export default function ChapterReader() {
 // Ditampilkan sebagai penjelasan, bukan cuma kalimat buku: tiap pola dapat
 // "rumus" + kenapa begitu + contoh pemakaian. Pola yang sama dipakai beberapa
 // 文型 (mis. は di bab 1 nomor 1–3) → penjelasannya cukup muncul SEKALI.
+//
+// Dikelompokkan per POLARITAS (肯定 positif / 否定 negatif) karena buku MNN
+// menulis 文型 sebagai daftar biasa — bentuk negatif tercampur dengan positif
+// dan tidak kelihatan mana yang negatif. Bab yang bukunya memang tidak punya
+// bentuk negatif (3, 7, 11, 16, 24) tidak mendapat blok 否定 sama sekali.
 function BunpouTab({ chapter, language }) {
   const isId = language === "id";
 
-  // kelompokkan 文型 per penjelasan supaya tidak mengulang blok yang sama
+  const positif = chapter.bunpou.filter((b) => b.polarity !== "negatif");
+  const negatif = chapter.bunpou.filter((b) => b.polarity === "negatif");
+  const adaTurunan = negatif.some((b) => b.source === "reibun");
+
+  return (
+    <div className="flex flex-col gap-4">
+      <SectionLabel>
+        {negatif.length && positif.length
+          ? isId
+            ? `${positif.length} pola positif · ${negatif.length} pola negatif`
+            : `${positif.length} positive · ${negatif.length} negative`
+          : negatif.length
+            ? isId
+              ? `${negatif.length} pola kalimat negatif bab ini`
+              : `${negatif.length} negative sentence patterns`
+            : isId
+              ? `${positif.length} pola kalimat bab ini`
+              : `${positif.length} sentence patterns`}
+      </SectionLabel>
+
+      {positif.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <PolarityHeader tone="positif" count={positif.length} isId={isId} />
+          {groupByNote(positif).map((g) => (
+            <BunpouGroup key={g.key} g={g} tone="positif" isId={isId} />
+          ))}
+        </section>
+      )}
+
+      {negatif.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <PolarityHeader tone="negatif" count={negatif.length} isId={isId} />
+          {groupByNote(negatif).map((g) => (
+            <BunpouGroup key={g.key} g={g} tone="negatif" isId={isId} />
+          ))}
+        </section>
+      )}
+
+      {adaTurunan && (
+        <p className="text-[10px] text-sumi/40">
+          {isId
+            ? "Pola bertanda 例文 diambil dari contoh kalimat bab ini — bukan 文型 buku."
+            : "Patterns tagged 例文 come from this chapter's example sentences — not the textbook 文型."}
+        </p>
+      )}
+
+      {chapter.grammarIds?.length > 0 && (
+        <p className="text-[10px] text-sumi/40">
+          {isId
+            ? `${chapter.grammarIds.length} pola punya soal latihan — tekan "Latihan Bab Ini" di bawah.`
+            : `${chapter.grammarIds.length} patterns have practice questions.`}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// Kelompokkan 文型 per penjelasan supaya blok yang sama tidak diulang.
+function groupByNote(items) {
   const groups = [];
-  for (const b of chapter.bunpou) {
+  for (const b of items) {
     const note = getBunpouNote(b.note);
     const key = note?.id || `raw-${b.no}`;
     let g = groups.find((x) => x.key === key);
@@ -179,94 +308,127 @@ function BunpouTab({ chapter, language }) {
     }
     g.items.push(b);
   }
+  return groups;
+}
+
+// Kepala kelompok 肯定 / 否定. Warna: 肯定 = ai (navy), 否定 = shu (merah).
+function PolarityHeader({ tone, count, isId }) {
+  const neg = tone === "negatif";
+  return (
+    <div
+      className={`flex items-center gap-3 border-[3px] border-sumi px-4 py-2.5 shadow-[4px_4px_0_0_rgba(var(--sumi-val),0.9)] ${
+        neg ? "bg-shu text-kinari-light" : "bg-ai text-kinari-light"
+      }`}
+    >
+      <div className="min-w-0">
+        <div className="font-serif font-black text-base leading-none">
+          {neg ? "否定" : "肯定"}
+          <span className="text-[9px] font-black uppercase tracking-[0.3em] align-middle ml-2 opacity-80">
+            {neg ? (isId ? "Negatif" : "Negative") : isId ? "Positif" : "Positive"}
+          </span>
+        </div>
+        <div className="text-[8px] font-bold uppercase tracking-[0.2em] mt-1 opacity-70">
+          {neg
+            ? isId
+              ? "Bentuk penyangkalan"
+              : "Negative form"
+            : isId
+              ? "Bentuk pernyataan"
+              : "Affirmative form"}
+        </div>
+      </div>
+      <span className="ml-auto shrink-0 text-[9px] font-black uppercase tracking-[0.2em] opacity-80">
+        {count} {isId ? "pola" : "patterns"}
+      </span>
+    </div>
+  );
+}
+
+function BunpouGroup({ g, tone, isId }) {
+  const neg = tone === "negatif";
+  const semuaReibun = g.items.every((b) => b.source === "reibun");
 
   return (
-    <div className="flex flex-col gap-4">
-      <SectionLabel>
-        {isId
-          ? `${chapter.bunpou.length} pola kalimat bab ini`
-          : `${chapter.bunpou.length} sentence patterns`}
-      </SectionLabel>
-
-      {groups.map((g) => (
-        <div
-          key={g.key}
-          className="bg-kinari border-[3px] border-sumi shadow-[4px_4px_0_0_rgba(var(--sumi-val),0.9)] overflow-hidden"
-        >
-          {/* Kalimat asli dari buku — ini yang dipakai di JLPT */}
-          <div className="p-4 sm:p-5 border-b-[2px] border-sumi/10 bg-kinari-light">
-            <div className="text-[8px] font-black uppercase tracking-[0.3em] text-sumi/35 mb-2">
-              {isId ? "Pola dari buku" : "Textbook pattern"}
+    <div className="bg-kinari border-[3px] border-sumi shadow-[4px_4px_0_0_rgba(var(--sumi-val),0.9)] overflow-hidden">
+      {/* Kalimat asli dari buku — ini yang dipakai di JLPT */}
+      <div className="p-4 sm:p-5 border-b-[2px] border-sumi/10 bg-kinari-light">
+        <div className="text-[8px] font-black uppercase tracking-[0.3em] text-sumi/35 mb-2">
+          {semuaReibun
+            ? isId
+              ? "Pola dari 例文 bab ini"
+              : "Pattern from this chapter's examples"
+            : isId
+              ? "Pola dari buku"
+              : "Textbook pattern"}
+        </div>
+        <div className="flex flex-col gap-2">
+          {g.items.map((b) => (
+            <div key={`${b.no}-${b.text}`} className="flex gap-3">
+              <span
+                className={`shrink-0 w-5 h-5 border-[2px] font-black text-[10px] flex items-center justify-center mt-0.5 ${
+                  neg ? "border-shu bg-shu text-kinari-light" : "border-shu text-shu"
+                }`}
+              >
+                {b.no}
+              </span>
+              {b.source === "reibun" && (
+                <span className="shrink-0 self-start mt-0.5 text-[8px] font-black uppercase tracking-[0.1em] text-ai/60 border-[1.5px] border-ai/30 px-1.5 py-0.5 whitespace-nowrap">
+                  例文 {b.ref}
+                </span>
+              )}
+              <p className="font-serif text-[14px] sm:text-base text-sumi leading-loose break-words">
+                <MultiHighlight text={b.text} patterns={targetPatterns(b.note, { grammarById: GRAMMAR_BY_ID })} />
+              </p>
             </div>
-            <div className="flex flex-col gap-2">
-              {g.items.map((b) => (
-                <div key={b.no} className="flex gap-3">
-                  <span className="shrink-0 w-5 h-5 border-[2px] border-shu text-shu font-black text-[10px] flex items-center justify-center mt-0.5">
-                    {b.no}
-                  </span>
-                  <p className="font-serif text-[14px] sm:text-base text-sumi leading-loose break-words">
-                    <MultiHighlight text={b.text} patterns={targetPatterns(b.note, { grammarById: GRAMMAR_BY_ID })} />
+          ))}
+        </div>
+      </div>
+
+      {/* Penjelasan */}
+      {g.note ? (
+        <div className="p-4 sm:p-5">
+          {g.note.pola && (
+            <div className="mb-3 inline-flex items-center gap-2 border-[2px] border-ai/30 bg-ai/[0.06] px-3 py-1.5">
+              <span className="text-[8px] font-black uppercase tracking-[0.25em] text-ai/70">
+                {isId ? "Rumus" : "Formula"}
+              </span>
+              <span className="font-serif text-[13px] sm:text-sm font-bold text-ai">
+                {isId ? g.note.pola : g.note.pola_en || g.note.pola}
+              </span>
+            </div>
+          )}
+
+          <p className="text-[13px] sm:text-[14px] text-sumi/85 leading-relaxed">
+            {isId ? g.note.desc : g.note.desc_en}
+          </p>
+
+          {g.note.ex?.length > 0 && (
+            <div className="mt-4 space-y-2.5">
+              <div className="text-[8px] font-black uppercase tracking-[0.3em] text-sumi/35">
+                {isId ? "Contoh" : "Examples"}
+              </div>
+              {g.note.ex.map((e, i) => (
+                <div key={i} className="border-l-[3px] border-ai/40 pl-3">
+                  <p className="font-serif text-[13px] sm:text-sm text-sumi leading-snug break-words">
+                    {e.w}
+                  </p>
+                  {e.k && (
+                    <p className="text-[10px] text-sumi/45 italic break-words">{e.k}</p>
+                  )}
+                  <p className="text-[11px] sm:text-[12px] text-sumi/70 mt-0.5">
+                    {isId ? e.m : e.m_en}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Penjelasan */}
-          {g.note ? (
-            <div className="p-4 sm:p-5">
-              {g.note.pola && (
-                <div className="mb-3 inline-flex items-center gap-2 border-[2px] border-ai/30 bg-ai/[0.06] px-3 py-1.5">
-                  <span className="text-[8px] font-black uppercase tracking-[0.25em] text-ai/70">
-                    {isId ? "Rumus" : "Formula"}
-                  </span>
-                  <span className="font-serif text-[13px] sm:text-sm font-bold text-ai">
-                    {isId ? g.note.pola : g.note.pola_en || g.note.pola}
-                  </span>
-                </div>
-              )}
-
-              <p className="text-[13px] sm:text-[14px] text-sumi/85 leading-relaxed">
-                {isId ? g.note.desc : g.note.desc_en}
-              </p>
-
-              {g.note.ex?.length > 0 && (
-                <div className="mt-4 space-y-2.5">
-                  <div className="text-[8px] font-black uppercase tracking-[0.3em] text-sumi/35">
-                    {isId ? "Contoh" : "Examples"}
-                  </div>
-                  {g.note.ex.map((e, i) => (
-                    <div key={i} className="border-l-[3px] border-ai/40 pl-3">
-                      <p className="font-serif text-[13px] sm:text-sm text-sumi leading-snug break-words">
-                        {e.w}
-                      </p>
-                      {e.k && (
-                        <p className="text-[10px] text-sumi/45 italic break-words">{e.k}</p>
-                      )}
-                      <p className="text-[11px] sm:text-[12px] text-sumi/70 mt-0.5">
-                        {isId ? e.m : e.m_en}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="p-4 text-[11px] text-sumi/45">
-              {isId
-                ? "Penjelasan pola ini belum ditulis."
-                : "Explanation for this pattern is not written yet."}
-            </div>
           )}
         </div>
-      ))}
-
-      {chapter.grammarIds?.length > 0 && (
-        <p className="text-[10px] text-sumi/40">
+      ) : (
+        <div className="p-4 text-[11px] text-sumi/45">
           {isId
-            ? `${chapter.grammarIds.length} pola punya soal latihan — tekan "Latihan Bab Ini" di bawah.`
-            : `${chapter.grammarIds.length} patterns have practice questions.`}
-        </p>
+            ? "Penjelasan pola ini belum ditulis."
+            : "Explanation for this pattern is not written yet."}
+        </div>
       )}
     </div>
   );

@@ -170,7 +170,7 @@ export function Learn() {
                           </p>
                         </div>
                         <div className="relative z-10 text-[10px] font-bold tracking-widest uppercase text-sumi/40 group-hover:text-ai transition-colors whitespace-nowrap text-left sm:text-right mt-4 sm:mt-0">
-                          {chapter.bunpou.length} {language === 'id' ? 'Pola' : 'Patterns'} • {chapter.kotoba.length} {language === 'id' ? 'Kata' : 'Words'}
+                          {chapter.bunpou.filter(b => b.source !== 'reibun').length} {language === 'id' ? 'Pola' : 'Patterns'} • {chapter.kotoba.length} {language === 'id' ? 'Kata' : 'Words'}
                         </div>
                       </motion.div>
                     ))}

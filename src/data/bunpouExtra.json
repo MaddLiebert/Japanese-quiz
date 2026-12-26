@@ -1,5 +1,5 @@
 {
- "_readme": "Penjelasan pola untuk bab yang belum punya padanan di grammar.json (bab 3, 20, 22, 25). Format sama dengan grammarNotes.json: {pola, desc (Indonesia), desc_en, ex:[{w,k,m}]}. Ditampilkan di halaman baca /kurikulum/:chapter.",
+ "_readme": "Penjelasan pola untuk bab yang belum punya padanan di grammar.json (bab 3, 20, 22, 25) + bentuk NEGATIF yang dipakai di bab 1-25. Format sama dengan grammarNotes.json: {pola, desc (Indonesia), desc_en, ex:[{w,k,m,m_en}]}. Ditampilkan di halaman baca /kurikulum/:chapter.",
  "g_koko_soko_asoko": {
   "pola": "ここ / そこ / あそこ / どこ + は + kata benda + です",
   "desc": "ここ・そこ・あそこ・どこ menunjuk TEMPAT. ここ = di sini (dekat pembicara), そこ = di situ (dekat lawan bicara), あそこ = di sana (jauh dari keduanya), どこ = di mana. Bentuk sopannya: こちら・そちら・あちら・どちら. Pola kalimatnya sama seperti これ・それ・あれ, cuma benda yang ditunjuk bukan barang tapi lokasi. Perhatikan: エレベーターは あそこです — subjeknya bukan 'tempat', jadi tidak pakai ここ.",
@@ -129,5 +129,245 @@
    }
   ],
   "pola_en": "verb (te-form) + も、〜 / adjective く + ても"
+ },
+ "g_ja_arimasen": {
+  "pola": "kata benda／kata sifat-na + じゃ（では）ありません",
+  "desc": "じゃ ありません adalah bentuk NEGATIF sopan dari です untuk kata benda dan kata sifat-na. 学生です → 学生じゃ ありません. Bentuk では ありません lebih formal (dipakai di tulisan atau pidato). Untuk menjawab pertanyaan: いいえ、…じゃ ありません = 'bukan …'.",
+  "desc_en": "じゃ ありません is the polite NEGATIVE of です for nouns and na-adjectives. 学生です → 学生じゃ ありません. The form では ありません is more formal (used in writing or speeches). To answer a question: いいえ、…じゃ ありません = 'no, it is not …'.",
+  "pola_en": "noun／na-adjective + じゃ（では）ありません",
+  "ex": [
+   {
+    "w": "わたしは 学生じゃ ありません。",
+    "k": "watashi wa gakusei ja arimasen",
+    "m": "Saya bukan siswa.",
+    "m_en": "I am not a student."
+   },
+   {
+    "w": "この 部屋は きれいじゃ ありません。",
+    "k": "kono heya wa kirei ja arimasen",
+    "m": "Kamar ini tidak bersih.",
+    "m_en": "This room is not clean."
+   }
+  ]
+ },
+ "g_adj_neg": {
+  "pola": "kata sifat-i (buang い) + くないです",
+  "desc": "くないです adalah bentuk NEGATIF kata sifat-i: 'tidak …'. たかい → たかくないです. Bentuk kasualnya たかくない. Untuk lampau negatif: たかくなかったです (lihat くなかった).",
+  "desc_en": "くないです is the NEGATIVE of an i-adjective: 'not …'. たかい → たかくないです. The casual form is たかくない. For the past negative: たかくなかったです (see くなかった).",
+  "pola_en": "i-adjective (drop い) + くないです",
+  "ex": [
+   {
+    "w": "この 本は おもしろくないです。",
+    "k": "kono hon wa omoshiroku nai desu",
+    "m": "Buku ini tidak menarik.",
+    "m_en": "This book is not interesting."
+   },
+   {
+    "w": "きょうは あまり 寒くないです。",
+    "k": "kyou wa amari samuku nai desu",
+    "m": "Hari ini tidak terlalu dingin.",
+    "m_en": "It is not very cold today."
+   }
+  ]
+ },
+ "g_arimasen": {
+  "pola": "tempat + に + benda + が ありません／いません",
+  "desc": "ありません dan いません adalah bentuk NEGATIF dari あります dan います: 'tidak ada'. あります → ありません (benda mati), います → いません (makhluk hidup). Sering dipakai bersama だれも／何も untuk 'tidak ada siapa-siapa / tidak ada apa-apa'.",
+  "desc_en": "ありません and いません are the NEGATIVE of あります and います: 'there is not'. あります → ありません (inanimate things), います → いません (living things). Often used with だれも／何も for 'nobody / nothing is there'.",
+  "pola_en": "place + に + thing + が ありません／いません",
+  "ex": [
+   {
+    "w": "部屋に だれも いません。",
+    "k": "heya ni dare mo imasen",
+    "m": "Di kamar tidak ada siapa-siapa.",
+    "m_en": "There is nobody in the room."
+   },
+   {
+    "w": "ここに コンビニが ありません。",
+    "k": "koko ni konbini ga arimasen",
+    "m": "Di sini tidak ada minimarket.",
+    "m_en": "There is no convenience store here."
+   }
+  ]
+ },
+ "g_takunai": {
+  "pola": "kata kerja (stem) + たくないです",
+  "desc": "たくないです adalah bentuk NEGATIF dari たいです: 'tidak ingin …'. たべたいです → たべたくないです. Karena たい berkonjugasi seperti kata sifat-i, negatifnya memakai くない. Untuk 'tidak ingin melakukan apa-apa' dipakai 何も …たくない.",
+  "desc_en": "たくないです is the NEGATIVE of たいです: 'do not want to …'. たべたいです → たべたくないです. Because たい conjugates like an i-adjective, the negative uses くない. For 'do not want to do anything' use 何も …たくない.",
+  "pola_en": "verb (stem) + たくないです",
+  "ex": [
+   {
+    "w": "きょうは 何も 食べたくないです。",
+    "k": "kyou wa nani mo tabetaku nai desu",
+    "m": "Hari ini tidak ingin makan apa-apa.",
+    "m_en": "I do not want to eat anything today."
+   },
+   {
+    "w": "あしたは 出かけたくないです。",
+    "k": "ashita wa dekaketaku nai desu",
+    "m": "Besok tidak ingin keluar.",
+    "m_en": "I do not want to go out tomorrow."
+   }
+  ]
+ },
+ "g_dekimasen": {
+  "pola": "kata kerja (bentuk kamus) + ことが できません",
+  "desc": "できません adalah bentuk NEGATIF dari できます: 'tidak bisa'. Polanya sama: kata kerja bentuk kamus + ことが できません. Contoh: 漢字を 読む ことが できません = tidak bisa membaca kanji.",
+  "desc_en": "できません is the NEGATIVE of できます: 'cannot'. The pattern is the same: dictionary-form verb + ことが できません. Example: 漢字を 読む ことが できません = cannot read kanji.",
+  "pola_en": "verb (dictionary form) + ことが できません",
+  "ex": [
+   {
+    "w": "自転車に 乗る ことが できません。",
+    "k": "jitensha ni noru koto ga dekimasen",
+    "m": "Tidak bisa naik sepeda.",
+    "m_en": "I cannot ride a bicycle."
+   },
+   {
+    "w": "ここで カードを 使う ことが できません。",
+    "k": "koko de kaado o tsukau koto ga dekimasen",
+    "m": "Tidak bisa memakai kartu di sini.",
+    "m_en": "You cannot use a card here."
+   }
+  ]
+ },
+ "g_takotogaarimasen": {
+  "pola": "kata kerja bentuk た + ことが ありません",
+  "desc": "たことが ありません adalah bentuk NEGATIF dari たことが あります: 'tidak pernah'. Contoh: 日本へ 行った ことが ありません = belum pernah pergi ke Jepang. Sering diperkuat dengan 一度も (sama sekali tidak pernah).",
+  "desc_en": "たことが ありません is the NEGATIVE of たことが あります: 'have never'. Example: 日本へ 行った ことが ありません = have never been to Japan. Often strengthened with 一度も (not even once).",
+  "pola_en": "verb (ta-form) + ことが ありません",
+  "ex": [
+   {
+    "w": "馬に 乗った ことが ありません。",
+    "k": "uma ni notta koto ga arimasen",
+    "m": "Belum pernah naik kuda.",
+    "m_en": "I have never ridden a horse."
+   },
+   {
+    "w": "日本へ 行った ことが ありません。",
+    "k": "nihon e itta koto ga arimasen",
+    "m": "Belum pernah pergi ke Jepang.",
+    "m_en": "I have never been to Japan."
+   }
+  ]
+ },
+ "g_to_omoimasu": {
+  "pola": "bentuk biasa + と 思います",
+  "desc": "と 思います = 'saya pikir / saya kira …'. Klausa sebelum と memakai BENTUK BIASA (bukan ます形): 雨が 降る と 思います. Untuk dugaan negatif: 雨が 降らない と 思います. と menandai isi pikiran, jadi urutannya: [isi pikiran] + と + 思います.",
+  "desc_en": "と 思います = 'I think / I suppose …'. The clause before と takes the PLAIN form (not ます形): 雨が 降る と 思います. For a negative guess: 雨が 降らない と 思います. と marks the content of the thought, so the order is: [thought content] + と + 思います.",
+  "pola_en": "plain form + と 思います",
+  "ex": [
+   {
+    "w": "あした 雨が 降る と 思います。",
+    "k": "ashita ame ga furu to omoimasu",
+    "m": "Saya kira besok akan hujan.",
+    "m_en": "I think it will rain tomorrow."
+   },
+   {
+    "w": "ミラーさんは もう 帰った と 思います。",
+    "k": "miraa-san wa mou kaetta to omoimasu",
+    "m": "Saya kira Miller sudah pulang.",
+    "m_en": "I think Miller has already gone home."
+   }
+  ]
+ },
+ "g_to_iimashita": {
+  "pola": "bentuk biasa + と 言いました",
+  "desc": "と 言いました = 'berkata bahwa …'. Sama seperti と 思います, isi ucapan memakai BENTUK BIASA: 留学したい と 言いました. と di sini bisa juga dipakai untuk mengutip persis (「…」と 言いました).",
+  "desc_en": "と 言いました = 'said that …'. Just like と 思います, the quoted content uses the PLAIN form: 留学したい と 言いました. と can also quote someone exactly (「…」と 言いました).",
+  "pola_en": "plain form + と 言いました",
+  "ex": [
+   {
+    "w": "わたしは 父に 留学したい と 言いました。",
+    "k": "watashi wa chichi ni ryuugaku shitai to iimashita",
+    "m": "Saya berkata kepada ayah bahwa ingin belajar ke luar negeri.",
+    "m_en": "I told my father that I want to study abroad."
+   },
+   {
+    "w": "先生は あした テストが ある と 言いました。",
+    "k": "sensei wa ashita tesuto ga aru to iimashita",
+    "m": "Guru berkata bahwa besok ada ujian.",
+    "m_en": "The teacher said that there is a test tomorrow."
+   }
+  ]
+ },
+ "g_deshou": {
+  "pola": "bentuk biasa + でしょう",
+  "desc": "でしょう dipakai untuk MENDUGA sesuatu yang belum pasti: 'mungkin / kira-kira …'. Dengan intonasi naik (でしょう？) berarti 'ya kan? / bukan begitu?' — meminta persetujuan. Bentuk kasualnya だろう.",
+  "desc_en": "でしょう is used to GUESS something that is not certain: 'probably / I suppose …'. With rising intonation (でしょう？) it means 'right? / isn't it?' — asking for agreement. The casual form is だろう.",
+  "pola_en": "plain form + でしょう",
+  "ex": [
+   {
+    "w": "疲れた でしょう？",
+    "k": "tsukareta deshou",
+    "m": "Kamu capek, kan?",
+    "m_en": "You're tired, aren't you?"
+   },
+   {
+    "w": "あしたは 晴れる でしょう。",
+    "k": "ashita wa hareru deshou",
+    "m": "Besok mungkin cerah.",
+    "m_en": "It will probably be sunny tomorrow."
+   }
+  ]
+ },
+ "g_futsuu_neg": {
+  "pola": "bentuk biasa negatif (ない形) — 〜ない／〜なかった",
+  "desc": "Bentuk biasa negatif dibuat dari bentuk ない. Kata kerja: かきます → かかない, かきました → かかなかった, かきませんでした → かかなかった. Kata sifat-i: たかくない, たかくなかった. Kata sifat-na dan kata benda: きれいじゃない, きれいじゃなかった, 学生じゃない. Dipakai di percakapan kasual — bukan ません.",
+  "desc_en": "The negative plain form is built from the ない form. Verbs: かきます → かかない, かきました → かかなかった, かきませんでした → かかなかった. I-adjectives: たかくない, たかくなかった. Na-adjectives and nouns: きれいじゃない, きれいじゃなかった, 学生じゃない. Used in casual speech — not ません.",
+  "pola_en": "plain negative (ない-form) — 〜ない／〜なかった",
+  "ex": [
+   {
+    "w": "きのう 木村さんに 会わなかった。",
+    "k": "kinou kimura-san ni awanakatta",
+    "m": "Kemarin tidak bertemu Kimura.",
+    "m_en": "I didn't meet Kimura yesterday."
+   },
+   {
+    "w": "辞書を 持っていない。",
+    "k": "jisho o motte inai",
+    "m": "Tidak membawa kamus.",
+    "m_en": "I don't have a dictionary with me."
+   }
+  ]
+ },
+ "g_to_omoimasu_neg": {
+  "pola": "bentuk biasa negatif + と 思います",
+  "desc": "Kalau isi pikiran itu negatif, klausa sebelum と 思います memakai bentuk biasa NEGATIF: 知らない と 思います = 'saya kira tidak tahu'. Bukan 知りません と 思います — ます形 tidak bisa dipakai sebelum と.",
+  "desc_en": "When the thought itself is negative, the clause before と 思います takes the NEGATIVE plain form: 知らない と 思います = 'I think (he) doesn't know'. Not 知りません と 思います — ます形 cannot stand before と.",
+  "pola_en": "negative plain form + と 思います",
+  "ex": [
+   {
+    "w": "ミラーさんは 知らないと 思います。",
+    "k": "miraa-san wa shiranai to omoimasu",
+    "m": "Saya kira Miller tidak tahu.",
+    "m_en": "I think Miller doesn't know."
+   },
+   {
+    "w": "あしたは 雨が 降らないと 思います。",
+    "k": "ashita wa ame ga furanai to omoimasu",
+    "m": "Saya kira besok tidak hujan.",
+    "m_en": "I think it won't rain tomorrow."
+   }
+  ]
+ },
+ "g_toki_neg": {
+  "pola": "bentuk biasa negatif + とき、〜",
+  "desc": "Sebelum とき, klausa bisa juga berbentuk NEGATIF: 何も ない とき = 'ketika tidak ada apa-apa'. Sama seperti bentuk positif, klausa sebelum とき memakai bentuk biasa (bukan ます形).",
+  "desc_en": "Before とき, the clause can also be NEGATIVE: 何も ない とき = 'when there is nothing'. Just like the positive form, the clause before とき takes the plain form (not ます形).",
+  "pola_en": "negative plain form + とき、〜",
+  "ex": [
+   {
+    "w": "冷蔵庫に 何も ない とき、どう しますか。",
+    "k": "reizouko ni nani mo nai toki, dou shimasu ka",
+    "m": "Kalau di kulkas tidak ada apa-apa, kamu bagaimana?",
+    "m_en": "What do you do when there is nothing in the fridge?"
+   },
+   {
+    "w": "時間が ない とき、タクシーで 行きます。",
+    "k": "jikan ga nai toki, takushii de ikimasu",
+    "m": "Kalau tidak ada waktu, pergi naik taksi.",
+    "m_en": "When I have no time, I go by taxi."
+   }
+  ]
  }
 }

@@ -17,13 +17,26 @@
 //  3. `待って ください` tidak ditandai padahal itu pola bab 14.
 //     → pola dicocokkan dengan spasi opsional (て\s*ください).
 
-// pola cadangan untuk 5 penjelasan yang tidak ada di grammar.json
+// pola cadangan untuk penjelasan yang tidak ada di grammar.json
 export const EXTRA_CHAR = {
   g_koko_soko_asoko: ['ここ', 'そこ', 'あそこ', 'どこ', 'こちら', 'そちら', 'あちら', 'どちら'],
   g_futsuu_kei: [],
   g_meishi_shuushoku: [],
   g_tara: ['たら'],
   g_temo: ['ても'],
+  // bentuk negatif & pola bab 21/23 (penjelasan di bunpouExtra.json)
+  g_to_omoimasu: ['と 思います', 'と思います'],
+  g_to_omoimasu_neg: ['と 思います', 'と思います'],
+  g_to_iimashita: ['と 言いました', 'と言いました'],
+  g_deshou: ['でしょう'],
+  g_toki_neg: ['とき'],
+  g_ja_arimasen: ['じゃ ありません', 'じゃありません', 'では ありません'],
+  g_adj_neg: ['くない'],
+  g_arimasen: ['ありません', 'いません'],
+  g_takunai: ['たくない'],
+  g_dekimasen: ['できません'],
+  g_takotogaarimasen: ['ことが ありません', 'ことがありません'],
+  g_futsuu_neg: [],
 };
 
 // Partikel tunggal: hanya dianggap pola kalau berdiri sendiri sebagai kata.

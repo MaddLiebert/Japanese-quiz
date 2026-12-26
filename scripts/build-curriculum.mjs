@@ -134,7 +134,7 @@ const BUNPOU_TO_GRAMMAR = {
 };
 
 const BUNPOU_NOTE_MAP = {
-  1: { 1: 'g:g_wa_topic', 2: 'g:g_wa_topic', 3: 'g:g_wa_topic', 4: 'g:g_mo_also' },
+  1: { 1: 'g:g_wa_topic', 2: 'x:g_ja_arimasen', 3: 'g:g_wa_topic', 4: 'g:g_mo_also' },
   2: { 1: 'g:g_no_possession', 2: 'g:g_no_possession', 3: 'g:g_no_possession' },
   3: { 1: 'x:g_koko_soko_asoko', 2: 'x:g_koko_soko_asoko' },
   4: { 1: 'g:g_ni_time', 2: 'g:g_ni_time', 3: 'g:g_adj_past' },
@@ -154,7 +154,7 @@ const BUNPOU_NOTE_MAP = {
   18: { 1: 'g:g_koto_dekiru', 2: 'g:g_koto_dekiru', 3: 'g:g_maeni' },
   19: { 1: 'g:g_takotogaaru', 2: 'g:g_tari', 3: 'g:g_narimasu' },
   20: { 1: 'x:g_futsuu_kei', 2: 'x:g_futsuu_kei', 3: 'x:g_futsuu_kei', 4: 'x:g_futsuu_kei' },
-  21: { 1: 'g:g_tsumori', 2: 'g:g_tsumori', 3: 'g:g_tsumori' },
+  21: { 1: 'x:g_to_omoimasu', 2: 'x:g_to_iimashita', 3: 'x:g_deshou' },
   22: { 1: 'x:g_meishi_shuushoku', 2: 'x:g_meishi_shuushoku', 3: 'x:g_meishi_shuushoku', 4: 'x:g_meishi_shuushoku' },
   23: { 1: 'g:g_toki_when', 2: 'g:g_toki_when' },
   24: { 1: 'g:g_tearimasu', 2: 'g:g_tearimasu', 3: 'g:g_tearimasu', 4: 'g:g_tearimasu' },
@@ -162,6 +162,68 @@ const BUNPOU_NOTE_MAP = {
 };
 
 const grammarIds = new Set(grammar.map((g) => g.id));
+
+// --- polaritas 文型 (positif / negatif) -------------------------------------
+// Buku MNN menulis 文型 sebagai daftar biasa tanpa mengelompokkan positif /
+// negatif. Akibatnya bab yang memang mengajarkan bentuk negatif (bab 1 #2
+// じゃ ありません, bab 17 semuanya, bab 25 #1 出かけません) tercampur dengan
+// yang positif dan tidak kelihatan mana yang negatif.
+//
+// Peta di bawah ditulis MANUAL dari teks 文型 buku — bukan tebakan regex.
+// Semua nomor yang tidak tercantum = positif.
+const BUNPOU_NEGATIF = {
+  1: [2],            // 学生じゃ ありません
+  6: [3],            // 行きませんか (bentuk negatif, isinya ajakan)
+  17: [1, 2, 3],     // ないでください / なければなりません / なくてもいいです
+  20: [1],           // 来なかった (bentuk biasa negatif)
+  22: [4],           // 時間が ありません
+  25: [1],           // 雨が 降ったら、出かけません
+};
+
+// --- pola negatif yang diambil dari 例文 -----------------------------------
+// Bab yang 文型-nya TIDAK memuat bentuk negatif, tapi 例文 bab itu memakainya.
+// Teks = potongan PERSIS dari 例文 bab itu (tanpa mengarang kalimat baru);
+// `ref` = nomor 例文 asalnya, supaya bisa diaudit.
+//
+// Bab yang buku-nya memang tidak punya bentuk negatif sama sekali (3, 7, 11,
+// 16, 24) SENGAJA tidak diberi entri — permintaan user: kalau bab itu tidak
+// punya pola negatif, jangan ditambahkan.
+const BUNPOU_NEGATIF_DARI_REIBUN = {
+  2: [{ ref: 7, text: 'わたしのじゃ ありません。', note: 'x:g_ja_arimasen' }],
+  4: [
+    { ref: 6, text: '働きません。', note: 'g:g_masen_neg' },
+    { ref: 7, text: '勉強しませんでした。', note: 'g:g_masendeshita' },
+  ],
+  5: [{ ref: 2, text: 'どこ［へ］も 行きませんでした。', note: 'g:g_masendeshita' }],
+  6: [
+    { ref: 1, text: '飲みません。', note: 'g:g_masen_neg' },
+    { ref: 3, text: '何も 食べませんでした。', note: 'g:g_masendeshita' },
+  ],
+  8: [
+    { ref: 2, text: '有名じゃ ありません。', note: 'x:g_ja_arimasen' },
+    { ref: 3, text: '寒くないです。', note: 'x:g_adj_neg' },
+  ],
+  9: [
+    { ref: 1, text: '好きじゃ ありません。', note: 'x:g_ja_arimasen' },
+    { ref: 4, text: 'わかりません。', note: 'g:g_masen_neg' },
+  ],
+  10: [{ ref: 3, text: 'だれも いません。', note: 'x:g_arimasen' }],
+  12: [
+    { ref: 1, text: '静かじゃ ありませんでした。', note: 'g:g_na_pastneg' },
+    { ref: 2, text: 'よくなかったです。', note: 'g:g_adj_pastneg' },
+  ],
+  13: [{ ref: 3, text: 'したくないです。', note: 'x:g_takunai' }],
+  14: [{ ref: 6, text: '降って いません。', note: 'g:g_teimasen' }],
+  15: [{ ref: 3, text: '遊んでは いけません。', note: 'g:g_tewaike_mustnot' }],
+  18: [{ ref: 2, text: 'できません。', note: 'x:g_dekimasen' }],
+  19: [{ ref: 2, text: '一度も ありません。', note: 'x:g_takotogaarimasen' }],
+  20: [
+    { ref: 3, text: '会わなかった。', note: 'x:g_futsuu_neg' },
+    { ref: 8, text: '持って［い］ない。', note: 'x:g_futsuu_neg' },
+  ],
+  21: [{ ref: 2, text: '知らないと 思います。', note: 'x:g_to_omoimasu_neg' }],
+  23: [{ ref: 2, text: '何も ない とき、どう しますか。', note: 'x:g_toki_neg' }],
+};
 
 // --- mondai per bab ---------------------------------------------------------
 const mondaiByChapter = {};
@@ -191,11 +253,34 @@ for (let n = 1; n <= 25; n++) {
   // build-curriculum menghapus semua `note` tanpa peringatan — halaman baca
   // jadi kehilangan penjelasan. Sekarang satu alur, tidak bisa hilang.
   const noteMap = BUNPOU_NOTE_MAP[n] || {};
+  const negBook = new Set(BUNPOU_NEGATIF[n] || []);
   const bunpou = p.bunpou.map((b) => {
     const key = noteMap[b.no];
     if (!key) { errors.push(`bab ${n} 文型 ${b.no}: belum dipetakan ke penjelasan`); return b; }
-    return { ...b, note: key };
+    return { ...b, note: key, polarity: negBook.has(b.no) ? 'negatif' : 'positif', source: 'buku' };
   });
+
+  // Pola negatif yang diambil dari 例文 bab itu sendiri (lihat catatan di
+  // BUNPOU_NEGATIF_DARI_REIBUN). Teksnya WAJIB potongan persis dari 例文 —
+  // dicek di bawah, supaya tidak ada kalimat karangan yang lolos ke data.
+  const negReibun = BUNPOU_NEGATIF_DARI_REIBUN[n] || [];
+  const lastBookNo = p.bunpou.reduce((m, b) => Math.max(m, b.no), 0);
+  for (const [i, item] of negReibun.entries()) {
+    const asal = p.reibun.find((r) => r.no === item.ref);
+    if (!asal) { errors.push(`bab ${n} negatif: 例文 ${item.ref} tidak ada`); continue; }
+    if (!asal.text.includes(item.text)) {
+      errors.push(`bab ${n} negatif: "${item.text}" bukan potongan 例文 ${item.ref}`);
+      continue;
+    }
+    bunpou.push({
+      no: lastBookNo + i + 1,   // nomor lanjutan, supaya tidak kembar dengan 文型 buku
+      text: item.text,
+      note: item.note,
+      polarity: 'negatif',
+      source: 'reibun',   // bukan 文型 buku — diambil dari 例文 bab ini
+      ref: item.ref,
+    });
+  }
 
   chapters.push({
     chapter: n,
