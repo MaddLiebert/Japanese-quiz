@@ -133,31 +133,47 @@ const BUNPOU_TO_GRAMMAR = {
   25: [],
 };
 
+// Peta 文型 buku -> penjelasan pola.
+//
+// BUG YANG DIKUNCI (ditemukan saat kuis bab diuji): peta lama asal tempel.
+//   bab 2  #1 これは 辞書です。          → の (padahal tidak ada の di kalimat)
+//   bab 4  #3 わたしは きのう 勉強しました。 → かった (itu ました, bukan kata sifat)
+//   bab 8  #1 桜は きれいです。          → に + kata kerja (adverb, bukan sifat)
+//   bab 11 #1 テーブルが 7つ あります。   → に frekuensi (ini kata bantu bilangan)
+//   bab 16 #1 して、… 浴びて、…         → てから (tidak ada てから di kalimat)
+//   bab 24 #1..#4 ぜんぶ              → てあります (ini てあげる/もらう/くれる!)
+//
+// Akibatnya: halaman baca menampilkan penjelasan yang SALAH, dan kuis 文型
+// melewati 26 soal karena polanya tidak ditemukan di kalimat.
+//
+// Aturan sekarang: tiap entri harus lulus audit `scripts/audit-bunpou-map.mjs`
+// (pola note benar-benar muncul di kalimat) — kecuali note yang pola-nya memang
+// tidak punya penanda teks (dikonfirmasi manual, lihat KOSONG_DISENGAJA).
 const BUNPOU_NOTE_MAP = {
   1: { 1: 'g:g_wa_topic', 2: 'x:g_ja_arimasen', 3: 'g:g_wa_topic', 4: 'g:g_mo_also' },
-  2: { 1: 'g:g_no_possession', 2: 'g:g_no_possession', 3: 'g:g_no_possession' },
+  2: { 1: 'x:g_kore_sore_are', 2: 'g:g_no_possession', 3: 'g:g_no_possession' },
   3: { 1: 'x:g_koko_soko_asoko', 2: 'x:g_koko_soko_asoko' },
-  4: { 1: 'g:g_ni_time', 2: 'g:g_ni_time', 3: 'g:g_adj_past' },
+  4: { 1: 'x:g_time_desu', 2: 'g:g_ni_time', 3: 'g:g_mashita_past' },
   5: { 1: 'g:g_ni_destination', 2: 'g:g_de_tool', 3: 'g:g_to_with' },
   6: { 1: 'g:g_wo_object', 2: 'g:g_de_place', 3: 'g:g_masenka_invite', 4: 'g:g_mashou_let' },
-  7: { 1: 'g:g_de_tool', 2: 'g:g_ageru_present', 3: 'g:g_morau_present', 4: 'g:g_mou_done' },
-  8: { 1: 'g:g_adv_naadj', 2: 'g:g_adv_iadj', 3: 'g:g_adv_naadj', 4: 'g:g_adv_iadj' },
-  9: { 1: 'g:g_ga_suki', 2: 'g:g_ga_suki', 3: 'g:g_dakara_because' },
-  10: { 1: 'g:g_ga_exist', 2: 'g:g_ga_exist', 3: 'g:g_ga_exist', 4: 'g:g_ga_exist' },
-  11: { 1: 'g:g_ni_freq', 2: 'g:g_ni_freq' },
-  12: { 1: 'g:g_adj_past', 2: 'g:g_adj_past', 3: 'g:g_yori_than', 4: 'g:g_ichiban' },
-  13: { 1: 'g:g_tai_want', 2: 'g:g_tai_want', 3: 'g:g_ni_purpose' },
-  14: { 1: 'g:g_tekudasai_please', 2: 'g:g_mashou_let', 3: 'g:g_teiru_ing' },
+  7: { 1: 'g:g_de_tool', 2: 'g:g_ageru_present', 3: 'g:g_receive_morau', 4: 'g:g_mou_done' },
+  8: { 1: 'x:g_na_adj_desu', 2: 'x:g_i_adj_desu', 3: 'x:g_na_adj_noun', 4: 'x:g_i_adj_noun' },
+  9: { 1: 'g:g_ga_suki', 2: 'g:g_ga_suki', 3: 'g:g_dakara_so' },
+  10: { 1: 'g:g_ga_exist', 2: 'g:g_ga_exist', 3: 'x:g_arimasu_topic', 4: 'x:g_arimasu_topic' },
+  11: { 1: 'x:g_counter', 2: 'x:g_duration' },
+  12: { 1: 'g:g_na_past', 2: 'g:g_adj_past', 3: 'g:g_yori_than', 4: 'g:g_ichiban' },
+  13: { 1: 'g:g_ga_desire', 2: 'g:g_tai_want', 3: 'g:g_ni_purpose' },
+  14: { 1: 'g:g_tekudasai_please', 2: 'g:g_mashouka_offer', 3: 'g:g_teiru_ing' },
   15: { 1: 'g:g_temoii_may', 2: 'g:g_teiru_ing' },
-  16: { 1: 'g:g_tekara_after', 2: 'g:g_tekara_after', 3: 'g:g_adv_iadj', 4: 'g:g_adv_iadj' },
-  17: { 1: 'g:g_naidekudasai', 2: 'g:g_nakerebanaranai', 3: 'g:g_nakerebanaranai' },
-  18: { 1: 'g:g_koto_dekiru', 2: 'g:g_koto_dekiru', 3: 'g:g_maeni' },
+  16: { 1: 'x:g_te_connect', 2: 'g:g_tekara_after', 3: 'x:g_wa_ga', 4: 'x:g_adj_te' },
+  17: { 1: 'g:g_naidekudasai', 2: 'g:g_nakerebanaranai', 3: 'g:g_nakutemo_neednot' },
+  18: { 1: 'g:g_koto_dekiru', 2: 'g:g_koto2', 3: 'g:g_maeni' },
   19: { 1: 'g:g_takotogaaru', 2: 'g:g_tari', 3: 'g:g_narimasu' },
   20: { 1: 'x:g_futsuu_kei', 2: 'x:g_futsuu_kei', 3: 'x:g_futsuu_kei', 4: 'x:g_futsuu_kei' },
   21: { 1: 'x:g_to_omoimasu', 2: 'x:g_to_iimashita', 3: 'x:g_deshou' },
   22: { 1: 'x:g_meishi_shuushoku', 2: 'x:g_meishi_shuushoku', 3: 'x:g_meishi_shuushoku', 4: 'x:g_meishi_shuushoku' },
-  23: { 1: 'g:g_toki_when', 2: 'g:g_toki_when' },
-  24: { 1: 'g:g_tearimasu', 2: 'g:g_tearimasu', 3: 'g:g_tearimasu', 4: 'g:g_tearimasu' },
+  23: { 1: 'g:g_toki_when', 2: 'x:g_to_conditional' },
+  24: { 1: 'g:g_giveme_kureru', 2: 'x:g_te_moraimasu', 3: 'x:g_te_kuremasu', 4: 'x:g_te_agemasu' },
   25: { 1: 'x:g_tara', 2: 'x:g_temo' },
 };
 

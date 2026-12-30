@@ -8,6 +8,7 @@ import {
   buildPatternRegex,
   targetPatterns,
   chapterPatterns,
+  underlinePatterns,
 } from "./targetPatterns.js";
 
 // Guard pola target — memastikan garis bawah HANYA kena partikel/pola yang
@@ -72,12 +73,39 @@ test('partikel tunggal butuh batas kata', () => {
 test('setiap bab punya pola target yang masuk akal', () => {
   const bad = [];
   for (const c of cur.chapters) {
-    // lewati bab yang memang tidak punya partikel tetap (20, 22)
-    if ([20, 22].includes(c.chapter)) continue;
+    // lewati bab yang memang tidak punya partikel tetap:
+    //   11 = kata bantu bilangan (7つ) — つ terlalu umum untuk kalimat bebas
+    //        (kena いくつ), jadi tidak digarisbawahi di 例文/会話
+    //   20 = 普通形, 22 = klausa relatif — tidak ada partikel tetap
+    if ([11, 20, 22].includes(c.chapter)) continue;
     const pats = chapterPatterns(c, { grammarById });
     if (!pats.length) bad.push(`bab ${c.chapter}: tidak ada pola target`);
   }
   assert.deepEqual(bad, []);
+});
+
+test('pola garis bawah tidak memakai potongan 1 karakter non-partikel', () => {
+  // Regresi: `つ` menggarisbawahi いくつ, `て` menggarisbawahi どうやって,
+  // `な` menggarisbawahi どんな. Pola seperti itu tetap dipakai kuis (kalimat
+  // 文型 pendek & diketahui) tapi tidak untuk 例文/会話.
+  //
+  // Partikel tunggal (は, に, で, が…) BUKAN masalah: regex-nya pakai batas
+  // kata + isInsideWord, jadi hanya kena partikel asli.
+  const bad = [];
+  for (const c of cur.chapters) {
+    for (const p of chapterPatterns(c, { grammarById })) {
+      if (p.length === 1 && !SINGLE_PARTICLES.has(p)) bad.push(`bab ${c.chapter}: «${p}»`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('underlinePatterns: pola umum tidak ikut digarisbawahi, pola khas tetap', () => {
+  assert.deepEqual(underlinePatterns('x:g_counter', { grammarById }), []);
+  assert.deepEqual(underlinePatterns('x:g_wa_ga', { grammarById }), []);
+  // pola khas tetap digarisbawahi
+  assert.deepEqual(underlinePatterns('x:g_tara', { grammarById }), ['たら']);
+  assert.deepEqual(underlinePatterns('g:g_tekudasai_please', { grammarById }), ['てください']);
 });
 
 test('targetPatterns membaca .char dari grammar.json', () => {

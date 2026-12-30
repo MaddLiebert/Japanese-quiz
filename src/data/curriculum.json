@@ -391,7 +391,7 @@
     {
      "no": 1,
      "text": "これは 辞書です。",
-     "note": "g:g_no_possession",
+     "note": "x:g_kore_sore_are",
      "polarity": "positif",
      "source": "buku"
     },
@@ -1063,7 +1063,7 @@
     {
      "no": 1,
      "text": "今 4時5分です。",
-     "note": "g:g_ni_time",
+     "note": "x:g_time_desu",
      "polarity": "positif",
      "source": "buku"
     },
@@ -1077,7 +1077,7 @@
     {
      "no": 3,
      "text": "わたしは きのう 勉強しました。",
-     "note": "g:g_adj_past",
+     "note": "g:g_mashita_past",
      "polarity": "positif",
      "source": "buku"
     },
@@ -2493,7 +2493,7 @@
     {
      "no": 3,
      "text": "わたしは カリナさんに チョコレートを もらいました。（から）",
-     "note": "g:g_morau_present",
+     "note": "g:g_receive_morau",
      "polarity": "positif",
      "source": "buku"
     },
@@ -2895,28 +2895,28 @@
     {
      "no": 1,
      "text": "桜は きれいです。",
-     "note": "g:g_adv_naadj",
+     "note": "x:g_na_adj_desu",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 2,
      "text": "富士山は 高いです。",
-     "note": "g:g_adv_iadj",
+     "note": "x:g_i_adj_desu",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 3,
      "text": "桜は きれいな 花です。",
-     "note": "g:g_adv_naadj",
+     "note": "x:g_na_adj_noun",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 4,
      "text": "富士山は 高い 山です。",
-     "note": "g:g_adv_iadj",
+     "note": "x:g_i_adj_noun",
      "polarity": "positif",
      "source": "buku"
     },
@@ -3406,7 +3406,7 @@
     {
      "no": 3,
      "text": "きょうは 子どもの 誕生日ですから、早く 帰ります。",
-     "note": "g:g_dakara_because",
+     "note": "g:g_dakara_so",
      "polarity": "positif",
      "source": "buku"
     },
@@ -3854,14 +3854,14 @@
     {
      "no": 3,
      "text": "東京ディズニーランドは 千葉県に あります。",
-     "note": "g:g_ga_exist",
+     "note": "x:g_arimasu_topic",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 4,
      "text": "家族は ニューヨークに います。",
-     "note": "g:g_ga_exist",
+     "note": "x:g_arimasu_topic",
      "polarity": "positif",
      "source": "buku"
     },
@@ -4250,14 +4250,14 @@
     {
      "no": 1,
      "text": "会議室に テーブルが 7つ あります。",
-     "note": "g:g_ni_freq",
+     "note": "x:g_counter",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 2,
      "text": "わたしは 日本に 1年 います。",
-     "note": "g:g_ni_freq",
+     "note": "x:g_duration",
      "polarity": "positif",
      "source": "buku"
     }
@@ -4738,7 +4738,7 @@
     {
      "no": 1,
      "text": "きのうは 雨でした。",
-     "note": "g:g_adj_past",
+     "note": "g:g_na_past",
      "polarity": "positif",
      "source": "buku"
     },
@@ -5167,7 +5167,7 @@
     {
      "no": 1,
      "text": "わたしは 車が 欲しいです。",
-     "note": "g:g_tai_want",
+     "note": "g:g_ga_desire",
      "polarity": "positif",
      "source": "buku"
     },
@@ -5548,7 +5548,7 @@
     {
      "no": 2,
      "text": "荷物を 持ちましょうか。",
-     "note": "g:g_mashou_let",
+     "note": "g:g_mashouka_offer",
      "polarity": "positif",
      "source": "buku"
     },
@@ -6197,7 +6197,7 @@
     {
      "no": 1,
      "text": "朝 ジョギングを して、シャワーを 浴びて、会社へ 行きます。",
-     "note": "g:g_tekara_after",
+     "note": "x:g_te_connect",
      "polarity": "positif",
      "source": "buku"
     },
@@ -6211,14 +6211,14 @@
     {
      "no": 3,
      "text": "大阪は 食べ物が おいしいです。",
-     "note": "g:g_adv_iadj",
+     "note": "x:g_wa_ga",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 4,
      "text": "この 部屋は 広くて、明るいです。",
-     "note": "g:g_adv_iadj",
+     "note": "x:g_adj_te",
      "polarity": "positif",
      "source": "buku"
     }
@@ -6644,7 +6644,7 @@
     {
      "no": 3,
      "text": "日曜日は 早く 起きなくても いいです。",
-     "note": "g:g_nakerebanaranai",
+     "note": "g:g_nakutemo_neednot",
      "polarity": "negatif",
      "source": "buku"
     }
@@ -6911,7 +6911,7 @@
     {
      "no": 2,
      "text": "わたしの 趣味は 映画を 見る ことです。",
-     "note": "g:g_koto_dekiru",
+     "note": "g:g_koto2",
      "polarity": "positif",
      "source": "buku"
     },
@@ -8459,7 +8459,7 @@
     {
      "no": 2,
      "text": "この ボタンを 押すと、お釣りが 出ます。",
-     "note": "g:g_toki_when",
+     "note": "x:g_to_conditional",
      "polarity": "positif",
      "source": "buku"
     },
@@ -8761,28 +8761,28 @@
     {
      "no": 1,
      "text": "佐藤さんは わたしに チョコレートを くれました。",
-     "note": "g:g_tearimasu",
+     "note": "g:g_giveme_kureru",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 2,
      "text": "わたしは 山田さんに レポートを 直して もらいました。",
-     "note": "g:g_tearimasu",
+     "note": "x:g_te_moraimasu",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 3,
      "text": "母は わたしに セーターを 送って くれました。",
-     "note": "g:g_tearimasu",
+     "note": "x:g_te_kuremasu",
      "polarity": "positif",
      "source": "buku"
     },
     {
      "no": 4,
      "text": "わたしは 木村さんに 本を 貸して あげました。",
-     "note": "g:g_tearimasu",
+     "note": "x:g_te_agemasu",
      "polarity": "positif",
      "source": "buku"
     }

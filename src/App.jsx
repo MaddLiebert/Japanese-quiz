@@ -39,6 +39,7 @@ const Profile = lazy(() => import("./features/profile/Profile"));
 const PublicProfile = lazyNamed(() => import("./features/profile/PublicProfile"), "PublicProfile");
 const MondaiChapterFlow = lazy(() => import("./features/quiz/MondaiChapterFlow"));
 const ChapterReader = lazy(() => import("./features/kurikulum/ChapterReader"));
+const ChapterQuiz = lazy(() => import("./features/kurikulum/ChapterQuiz"));
 const Shop = lazy(() => import("./features/shop/Shop"));
 const Inventory = lazy(() => import("./features/inventory/Inventory"));
 const DeathQuizScreen = lazyNamed(() => import("./features/deathquiz/DeathQuizScreen"), "DeathQuizScreen");
@@ -427,6 +428,7 @@ function App() {
                   <Route path="/speaking" element={<Speaking />} />
                   <Route path="/mondai" element={<MondaiChapterFlow />} />
                   <Route path="/kurikulum/:chapter" element={<ChapterReader />} />
+                  <Route path="/kurikulum/:chapter/quiz" element={<ChapterQuiz />} />
                   <Route path="/review" element={<Review />} />
                   <Route path="/settings" element={<Settings />} />
                   <Route path="/shop" element={<Shop />} />

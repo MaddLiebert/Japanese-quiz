@@ -37,6 +37,78 @@ export const EXTRA_CHAR = {
   g_dekimasen: ['できません'],
   g_takotogaarimasen: ['ことが ありません', 'ことがありません'],
   g_futsuu_neg: [],
+
+  // Pola bab 2, 4, 8, 11, 16, 23, 24 yang belum punya padanan di grammar.json.
+  // Ditulis manual dari teks 文型 buku — bukan ditebak regex.
+  //
+  // SENGAJA KOSONG (`[]`) untuk pola yang tidak punya penanda teks tetap
+  // (きれいです, 高いです, 1年 います). Kosong = kuis tetap membuat soal
+  // "kalimat ini pakai rumus apa", tapi tanpa validasi substring. Jangan isi
+  // dengan potongan umum seperti '人' atau 'で' — garis bawah di halaman baca
+  // jadi kena semua kata.
+  g_kore_sore_are: ['これ', 'それ', 'あれ'],
+  g_time_desu: [],
+  g_na_adj_desu: [],
+  g_i_adj_desu: [],
+  g_na_adj_noun: ['な'],     // きれいな 花
+  g_i_adj_noun: [],
+  g_counter: ['つ'],         // 7つ あります
+  g_duration: [],
+  g_te_connect: ['て'],      // して、… 浴びて、…
+  g_wa_ga: ['が'],           // 大阪は 食べ物が おいしいです
+  g_adj_te: ['くて'],        // 広くて、明るいです
+  g_to_conditional: ['と'],  // 押すと、お釣りが 出ます
+  g_te_agemasu: ['てあげました'],
+  g_te_moraimasu: ['てもらいました'],
+  g_te_kuremasu: ['てくれました'],
+  g_arimasu_topic: ['あります', 'います'],
+};
+
+// Override pola untuk note `g:` yang `char` di grammar.json-nya cuma satu
+// bentuk padahal 文型 buku memakai bentuk lain yang setara.
+//   g_ni_destination  : 文型 buku «京都へ 行きます» → へ, bukan に
+//   g_tewaike_mustnot : 遊んでは いけません (bentuk て 遊んで → 遊んでは)
+//   g_no_possession   : «この 本は わたしのです。» → の di ujung (bukan の + benda)
+const PATTERN_OVERRIDE = {
+  g_ni_destination: ['に', 'へ'],
+  g_tewaike_mustnot: ['てはいけ', 'ではいけ'],
+  g_no_possession: ['の', 'のです'],
+};
+
+/**
+ * Apakah note ini SENGAJA tidak punya pola teks (EXTRA_CHAR kosong)?
+ *
+ * Untuk note seperti ini kuis 文型 tidak bisa memvalidasi substring, jadi
+ * soalnya dibuat dari rumus + penjelasan saja. Dipakai `chapterQuiz.js` dan
+ * test supaya daftarnya SATU sumber — sebelumnya dua daftar terpisah dan
+ * langsung melenceng (`g_time_desu` lolos dari yang satu).
+ */
+export function isPatternless(note) {
+  if (!note || typeof note !== 'string') return false;
+  const [kind, id] = note.split(':');
+  if (!id) return false;
+  if (kind !== 'x') return false;
+  return (EXTRA_CHAR[id] || []).length === 0;
+}
+
+// Pola GARIS BAWAH (例文 / 会話 di halaman baca) untuk note `x:` yang
+// EXTRA_CHAR-nya terlalu pendek/umum untuk kalimat bebas.
+//
+// Dipisah dari EXTRA_CHAR karena dua kebutuhan berbeda:
+//   - kuis 文型  : cek "pola ini ada di kalimat 文型 buku?" → kalimatnya pendek
+//                 dan sudah diketahui, pola 1 karakter aman dipakai.
+//   - garis bawah: pola dicari di SEMUA 例文 + 会話 → `つ` kena いくつ,
+//                 `て` kena どうやって, `が` kena semua partikel. Salah tandai.
+//
+// Jadi pola di bawah tetap dipakai kuis, tapi tidak digarisbawahi.
+const EXTRA_UNDERLINE = {
+  g_na_adj_noun: [],       // な → kena どんな
+  g_counter: [],           // つ → kena いくつ
+  g_te_connect: [],        // て → kena どうやって
+  g_wa_ga: [],             // が → kena semua partikel が
+  g_to_conditional: [],    // と → kena と 'dan'
+  g_time_desu: [],
+  g_duration: [],
 };
 
 // Partikel tunggal: hanya dianggap pola kalau berdiri sendiri sebagai kata.
@@ -89,6 +161,10 @@ export function targetPatterns(note, { grammarById } = {}) {
 
   if (kind === 'x') return EXTRA_CHAR[id] || [];
 
+  // override dulu: beberapa `char` di grammar.json cuma satu bentuk, padahal
+  // 文型 buku memakai bentuk lain yang setara (へ vs に, では vs ては)
+  if (PATTERN_OVERRIDE[id]) return [...PATTERN_OVERRIDE[id]];
+
   const g = grammarById?.get(id);
   if (g?.char) {
     return String(g.char)
@@ -97,6 +173,18 @@ export function targetPatterns(note, { grammarById } = {}) {
       .filter(Boolean);
   }
   return [];
+}
+
+/**
+ * Pola yang aman untuk GARIS BAWAH di 例文 & 会話 (kalimat bebas).
+ * Sama seperti targetPatterns, tapi pola 1 karakter yang terlalu umum
+ * (`つ`, `て`, `が`, `な`, `と`) tidak ikut — lihat EXTRA_UNDERLINE.
+ */
+export function underlinePatterns(note, opts) {
+  if (!note) return [];
+  const [kind, id] = note.split(':');
+  if (kind === 'x' && EXTRA_UNDERLINE[id]) return [...EXTRA_UNDERLINE[id]];
+  return targetPatterns(note, opts);
 }
 
 /**
@@ -109,7 +197,7 @@ export function targetPatterns(note, { grammarById } = {}) {
 export function chapterPatterns(chapter, opts) {
   const all = new Set();
   for (const b of chapter.bunpou || []) {
-    for (const p of targetPatterns(b.note, opts)) all.add(p);
+    for (const p of underlinePatterns(b.note, opts)) all.add(p);
   }
   return [...all].filter(Boolean).sort((a, b) => b.length - a.length);
 }

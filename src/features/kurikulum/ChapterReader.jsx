@@ -148,10 +148,10 @@ export default function ChapterReader() {
       {/* ── CTA latihan ──────────────────────────────────────────────────── */}
       <div className="relative z-10 mt-10 pt-6 border-t-[3px] border-sumi/15 flex flex-wrap gap-3">
         <button
-          onClick={() => navigate(`/practice?chapter=${chapter.chapter}`)}
+          onClick={() => navigate(`/kurikulum/${chapter.chapter}/quiz`)}
           className="border-[3px] border-sumi bg-ai text-kinari-light font-bold uppercase tracking-widest text-[10px] px-6 py-3 shadow-[4px_4px_0_0_rgba(var(--sumi-val),1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_rgba(var(--sumi-val),1)] transition-all"
         >
-          {language === "id" ? "Latihan Bab Ini →" : "Practice This Chapter →"}
+          {language === "id" ? "Kuis Bab Ini →" : "Quiz This Chapter →"}
         </button>
         {chapter.mondaiIds?.length > 0 && (
           <button
@@ -284,11 +284,11 @@ function BunpouTab({ chapter, language }) {
         </p>
       )}
 
-      {chapter.grammarIds?.length > 0 && (
+      {chapter.bunpou?.length > 0 && (
         <p className="text-[10px] text-sumi/40">
           {isId
-            ? `${chapter.grammarIds.length} pola punya soal latihan — tekan "Latihan Bab Ini" di bawah.`
-            : `${chapter.grammarIds.length} patterns have practice questions.`}
+            ? "Kuis bab ini menguji 文型, 例文, 会話, dan 語彙 bab ini — tekan \"Kuis Bab Ini\" di bawah."
+            : "This chapter's quiz covers its patterns, examples, conversation and vocabulary."}
         </p>
       )}
     </div>

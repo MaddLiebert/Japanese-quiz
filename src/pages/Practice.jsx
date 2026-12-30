@@ -1019,15 +1019,11 @@ export function Practice() {
                 whileHover={{ x: 4 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {
-                  // Soal dari grammar bab ini. Kalau bab belum punya padanan
-                  // grammar.json (bab 3, 20, 22, 25), arahkan ke halaman baca
-                  // supaya pemain tidak dapat kuis kosong.
-                  if (!chapter.grammarIds?.length) {
-                    navigate(`/kurikulum/${chapter.chapter}`);
-                    return;
-                  }
-                  initializeQuiz({ itemIds: chapter.grammarIds, difficulty: difficulty || 'Medium' });
-                  setQuizStarted(true);
+                  // Kuis bab sekarang disusun dari MATERI bab itu (文型/例文/
+                  // 会話/語彙) di /kurikulum/:chapter/quiz. Dulu di sini cuma
+                  // `chapter.grammarIds` → bab 2 dapat 1 soal, bab 3/20/22/25
+                  // dapat 0 soal, dan materi bab tidak ikut diuji.
+                  navigate(`/kurikulum/${chapter.chapter}/quiz`);
                 }}
                 className="bg-kinari border-[3px] border-sumi shadow-[6px_6px_0_0_#1a1a1a] hover:shadow-[2px_2px_0_0_#1a1a1a] transition-all cursor-pointer p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between relative overflow-hidden group gap-4"
               >
@@ -1044,9 +1040,7 @@ export function Practice() {
                   </p>
                 </div>
                 <div className="relative z-10 text-[10px] font-bold tracking-widest uppercase text-sumi/40 group-hover:text-ai transition-colors whitespace-nowrap text-left sm:text-right mt-4 sm:mt-0">
-                  {chapter.grammarIds?.length
-                    ? `${chapter.grammarIds.length} ${language === 'id' ? 'Soal Pola' : 'Pattern Q'}`
-                    : (language === 'id' ? 'Baca dulu →' : 'Read first →')}
+                  {language === 'id' ? 'Kuis Bab →' : 'Chapter Quiz →'}
                   {' • '}
                   {chapter.kotoba.length} {language === 'id' ? 'Kata' : 'Words'}
                 </div>

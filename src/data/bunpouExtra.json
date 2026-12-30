@@ -1,5 +1,5 @@
 {
- "_readme": "Penjelasan pola untuk bab yang belum punya padanan di grammar.json (bab 3, 20, 22, 25) + bentuk NEGATIF yang dipakai di bab 1-25. Format sama dengan grammarNotes.json: {pola, desc (Indonesia), desc_en, ex:[{w,k,m,m_en}]}. Ditampilkan di halaman baca /kurikulum/:chapter.",
+ "_readme": "Penjelasan pola yang TIDAK ada di grammar.json: pola bab 3, 20, 22, 25, bentuk negatif bab 1-25, dan pola bab 2, 4, 8, 11, 16, 23, 24 (kata sifat, kata bantu bilangan, て-connect, と, てあげます/てもらいます/てくれます). Format sama dengan grammarNotes.json: {pola, desc (Indonesia), desc_en, ex:[{w,k,m,m_en}]}. Ditampilkan di halaman baca /kurikulum/:chapter dan dipakai bank soal kuis bab.",
  "g_koko_soko_asoko": {
   "pola": "ここ / そこ / あそこ / どこ + は + kata benda + です",
   "desc": "ここ・そこ・あそこ・どこ menunjuk TEMPAT. ここ = di sini (dekat pembicara), そこ = di situ (dekat lawan bicara), あそこ = di sana (jauh dari keduanya), どこ = di mana. Bentuk sopannya: こちら・そちら・あちら・どちら. Pola kalimatnya sama seperti これ・それ・あれ, cuma benda yang ditunjuk bukan barang tapi lokasi. Perhatikan: エレベーターは あそこです — subjeknya bukan 'tempat', jadi tidak pakai ここ.",
@@ -369,5 +369,325 @@
     "m_en": "When I have no time, I go by taxi."
    }
   ]
+ },
+ "g_kore_sore_are": {
+  "pola": "これ／それ／あれ + は + kata benda + です",
+  "desc": "これ・それ・あれ menunjuk BENDA menurut jaraknya dari pembicara: これ = ini (dekat saya), それ = itu (dekat lawan bicara), あれ = itu (jauh dari keduanya). Ketiganya berdiri sendiri sebagai kata benda, jadi tidak diikuti kata benda lain. これは 辞書です = 'ini kamus'. Kalau mau menempel ke kata benda, pakai この／その／あの (この 本).",
+  "desc_en": "これ・それ・あれ point to THINGS by their distance from the speaker: これ = this (near me), それ = that (near you), あれ = that (over there). They stand alone as nouns, so they are not followed by another noun. これは 辞書です = 'this is a dictionary'. To attach to a noun, use この／その／あの (この 本).",
+  "ex": [
+   {
+    "w": "これは 辞書です。",
+    "k": "kore wa jisho desu",
+    "m": "Ini kamus.",
+    "m_en": "This is a dictionary."
+   },
+   {
+    "w": "あれは だれの かばんですか。",
+    "k": "are wa dare no kaban desu ka",
+    "m": "Itu tas siapa?",
+    "m_en": "Whose bag is that over there?"
+   }
+  ],
+  "pola_en": "これ／それ／あれ + は + noun + です"
+ },
+ "g_time_desu": {
+  "pola": "angka + 時 + 分 + です",
+  "desc": "Untuk menyebut JAM, pakai angka + 時 (じ) + 分 (ふん／ぷん) lalu です. 今 4時5分です = 'sekarang jam 4 lewat 5 menit'. Kalau menitnya nol, 分 tidak disebut: 6時です. Pertanyaannya 何時ですか (jam berapa?).",
+  "desc_en": "To tell the TIME, use number + 時 (じ) + 分 (ふん／ぷん) + です. 今 4時5分です = 'it is 4:05 now'. When the minutes are zero, 分 is left out: 6時です. The question form is 何時ですか (what time is it?).",
+  "ex": [
+   {
+    "w": "今 4時5分です。",
+    "k": "ima yoji gofun desu",
+    "m": "Sekarang jam 4 lewat 5 menit.",
+    "m_en": "It is 4:05 now."
+   },
+   {
+    "w": "ニューヨークは 今 午前 0時10分です。",
+    "k": "nyuuyooku wa ima gozen reiji juppun desu",
+    "m": "Di New York sekarang jam 12 lewat 10 menit dini hari.",
+    "m_en": "In New York it is 12:10 a.m. now."
+   }
+  ],
+  "pola_en": "number + 時 + 分 + です"
+ },
+ "g_na_adj_desu": {
+  "pola": "kata sifat-na + です",
+  "desc": "Kata sifat-na (きれい, にぎやか, 有名, 便利) langsung diikuti です tanpa perubahan: 桜は きれいです = 'sakura itu indah'. Hati-hati: kata sifat-na tidak berakhiran い seperti kata sifat-i (高い), jadi negatifnya bukan きれくない melainkan きれいじゃ ありません.",
+  "desc_en": "Na-adjectives (きれい, にぎやか, 有名, 便利) take です directly with no change: 桜は きれいです = 'the cherry blossoms are beautiful'. Note: na-adjectives do not end in い like i-adjectives (高い), so the negative is きれいじゃ ありません, not きれくない.",
+  "ex": [
+   {
+    "w": "桜は きれいです。",
+    "k": "sakura wa kirei desu",
+    "m": "Bunga sakura indah.",
+    "m_en": "The cherry blossoms are beautiful."
+   },
+   {
+    "w": "大阪は にぎやかです。",
+    "k": "oosaka wa nigiyaka desu",
+    "m": "Osaka ramai.",
+    "m_en": "Osaka is lively."
+   }
+  ],
+  "pola_en": "na-adjective + です"
+ },
+ "g_i_adj_desu": {
+  "pola": "kata sifat-i + です",
+  "desc": "Kata sifat-i (高い, 安い, 寒い, おいしい) berakhiran い dan bisa langsung diikuti です: 富士山は 高いです = 'Gunung Fuji tinggi'. Kalau diubah negatif, い dibuang lalu + くないです (高くないです); kalau lampau, + かったです (高かったです).",
+  "desc_en": "I-adjectives (高い, 安い, 寒い, おいしい) end in い and take です directly: 富士山は 高いです = 'Mt. Fuji is high'. For the negative, drop い and add くないです (高くないです); for the past, add かったです (高かったです).",
+  "ex": [
+   {
+    "w": "富士山は 高いです。",
+    "k": "fujisan wa takai desu",
+    "m": "Gunung Fuji tinggi.",
+    "m_en": "Mt. Fuji is high."
+   },
+   {
+    "w": "この 部屋は 寒いです。",
+    "k": "kono heya wa samui desu",
+    "m": "Kamar ini dingin.",
+    "m_en": "This room is cold."
+   }
+  ],
+  "pola_en": "i-adjective + です"
+ },
+ "g_na_adj_noun": {
+  "pola": "kata sifat-na + な + kata benda",
+  "desc": "Kalau kata sifat-na menerangkan KATA BENDA, sisipkan な di antaranya: きれい + な + 花 = きれいな 花 ('bunga yang indah'). な hanya muncul kalau ada kata benda di belakangnya — kalau kalimatnya berhenti di sifatnya, pakai です (桜は きれいです).",
+  "desc_en": "When a na-adjective describes a NOUN, put な in between: きれい + な + 花 = きれいな 花 ('a beautiful flower'). な appears only when a noun follows — if the sentence stops at the adjective, use です (桜は きれいです).",
+  "ex": [
+   {
+    "w": "桜は きれいな 花です。",
+    "k": "sakura wa kirei na hana desu",
+    "m": "Sakura adalah bunga yang indah.",
+    "m_en": "The cherry blossoms are beautiful flowers."
+   },
+   {
+    "w": "奈良は 静かな 町です。",
+    "k": "nara wa shizuka na machi desu",
+    "m": "Nara adalah kota yang tenang.",
+    "m_en": "Nara is a quiet town."
+   }
+  ],
+  "pola_en": "na-adjective + な + noun"
+ },
+ "g_i_adj_noun": {
+  "pola": "kata sifat-i + kata benda",
+  "desc": "Kata sifat-i langsung ditempel di depan kata benda tanpa tambahan: 高い + 山 = 高い 山 ('gunung yang tinggi'). Bandingkan dengan kata sifat-na yang wajib pakai な (きれいな 花).",
+  "desc_en": "An i-adjective sits directly in front of a noun with nothing added: 高い + 山 = 高い 山 ('a high mountain'). Compare with na-adjectives, which require な (きれいな 花).",
+  "ex": [
+   {
+    "w": "富士山は 高い 山です。",
+    "k": "fujisan wa takai yama desu",
+    "m": "Gunung Fuji adalah gunung yang tinggi.",
+    "m_en": "Mt. Fuji is a high mountain."
+   },
+   {
+    "w": "これは おいしい ケーキです。",
+    "k": "kore wa oishii keeki desu",
+    "m": "Ini kue yang enak.",
+    "m_en": "This is a delicious cake."
+   }
+  ],
+  "pola_en": "i-adjective + noun"
+ },
+ "g_counter": {
+  "pola": "kata benda + angka + つ／人／枚／台 + kata kerja",
+  "desc": "Bahasa Jepang menghitung benda dengan KATA BANTU BILANGAN yang berbeda-beda: 〜つ untuk benda umum (7つ), 〜人 (にん) untuk orang, 〜枚 (まい) untuk benda tipis, 〜台 (だい) untuk mesin/kendaraan. Angka + kata bantunya diletakkan setelah kata benda: テーブルが 7つ あります.",
+  "desc_en": "Japanese counts things with different COUNTERS: 〜つ for general objects (7つ), 〜人 (にん) for people, 〜枚 (まい) for flat things, 〜台 (だい) for machines and vehicles. The number + counter goes after the noun: テーブルが 7つ あります.",
+  "ex": [
+   {
+    "w": "会議室に テーブルが 7つ あります。",
+    "k": "kaigishitsu ni teeburu ga nanatsu arimasu",
+    "m": "Di ruang rapat ada tujuh meja.",
+    "m_en": "There are seven tables in the meeting room."
+   },
+   {
+    "w": "りんごを 4つ 買いました。",
+    "k": "ringo o yottsu kaimashita",
+    "m": "Saya membeli empat apel.",
+    "m_en": "I bought four apples."
+   }
+  ],
+  "pola_en": "noun + number + つ／人／枚／台 + verb"
+ },
+ "g_duration": {
+  "pola": "rentang waktu + います／あります",
+  "desc": "Untuk menyatakan BERAPA LAMA suatu kegiatan berlangsung, taruh rentang waktunya langsung sebelum kata kerja tanpa partikel: わたしは 日本に 1年 います = 'saya tinggal di Jepang selama 1 tahun'. Rentang waktu juga bisa dipakai dengan kata kerja lain: 3か月 勉強しました.",
+  "desc_en": "To say HOW LONG something lasts, put the time span directly before the verb with no particle: わたしは 日本に 1年 います = 'I live in Japan for one year'. The span also works with other verbs: 3か月 勉強しました.",
+  "ex": [
+   {
+    "w": "わたしは 日本に 1年 います。",
+    "k": "watashi wa nihon ni ichinen imasu",
+    "m": "Saya tinggal di Jepang selama satu tahun.",
+    "m_en": "I live in Japan for one year."
+   },
+   {
+    "w": "3か月 勉強しました。",
+    "k": "sankagetsu benkyou shimashita",
+    "m": "Saya belajar selama tiga bulan.",
+    "m_en": "I studied for three months."
+   }
+  ],
+  "pola_en": "time span + います／あります"
+ },
+ "g_te_connect": {
+  "pola": "kata kerja て + kata kerja（beberapa kegiatan berurutan）",
+  "desc": "Bentuk て dari kata kerja bisa menyambung beberapa kegiatan berurutan dalam satu kalimat: して、… 浴びて、… 行きます = 'mandi, lalu berangkat kerja'. Kata kerja terakhir yang menentukan waktu dan tingkat kesopanan seluruh kalimat.",
+  "desc_en": "The て-form of a verb links several actions in sequence inside one sentence: して、… 浴びて、… 行きます = 'take a shower, then go to work'. The last verb carries the tense and politeness of the whole sentence.",
+  "ex": [
+   {
+    "w": "朝 ジョギングを して、シャワーを 浴びて、会社へ 行きます。",
+    "k": "asa jogingu o shite, shawaa o abite, kaisha e ikimasu",
+    "m": "Pagi hari saya jogging, mandi, lalu berangkat kerja.",
+    "m_en": "In the morning I jog, take a shower, and go to work."
+   },
+   {
+    "w": "図書館へ 行って、本を 借りて、友達に 会いました。",
+    "k": "toshokan e itte, hon o karite, tomodachi ni aimashita",
+    "m": "Saya pergi ke perpustakaan, meminjam buku, lalu bertemu teman.",
+    "m_en": "I went to the library, borrowed a book, and met a friend."
+   }
+  ],
+  "pola_en": "verb て + verb (a sequence of actions)"
+ },
+ "g_wa_ga": {
+  "pola": "topik は + … が + kata sifat",
+  "desc": "Pola は…が… menyebut TOPIK lebih dulu (大阪は), lalu bagian yang diterangkan (食べ物が) dan sifatnya (おいしいです). Artinya: 'kalau soal Osaka, makanannya enak'. は menandai topik yang lebih besar, が menandai bagian di dalamnya.",
+  "desc_en": "The は…が… pattern names the TOPIC first (大阪は), then the part being described (食べ物が) and its quality (おいしいです). It means 'as for Osaka, the food is delicious'. は marks the larger topic, が marks the part inside it.",
+  "ex": [
+   {
+    "w": "大阪は 食べ物が おいしいです。",
+    "k": "oosaka wa tabemono ga oishii desu",
+    "m": "Soal Osaka, makanannya enak.",
+    "m_en": "Osaka's food is delicious."
+   },
+   {
+    "w": "京都は お寺が 多いです。",
+    "k": "kyouto wa otera ga ooi desu",
+    "m": "Kyoto banyak kuil.",
+    "m_en": "Kyoto has many temples."
+   }
+  ],
+  "pola_en": "topic は + … が + adjective"
+ },
+ "g_adj_te": {
+  "pola": "kata sifat-i → くて ／ kata sifat-na → で + kalimat",
+  "desc": "Untuk menyambung DUA SIFAT dalam satu kalimat: kata sifat-i buang い lalu + くて (広い → 広くて), kata sifat-na + で (静か → 静かで). この 部屋は 広くて、明るいです = 'kamar ini luas dan terang'.",
+  "desc_en": "To join TWO ADJECTIVES in one sentence: drop い from an i-adjective and add くて (広い → 広くて); na-adjectives take で (静か → 静かで). この 部屋は 広くて、明るいです = 'this room is spacious and bright'.",
+  "ex": [
+   {
+    "w": "この 部屋は 広くて、明るいです。",
+    "k": "kono heya wa hirokute, akarui desu",
+    "m": "Kamar ini luas dan terang.",
+    "m_en": "This room is spacious and bright."
+   },
+   {
+    "w": "奈良は 静かで、きれいな 町です。",
+    "k": "nara wa shizuka de, kirei na machi desu",
+    "m": "Nara adalah kota yang tenang dan indah.",
+    "m_en": "Nara is a quiet and beautiful town."
+   }
+  ],
+  "pola_en": "i-adjective → くて ／ na-adjective → で + clause"
+ },
+ "g_to_conditional": {
+  "pola": "kata kerja (bentuk kamus) + と、…",
+  "desc": "と menyatakan AKIBAT yang pasti: 'kalau … maka otomatis …'. Dipakai untuk hal yang selalu terjadi (mesin, alam, aturan): この ボタンを 押すと、お釣りが 出ます = 'kalau tombol ini ditekan, kembaliannya keluar'. Setelah と tidak boleh ada ajakan atau permintaan.",
+  "desc_en": "と marks a CERTAIN result: 'if/when …, then always …'. It is used for things that always happen (machines, nature, rules): この ボタンを 押すと、お釣りが 出ます = 'if you press this button, the change comes out'. Wishes or requests cannot follow と.",
+  "ex": [
+   {
+    "w": "この ボタンを 押すと、お釣りが 出ます。",
+    "k": "kono botan o osu to, otsuri ga demasu",
+    "m": "Kalau tombol ini ditekan, uang kembaliannya keluar.",
+    "m_en": "If you press this button, the change comes out."
+   },
+   {
+    "w": "この 道を まっすぐ 行くと、左に あります。",
+    "k": "kono michi o massugu iku to, hidari ni arimasu",
+    "m": "Kalau jalan terus di jalan ini, ada di sebelah kiri.",
+    "m_en": "If you go straight along this road, it is on the left."
+   }
+  ],
+  "pola_en": "verb (dictionary form) + と、…"
+ },
+ "g_te_agemasu": {
+  "pola": "kata kerja て + あげました",
+  "desc": "てあげる = memberi JASA/pertolongan kepada orang lain; pembicara yang berbuat baik. わたしは 木村さんに 本を 貸して あげました = 'saya meminjamkan buku kepada Kimura'. Pola: pelaku は penerima に + kata kerja て + あげる.",
+  "desc_en": "てあげる = to do a FAVOUR for someone else; the speaker is the one helping. わたしは 木村さんに 本を 貸して あげました = 'I lent a book to Kimura'. Pattern: doer は receiver に + verb て + あげる.",
+  "ex": [
+   {
+    "w": "わたしは 木村さんに 本を 貸して あげました。",
+    "k": "watashi wa kimura-san ni hon o kashite agemashita",
+    "m": "Saya meminjamkan buku kepada Kimura.",
+    "m_en": "I lent a book to Kimura."
+   },
+   {
+    "w": "わたしは 妹に 本を 読んで あげました。",
+    "k": "watashi wa imouto ni hon o yonde agemashita",
+    "m": "Saya membacakan buku untuk adik perempuan saya.",
+    "m_en": "I read a book to my younger sister."
+   }
+  ],
+  "pola_en": "verb て + あげました"
+ },
+ "g_te_moraimasu": {
+  "pola": "kata kerja て + もらいました",
+  "desc": "てもらう = MENERIMA jasa/pertolongan dari orang lain; pembicara yang dibantu. わたしは 山田さんに レポートを 直して もらいました = 'saya minta Yamada membetulkan laporan saya'. Orang yang membantu ditandai partikel に.",
+  "desc_en": "てもらう = to RECEIVE a favour from someone; the speaker is the one being helped. わたしは 山田さんに レポートを 直して もらいました = 'I had Yamada correct my report'. The helper is marked with に.",
+  "ex": [
+   {
+    "w": "わたしは 山田さんに レポートを 直して もらいました。",
+    "k": "watashi wa yamada-san ni repooto o naoshite moraimashita",
+    "m": "Saya minta Yamada membetulkan laporan saya.",
+    "m_en": "I had Yamada correct my report."
+   },
+   {
+    "w": "わたしは ワンさんに 手伝って もらいました。",
+    "k": "watashi wa wan-san ni tetsudatte moraimashita",
+    "m": "Saya dibantu oleh Wang.",
+    "m_en": "I had Wang help me."
+   }
+  ],
+  "pola_en": "verb て + もらいました"
+ },
+ "g_te_kuremasu": {
+  "pola": "kata kerja て + くれました",
+  "desc": "てくれる = orang lain melakukan jasa untuk SAYA. 母は わたしに セーターを 送って くれました = 'ibu mengirimi saya sweter'. Bedanya dengan てもらう: くれる menonjolkan pelakunya (orang lain), もらう menonjolkan saya yang menerima.",
+  "desc_en": "てくれる = someone else does a favour for ME. 母は わたしに セーターを 送って くれました = 'my mother sent me a sweater'. Unlike てもらう, くれる highlights the doer (the other person), while もらう highlights me as the receiver.",
+  "ex": [
+   {
+    "w": "母は わたしに セーターを 送って くれました。",
+    "k": "haha wa watashi ni seetaa o okutte kuremashita",
+    "m": "Ibu mengirimi saya sweter.",
+    "m_en": "My mother sent me a sweater."
+   },
+   {
+    "w": "山田さんが 車で 送って くれました。",
+    "k": "yamada-san ga kuruma de okutte kuremashita",
+    "m": "Yamada mengantar saya dengan mobil.",
+    "m_en": "Yamada drove me there."
+   }
+  ],
+  "pola_en": "verb て + くれました"
+ },
+ "g_arimasu_topic": {
+  "pola": "topik は + tempat に + あります／います",
+  "desc": "Kalau bendanya SUDAH jadi topik pembicaraan (ditandai は), partikel が hilang dan tinggal tempat + に + あります／います. 東京ディズニーランドは 千葉県に あります = 'Disneyland ada di Prefektur Chiba'. Bandingkan dengan 千葉県に ディズニーランドが あります — sama-sama benar, bedanya mana yang dijadikan topik.",
+  "desc_en": "When the thing is ALREADY the topic (marked with は), が disappears and you are left with place + に + あります／います. 東京ディズニーランドは 千葉県に あります = 'Tokyo Disneyland is in Chiba'. Compare 千葉県に ディズニーランドが あります — both are correct; the difference is which part is the topic.",
+  "ex": [
+   {
+    "w": "東京ディズニーランドは 千葉県に あります。",
+    "k": "toukyou dizuniirando wa chibaken ni arimasu",
+    "m": "Tokyo Disneyland ada di Prefektur Chiba.",
+    "m_en": "Tokyo Disneyland is in Chiba Prefecture."
+   },
+   {
+    "w": "家族は ニューヨークに います。",
+    "k": "kazoku wa nyuuyooku ni imasu",
+    "m": "Keluarga saya ada di New York.",
+    "m_en": "My family is in New York."
+   }
+  ],
+  "pola_en": "topic は + place に + あります／います"
  }
 }
