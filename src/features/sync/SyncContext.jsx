@@ -35,7 +35,7 @@ import {
   validateNewPassword,
 } from './recovery';
 import { resolveAuthRedirect } from './redirect';
-import { accountKind, canLinkEmail, isEmailAccount, isDifferentAccount } from './accountMode';
+import { accountKind, canLinkEmail, isEmailAccount, isDifferentAccount, pendingEmail } from './accountMode';
 
 const SyncContext = createContext(null);
 
@@ -443,11 +443,14 @@ export function SyncProvider({ children }) {
     if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
     try {
       if (userRef.current && canLinkEmail(userRef.current)) {
-        const { error } = await supabase.auth.updateUser({
+        const { data, error } = await supabase.auth.updateUser({
           email: String(email).trim(), password,
         });
         if (error) throw error;
-        return { ok: true, linked: true };
+        // Simpan user terbaru → `new_email` terisi → UI bisa bilang
+        // "cek inbox, klik tautannya" (akun BELUM jadi email sebelum diklik).
+        if (data?.user) { userRef.current = data.user; setUser(data.user); }
+        return { ok: true, linked: true, email: String(email).trim() };
       }
       if (isEmailAccount(userRef.current)) {
         return { ok: false, reason: 'already-signed-in' };
@@ -537,11 +540,12 @@ export function SyncProvider({ children }) {
     try {
       if (userRef.current && canLinkEmail(userRef.current)) {
         // Tautkan email ke akun TAMU saat ini → progres tetap, akun jadi aman.
-        const { error } = await supabase.auth.updateUser(
+        const { data, error } = await supabase.auth.updateUser(
           { email: clean },
           { emailRedirectTo: redirectTo },
         );
         if (error) throw error;
+        if (data?.user) { userRef.current = data.user; setUser(data.user); }
         return { ok: true, linked: true, email: clean };
       }
       if (isEmailAccount(userRef.current)) {
@@ -659,6 +663,30 @@ export function SyncProvider({ children }) {
   // Ringkasan kuota harian untuk ditampilkan di Settings.
   const getQuota = useCallback(() => quotaSummary(storage()), []);
 
+  // ── KIRIM ULANG TAUTAN KONFIRMASI EMAIL (tamu yang baru daftar email) ────────
+  // Tamu yang sudah updateUser({ email }) punya `new_email` terisi tapi
+  // `email` masih kosong + is_anonymous masih true. Tautan di inbox harus
+  // diklik dulu. Kalau email hilang/expired, ini jalur kirim ulang.
+  // Supabase: resend({ type: 'email_change' }) → kirim ulang ke new_email.
+  const resendPendingEmail = useCallback(async () => {
+    if (!isSupabaseConfigured) return { ok: false, reason: 'unconfigured' };
+    const pending = pendingEmail(userRef.current);
+    if (!pending) return { ok: false, reason: 'no-pending' };
+    const q = consume(storage(), 'auth');
+    if (!q.ok) return { ok: false, reason: 'quota' };
+    try {
+      const { error } = await supabase.auth.resend({
+        type: 'email_change',
+        email: pending,
+        options: { emailRedirectTo: redirectInfo.url },
+      });
+      if (error) throw error;
+      return { ok: true, email: pending };
+    } catch (e) {
+      return { ok: false, reason: 'auth', message: String(e?.message || e) };
+    }
+  }, [redirectInfo]);
+
   const clearLinkError = useCallback(() => setLinkError(null), []);
 
   // "Belum aman" = belum ada sesi sama sekali ATAU sesi masih anonim.
@@ -668,15 +696,18 @@ export function SyncProvider({ children }) {
   const isAnon = kind !== 'email';
   const isSignedIn = kind === 'email';
   const isGuest = kind === 'guest';
+  // Tamu yang sudah minta tautan konfirmasi email tapi belum klik inbox.
+  const pending = pendingEmail(user);
 
   const value = {
     ready, enabled, status, lastSyncedAt,
     user, isAnon, isSignedIn, isGuest,
+    pendingEmail: pending,
     configured: isSupabaseConfigured,
     enableSync, disableSync, syncNow,
     registerWithPassword, signInWithPassword, resetPassword,
     signInWithGoogle, signInWithEmailLink,
-    signOut, getQuota,
+    signOut, getQuota, resendPendingEmail,
     // Alur lupa sandi: sesi hasil tautan reset WAJIB ganti sandi dulu.
     recovery, updatePassword, cancelRecovery,
     // Ganti email (salah ketik saat daftar) + kirim ulang verifikasi.

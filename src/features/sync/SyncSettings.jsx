@@ -11,9 +11,9 @@ export function SyncSettings() {
   const { language } = useLanguage();
   const id = language === 'id';
   const {
-    configured, enabled, status, lastSyncedAt, user, isSignedIn,
+    configured, enabled, status, lastSyncedAt, user, isSignedIn, pendingEmail,
     enableSync, disableSync, syncNow, signOut, getQuota,
-    changeEmail, resendVerification, redirect,
+    changeEmail, resendVerification, resendPendingEmail, redirect,
   } = useSync();
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -160,6 +160,44 @@ export function SyncSettings() {
               <label className="block text-[10px] uppercase tracking-[0.25em] font-bold text-sumi/60 mb-2">
                 {id ? 'Kamu Bermain sebagai Tamu' : 'You Are Playing as a Guest'}
               </label>
+
+              {/* Tamu yang sudah daftar email tapi BELUM klik tautan di inbox:
+                  akun masih anonim (email kosong). Tanpa pemberitahuan ini user
+                  mengira pendaftaran gagal — dan login dengan email itu memang
+                  belum bisa (Invalid login credentials). */}
+              {pendingEmail ? (
+                <div className="border-[3px] border-ai/60 bg-ai/5 p-3 mb-3">
+                  <p className="text-[11px] font-black text-sumi leading-relaxed">
+                    {id
+                      ? <>Tinggal satu langkah: buka inbox <span className="break-all">{pendingEmail}</span> dan klik tautan konfirmasi.</>
+                      : <>One step left: open your inbox at <span className="break-all">{pendingEmail}</span> and click the confirmation link.</>}
+                  </p>
+                  <p className="text-[10px] font-semibold text-sumi/60 leading-relaxed mt-1">
+                    {id
+                      ? 'Selama tautan belum diklik, akun ini masih tercatat sebagai tamu dan belum bisa dipakai login di perangkat lain. Cek juga folder Spam.'
+                      : 'Until the link is clicked, this account still counts as a guest and cannot be used to sign in on another device. Check Spam too.'}
+                  </p>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={async () => {
+                      setBusy(true);
+                      const r = await resendPendingEmail();
+                      setBusy(false);
+                      setVerifyNote(r.ok
+                        ? { ok: true, msg: id ? `Tautan konfirmasi dikirim ulang ke ${r.email}.` : `Confirmation link re-sent to ${r.email}.` }
+                        : { ok: false, msg: id ? 'Gagal mengirim ulang. Coba lagi nanti.' : 'Could not resend. Try again later.' });
+                    }}
+                    className="mt-2 text-[10px] uppercase tracking-[0.15em] font-bold text-sumi/70 hover:text-shu underline disabled:opacity-40 cursor-pointer"
+                  >
+                    {id ? 'Kirim ulang tautan konfirmasi' : 'Resend confirmation link'}
+                  </button>
+                  {verifyNote && (
+                    <p className={`text-[10px] font-bold mt-1.5 ${verifyNote.ok ? 'text-ai' : 'text-shu'}`}>{verifyNote.msg}</p>
+                  )}
+                </div>
+              ) : (
+                <>
               <p className="text-[11px] text-sumi/60 font-semibold mb-3 leading-relaxed">
                 {id
                   ? 'Progresmu tersimpan di perangkat ini saja — TIDAK bisa pindah ke HP/laptop lain. Mau lanjut di perangkat lain? Buat akun dengan email: progresmu ikut pindah ke sana.'
@@ -196,6 +234,8 @@ export function SyncSettings() {
                   ? 'Satu email = satu akun yang sama di semua perangkat. Masuk dengan email itu di HP/laptop lain → progres ikut.'
                   : 'One email = the same account on every device. Sign in with that email on another phone/laptop → progress follows.'}
               </p>
+                </>
+              )}
             </div>
           )}
 

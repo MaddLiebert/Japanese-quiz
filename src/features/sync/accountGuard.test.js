@@ -91,3 +91,27 @@ test('chip akun di TopControls: email → ganti akun; tamu → buat akun untuk s
 test('isGuest diekspos lewat context value', () => {
   assert.match(ctx, /isGuest/, 'context value harus mengekspos isGuest');
 });
+
+// ── Tamu yang sudah minta tautan konfirmasi tapi BELUM klik inbox ──────────
+// Supabase mengisi `new_email` (bukan `email`) dan is_anonymous tetap true.
+// UI wajib memberi tahu bahwa tinggal klik tautan + menyediakan kirim ulang,
+// kalau tidak user mengira pendaftaran gagal (login → Invalid login credentials).
+test('pending email: context mengekspos pendingEmail + resendPendingEmail', () => {
+  assert.match(ctx, /pendingEmail:\s*pending/, 'context value harus mengekspos pendingEmail');
+  assert.match(ctx, /resendPendingEmail/, 'harus ada jalur kirim ulang tautan konfirmasi');
+  assert.match(ctx, /type:\s*'email_change'/, 'kirim ulang memakai tipe email_change');
+});
+
+test('pending email: updateUser menyimpan user terbaru supaya new_email terbaca', () => {
+  assert.match(ctx, /if\s*\(\s*data\?\.user\s*\)\s*\{\s*userRef\.current\s*=\s*data\.user/,
+    'updateUser harus menyimpan data.user → new_email langsung terbaca UI');
+});
+
+test('pending email: SyncSettings menampilkan "klik tautan" + tombol kirim ulang', () => {
+  assert.match(settings, /pendingEmail/, 'SyncSettings harus membaca pendingEmail');
+  assert.match(settings, /klik tautan konfirmasi|click the confirmation link/,
+    'harus ada instruksi klik tautan di inbox');
+  assert.match(settings, /Kirim ulang tautan konfirmasi|Resend confirmation link/,
+    'harus ada tombol kirim ulang');
+  assert.match(settings, /resendPendingEmail\s*\(/, 'tombol memanggil resendPendingEmail');
+});

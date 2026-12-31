@@ -30,6 +30,15 @@ export const canLinkEmail = (user) => accountKind(user) === 'guest';
 // Email akun aktif ('' kalau tamu / belum ada sesi).
 export const accountEmail = (user) => (isEmailAccount(user) ? String(user.email || '') : '');
 
+// Email yang sedang MENUNGGU konfirmasi (tamu yang baru mendaftar email).
+// Selama ini terisi, akun BELUM jadi akun email: is_anonymous masih true,
+// email masih kosong, dan login dengan email itu belum bisa (Invalid login
+// credentials). User harus klik tautan di inbox dulu.
+export const pendingEmail = (user) => String(user?.new_email || '');
+
+// true = tamu yang sudah minta tautan konfirmasi email, tinggal klik di inbox.
+export const hasPendingEmail = (user) => Boolean(pendingEmail(user));
+
 // Dua user = akun berbeda? Dipakai untuk memutuskan: buang progres lokal
 // (ganti akun) atau merge (tamu masuk ke akun yang sudah ada).
 export const isDifferentAccount = (currentUser, nextUser) => {
