@@ -39,7 +39,11 @@ const Profile = lazy(() => import("./features/profile/Profile"));
 const PublicProfile = lazyNamed(() => import("./features/profile/PublicProfile"), "PublicProfile");
 const MondaiChapterFlow = lazy(() => import("./features/quiz/MondaiChapterFlow"));
 const ChapterReader = lazy(() => import("./features/kurikulum/ChapterReader"));
-const ChapterQuiz = lazy(() => import("./features/kurikulum/ChapterQuiz"));
+// WAJIB pakai ekstensi .jsx: di filesystem case-insensitive (Windows/macOS),
+// "./features/kurikulum/ChapterQuiz" resolve ke `chapterQuiz.js` (bank soal
+// murni, tanpa default export) → React.lazy dapat modul tanpa `default` →
+// halaman /kurikulum/:chapter/quiz crash "Cannot convert object to primitive".
+const ChapterQuiz = lazy(() => import("./features/kurikulum/ChapterQuiz.jsx"));
 const Shop = lazy(() => import("./features/shop/Shop"));
 const Inventory = lazy(() => import("./features/inventory/Inventory"));
 const DeathQuizScreen = lazyNamed(() => import("./features/deathquiz/DeathQuizScreen"), "DeathQuizScreen");

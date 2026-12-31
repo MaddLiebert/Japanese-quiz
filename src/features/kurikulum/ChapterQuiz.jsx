@@ -48,6 +48,24 @@ export default function ChapterQuiz() {
   const [results, setResults] = useState([]);   // { kind, correct }
   const [finished, setFinished] = useState(false);
 
+  // Rute yang sama dipakai semua bab (/kurikulum/:chapter/quiz), jadi React
+  // TIDAK me-remount komponen saat nomor bab berganti — mis. setelah selesai
+  // kuis bab 2 lalu klik "Lanjut Bab 3": URL jadi /kurikulum/3/quiz tapi
+  // state lama (finished=true, results bab 2) masih terbawa → layar "Hasil
+  // Kuis" bab 2 muncul di bawah judul bab 3. Reset state begitu bab berubah.
+  // Pola "adjust state during render" (disetujui React docs) supaya frame
+  // pertama bab baru sudah bersih — useEffect akan bocor satu frame hasil lama.
+  const [sessionChapter, setSessionChapter] = useState(chapterNo);
+  if (sessionChapter !== chapterNo) {
+    setSessionChapter(chapterNo);
+    setSeed(0);
+    setIndex(0);
+    setPicked(null);
+    setAnswered(false);
+    setResults([]);
+    setFinished(false);
+  }
+
   const questions = useMemo(() => {
     if (!chapter) return [];
     const ctx = getChapterQuizContext(chapter.chapter);
