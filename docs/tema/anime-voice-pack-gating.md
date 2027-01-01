@@ -13,7 +13,7 @@
 
 Aturan pemilik: **voice pack anime hanya ada dan hanya bisa dipakai di tema 多元 (Anime Multiverse); di era lain tidak bisa dipakai.** Saat ini aturan itu **belum ditegakkan** — voice, efek, dan equip pack anime bebas dipakai di era mana pun. Spec ini menutup 3 titik bocor dengan **gerbang yang dihitung hidup dari `era`** (tanpa state baru), sehingga pack otomatis mati di luar 多元 dan **hidup lagi sendiri** begitu masuk 多元.
 
-Cakupan pack anime = **JJK saja** (`pack_07`–`pack_14`). Hina (`kotodama_burst`), Sumi Taiko (`pack_06`), dan Dummy **tidak** termasuk.
+Cakupan pack anime = **JJK (`pack_07`–`pack_14`) + Hina Chono (`kotodama_burst`)**. Hina adalah karakter anime (蝶野雛) yang punya voice + GIF sendiri, jadi ikut gerbang 多元 — lihat catatan revisi di §8. Sumi Taiko (`pack_06`) dan Dummy **tidak** termasuk.
 
 ---
 
@@ -155,11 +155,36 @@ Karena `activeVisual` di-`null`-kan, **semua** cabang `if (activeVisual === 'goj
 
 ## 7. Yang TIDAK termasuk
 
-- **Tidak** menyentuh pack Hina/Sumi Taiko/Dummy (bukan pack anime).
+- **Tidak** menyentuh pack Sumi Taiko/Dummy (bukan pack anime).
 - **Tidak** mengunci tombol equip (keputusan: efek mati, pack tersimpan).
 - **Tidak** menyembunyikan pack dari Shop/gacha (keputusan: tampil + label).
 - **Tidak** mengubah lapis 2 (franchise/warna) — sudah benar.
 - **Tidak** mengubah data `characters.js`/`franchises.js`.
+
+---
+
+## 8. Revisi 2026-12-31 — Hina Chono ikut digerbang
+
+Keluhan pemilik: *"voicepack anime di tema lain pas gw klik quiz mnn itu tiba2
+muncul. harusnya voicepack cuma ada di tema anime multiverse."*
+
+**Penyebab:** `kotodama_burst` (Hina Chono, 蝶野雛) tidak punya `era: 'anime'`.
+Pack JJK sudah tergerbang, Hina terlewat — jadi di Heian/Edo/Meiji/Shōwa/
+Cyberpunk voice + GIF Hina tetap bunyi tiap kuis MNN/mondai/practice memanggil
+`triggerEffect`. Ditambah 2 titik bocor lain yang juga tanpa cek era:
+stiker hasil kuis (`HinaResultSticker`) dan preload GIF (`VoiceSync`).
+
+**Perbaikan (commit `98252cc`):**
+- `packs.js`: `kotodama_burst` → `era: 'anime'`. Pack dasar yang tetap bebas
+  era sekarang `pack_02`–`pack_06` (Dummy A–D + Sumi Taiko).
+- `HinaResultSticker.jsx`: stiker + sorakan 「すごいすごい！」 ikut
+  `packAllowedInEra(pack, era)` + `useEra`.
+- `App.jsx` VoiceSync: `preloadHinaGifs()` ikut gerbang era.
+- Efek samping wajar: di Heian, gacha tidak bisa dapat Hina lagi
+  (`gachaPoolInfo` → `winnable:false`, `chance:0`) dan pool Heian tinggal 5 pack dasar.
+
+**Bukti browser:** era Heian → `voiceKey = null`, 0 klip `/voices/hina/*`,
+0 gambar Hina di layar hasil; era 多元 → `voiceKey = 'hina'`, klip + stiker hidup.
 
 ---
 
