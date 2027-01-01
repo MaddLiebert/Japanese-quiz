@@ -60,7 +60,7 @@ import { MeijiCompanion } from "./features/meiji/MeijiCompanion";
 import { eraName } from "./features/theme/eraNames";
 import { EffectProvider } from "./features/effects/EffectContext";
 import { CinematicProvider } from "./features/cinematic/CinematicContext";
-import { getPack } from "./features/packs/packs";
+import { getPack, packAllowedInEra } from "./features/packs/packs";
 import { setActiveVoice, preloadVoice, primeVoice } from "./utils/sfx";
 import { preloadHinaGifs } from "./features/effects/hinaGifs";
 import { preloadGojoGifs } from "./features/effects/gojoGifs";
@@ -279,8 +279,9 @@ function VoiceSync() {
     // telat saat diputar (elemen <audio> preload='auto' saja cuma ambil metadata).
     primeVoice(key ? getVoice(key) : null);
     // Pack visual 'hina' → preload + decode GIF, supaya efek muncul TEPAT saat
-    // suara Hina bunyi (bukan telat karena decode GIF 1.7MB).
-    if (pack?.visual === 'hina') preloadHinaGifs();
+    // suara Hina bunyi (bukan telat karena decode GIF 1.7MB). Ikut gerbang era:
+    // Hina = pack anime → di era lain tidak perlu preload GIF-nya.
+    if (pack?.visual === 'hina' && packAllowedInEra(pack, era)) preloadHinaGifs();
     // Pack visual 'gojo' → preload + decode GIF (kalah/murasaki/ryoiki), supaya
     // GIF tampil instan saat jawaban & cast (tanpa jeda decode frame pertama).
     if (pack?.visual === 'gojo') preloadGojoGifs();

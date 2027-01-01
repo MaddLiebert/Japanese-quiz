@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { useUserStats } from '../progress/ProgressContext';
-import { getPack } from '../packs/packs';
+import { getPack, packAllowedInEra } from '../packs/packs';
+import { useEra } from '../theme/EraContext';
 import { hinaResultGif } from './hinaGifs';
 import {
   HINA_CHEER_TEXT, HINA_CHEER_ROMAJI, HINA_CHEER_SOUND, isHinaCheerScore,
@@ -15,10 +16,15 @@ import { playClipFile } from '../../utils/sfx';
 //   nilai kurang        → Hina menyemangati (GIF salah), tanpa sorakan
 // Teks sorakan DISAMAKAN dengan klip suara yang diputar (streak_2.mp3).
 // Dipakai di Practice (QuizResult) & Mondai (MondaiQuizResult) biar konsisten.
+//
+// GERBANG ERA: Hina = pack anime (era 'anime') → di era lain stiker + sorakan
+// MATI. Sebelumnya hanya cek `pack?.visual === 'hina'` tanpa era, jadi di
+// Heian/Edo stiker Hina tetap muncul di layar hasil kuis MNN.
 export function HinaResultSticker({ score = 0, total = 0, className = '' }) {
   const { progress } = useUserStats();
+  const { era } = useEra();
   const pack = getPack(progress.activePack);
-  const isHina = pack?.visual === 'hina';
+  const isHina = pack?.visual === 'hina' && packAllowedInEra(pack, era);
   // Pilih SEKALI saat mount → GIF tidak berubah-ubah tiap render.
   const [src] = useState(() => (isHina ? hinaResultGif(score, total) : null));
   const cheer = isHina && isHinaCheerScore(score, total);

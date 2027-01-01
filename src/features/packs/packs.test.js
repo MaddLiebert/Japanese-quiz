@@ -263,8 +263,15 @@ test('pack_07..pack_14 ditandai era "anime" (JJK = pack anime)', () => {
   }
 });
 
-test('pack_01..pack_06 TIDAK terikat era (bebas dipakai di era mana pun)', () => {
-  const bebas = ['kotodama_burst', 'pack_02', 'pack_03', 'pack_04', 'pack_05', 'pack_06'];
+// Hina Chono (蝶野雛) = karakter anime → voice pack anime, ikut gerbang 多元.
+// BUG YANG DIKUNCI: sebelumnya kotodama_burst tanpa `era` → suara + GIF Hina
+// ikut bunyi di Heian/Edo/dll tiap kuis MNN memanggil triggerEffect.
+test('kotodama_burst (Hina Chono) terikat era "anime"', () => {
+  assert.equal(getPack('kotodama_burst').era, 'anime');
+});
+
+test('pack_02..pack_06 TIDAK terikat era (bebas dipakai di era mana pun)', () => {
+  const bebas = ['pack_02', 'pack_03', 'pack_04', 'pack_05', 'pack_06'];
   for (const id of bebas) {
     assert.ok(!getPack(id).era, `${id} tidak boleh punya era`);
   }
@@ -272,7 +279,8 @@ test('pack_01..pack_06 TIDAK terikat era (bebas dipakai di era mana pun)', () =>
 
 test('isEraBoundPack: true hanya untuk pack ber-era', () => {
   assert.equal(isEraBoundPack(getPack('pack_07')), true);
-  assert.equal(isEraBoundPack(getPack('kotodama_burst')), false);
+  assert.equal(isEraBoundPack(getPack('kotodama_burst')), true);
+  assert.equal(isEraBoundPack(getPack('pack_06')), false);
   assert.equal(isEraBoundPack(null), false);
 });
 
@@ -285,7 +293,7 @@ test('packAllowedInEra: pack anime hanya boleh di era anime', () => {
 });
 
 test('packAllowedInEra: pack tanpa era selalu boleh (semua era)', () => {
-  const bebas = getPack('kotodama_burst');
+  const bebas = getPack('pack_06');
   for (const era of ['heian', 'edo', 'meiji', 'showa', 'anime', 'cyberpunk']) {
     assert.equal(packAllowedInEra(bebas, era), true);
   }
@@ -297,15 +305,17 @@ test('gachaPoolInfo membawa field era (untuk label "多元" di Shop)', () => {
   const gojo = info.find((p) => p.id === 'pack_07');
   assert.equal(gojo.era, 'anime');
   const hina = info.find((p) => p.id === 'kotodama_burst');
-  assert.ok(!hina.era, 'pack non-anime tidak punya era');
+  assert.equal(hina.era, 'anime', 'Hina = pack anime, ikut label 多元');
+  const taiko = info.find((p) => p.id === 'pack_06');
+  assert.ok(!taiko.era, 'pack non-anime tidak punya era');
 });
 
 // ── Pool SADAR-ERA: tiap tema hanya bisa menang pack miliknya + pack dasar ────
 // Keputusan pemilik: "tiap tema cuma bisa menang pack miliknya sendiri
 // (+ sedikit pack dasar bersama)". Pack dasar = pack tanpa `era`.
 
-const BASE_IDS = ['kotodama_burst', 'pack_02', 'pack_03', 'pack_04', 'pack_05', 'pack_06'];
-const ANIME_IDS = ['pack_07', 'pack_08', 'pack_09', 'pack_10', 'pack_11', 'pack_12', 'pack_13', 'pack_14'];
+const BASE_IDS = ['pack_02', 'pack_03', 'pack_04', 'pack_05', 'pack_06'];
+const ANIME_IDS = ['kotodama_burst', 'pack_07', 'pack_08', 'pack_09', 'pack_10', 'pack_11', 'pack_12', 'pack_13', 'pack_14'];
 
 test('packsForEra: era non-anime hanya pack dasar (tanpa JJK)', () => {
   for (const era of ['heian', 'edo', 'meiji', 'showa', 'cyberpunk']) {
@@ -341,14 +351,17 @@ test('roll di pool Heian tidak PERNAH keluar JJK (1000x)', () => {
   }
 });
 
-test('gachaPoolInfo(era): JJK ditandai winnable:false + chance 0 di luar 多元', () => {
+test('gachaPoolInfo(era): pack anime ditandai winnable:false + chance 0 di luar 多元', () => {
   const info = gachaPoolInfo([], 'heian');
   const gojo = info.find((p) => p.id === 'pack_07');
   assert.equal(gojo.winnable, false, 'Gojo tidak bisa menang di Heian');
   assert.equal(gojo.chance, 0, 'peluang Gojo di Heian = 0');
   const hina = info.find((p) => p.id === 'kotodama_burst');
-  assert.equal(hina.winnable, true);
-  assert.ok(hina.chance > 0, 'pack dasar tetap bisa menang di Heian');
+  assert.equal(hina.winnable, false, 'Hina (pack anime) tidak bisa menang di Heian');
+  assert.equal(hina.chance, 0, 'peluang Hina di Heian = 0');
+  const taiko = info.find((p) => p.id === 'pack_06');
+  assert.equal(taiko.winnable, true);
+  assert.ok(taiko.chance > 0, 'pack dasar tetap bisa menang di Heian');
 });
 
 test('gachaPoolInfo(era): di 多元 semua pack winnable & total chance 100', () => {

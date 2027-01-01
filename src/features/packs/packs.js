@@ -22,6 +22,10 @@ export const PACKS = [
     rarity: 'legendary',
     visual: 'hina',     // → src/features/effects/visuals.js
     voice: 'hina',      // → src/features/audio/voices.js
+    // Hina = karakter anime (蝶野雛) → voice pack anime, gerbang 多元.
+    // Sebelumnya tanpa `era` → suara + GIF Hina ikut bunyi di Heian/Edo/dll
+    // tiap kali kuis (MNN/mondai/practice) memanggil triggerEffect.
+    era: 'anime',
   },
   {
     id: 'pack_02', name: 'Dummy A', kanji: '仮', icon: 'mask',

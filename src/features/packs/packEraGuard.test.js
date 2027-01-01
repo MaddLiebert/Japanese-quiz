@@ -48,3 +48,32 @@ test('Shop: daftar gacha menandai pack terikat era (label 多元)', () => {
   assert.ok(/p\.era/.test(s), 'Shop harus membaca p.era dari gachaPoolInfo');
   assert.ok(/多元/.test(s), 'Shop harus menampilkan label 多元 untuk pack anime');
 });
+
+// ── Hina Chono (kotodama_burst) = pack anime → ikut gerbang 多元 ─────────────
+// BUG YANG DIKUNCI: Hina dulu tanpa `era` → di Heian/Edo suara + GIF Hina tetap
+// bunyi tiap kuis MNN memanggil triggerEffect (keluhan pemilik: "voicepack
+// anime di tema lain pas gw klik quiz mnn itu tiba2 muncul").
+test('packs.js: kotodama_burst (Hina) ditandai era anime', () => {
+  const s = src('features', 'packs', 'packs.js');
+  const m = s.match(/id:\s*'kotodama_burst'[\s\S]*?\n\s*\},/);
+  assert.ok(m, 'entry kotodama_burst tidak ditemukan di packs.js');
+  assert.match(m[0], /era:\s*'anime'/, 'kotodama_burst harus punya era: anime');
+});
+
+test('HinaResultSticker: stiker + sorakan Hina di-gerbang era', () => {
+  const s = src('features', 'effects', 'HinaResultSticker.jsx');
+  assert.ok(/packAllowedInEra/.test(s), 'HinaResultSticker harus memakai packAllowedInEra');
+  assert.ok(/useEra\b/.test(s), 'HinaResultSticker harus membaca era (useEra)');
+  assert.ok(
+    /isHina\s*=\s*[^;]*packAllowedInEra/.test(s),
+    'isHina harus dihitung lewat packAllowedInEra (bukan langsung pack?.visual)',
+  );
+});
+
+test('VoiceSync (App.jsx): preload GIF Hina ikut gerbang era', () => {
+  const s = src('App.jsx');
+  assert.ok(
+    /pack\?\.visual\s*===\s*'hina'\s*&&\s*packAllowedInEra\(pack,\s*era\)/.test(s),
+    'preloadHinaGifs harus digerbang era — di era lain tidak perlu preload GIF Hina',
+  );
+});
